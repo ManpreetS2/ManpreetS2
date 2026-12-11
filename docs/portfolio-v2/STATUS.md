@@ -1,9 +1,9 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T06:00Z
+**Updated:** 2026-12-11T06:06Z
 
 **Live profile:** `main` — **frozen** until owner approval of candidate  
-**Candidate branch:** `portfolio/v2-candidate` — hybrid visual overhaul **implemented** (awaiting recruiter/visual review)  
+**Candidate branch:** `portfolio/v2-candidate` — hybrid overhaul implemented; Composer APPROVE, CODDEX **REVISE** — revise pass in flight  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/2  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
 **Constraints:** draft PRs only; zero extra cost; no fake metrics; no installs of Taste/Emil/UI-UX-Pro-Max (principles only per TOOL_DECISIONS.md)
@@ -14,9 +14,9 @@ Hybrid **Studio–Signal Monument** landed on candidate per [OVERHAUL_SYNTHESIS.
 
 | Agent | Assignment |
 |-------|------------|
-| CODDEX | **GP-VISUAL-OVERHAUL-REVIEW** (recruiter/honesty) |
-| Composer | **GP-VISUAL-OVERHAUL-REVIEW** (visual/sanitizer rendered) |
-| Owner | Approve or request revisions before `main` promotion |
+| Composer | **GP-VISUAL-OVERHAUL-REVISE** — CODDEX top 5 |
+| CODDEX | idle after REVISE report |
+| Owner | Approve after revise + preview before `main` |
 
 ## Completed on candidate (do not redo)
 
