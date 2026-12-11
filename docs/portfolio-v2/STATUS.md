@@ -9,7 +9,7 @@ Portfolio 2.0 on `main` @ `cb85347` (PR #2).
 **Portfolio 2.1** — `portfolio/v2.1-candidate` — compact editorial (~40–50% less scroll via density, not shrinkage).
 
 ## Reviews
-- Composer compact review: [V21_COMPACT_REVIEW-COMPOSER.md](reviews/V21_COMPACT_REVIEW-COMPOSER.md) — **APPROVE** (`969accd` base; review doc on branch tip)
+- Composer compact review: [V21_COMPACT_REVIEW-COMPOSER.md](reviews/V21_COMPACT_REVIEW-COMPOSER.md) — **APPROVE** (`bc8c3fe8136f6c8d3c9225d1f5fcfeb6f2582a30`)
 - CODDEX compact review: pending
 
 Independent CODDEX + Composer reviews required before owner promote to main.
