@@ -1,26 +1,21 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T05:50Z
+**Updated:** 2026-12-11T06:05Z
 
 **Live profile:** `main` — **frozen** until owner approval of candidate  
-**Candidate branch:** `portfolio/v2-candidate` @ `5bf8296` (+ in-flight visual overhaul)  
+**Candidate branch:** `portfolio/v2-candidate` — hybrid visual overhaul **implemented** (awaiting recruiter/visual review)  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/2  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
 **Constraints:** draft PRs only; zero extra cost; no fake metrics; no installs of Taste/Emil/UI-UX-Pro-Max (principles only per TOOL_DECISIONS.md)
 
-## Current phase — MAJOR VISUAL OVERHAUL
+## Current phase — REVIEW (post-implementation)
 
-Prior recruiter polish (#1–#5) improved honesty and scan order but the page still reads as a conventional GitHub README. Owner asked for a genuine visual transformation that surpasses Mukund604's presentation while staying truthful.
+Hybrid **Studio–Signal Monument** landed on candidate per [OVERHAUL_SYNTHESIS.md](OVERHAUL_SYNTHESIS.md): monumental cover, Markdown WHOAMI, elevated system map, three letterboxed feature stories, live-duo header, evidence cells with proof contracts, research honesty, colophon. **No `main` merge until owner + CODDEX review.**
 
 | Agent | Assignment |
 |-------|------------|
-| Composer Dir A | **Studio Showcase** brief (async) |
-| Composer Dir B | **Signal Architecture** brief (async) |
-| Claude 1 Dir C | **Editorial Monument** brief (async) |
-| Cursor (lead) | Evaluate 3 directions → synthesize → implement on candidate → reviews |
-| Claude 2 | MacroFuel primary (energy-steps) — do not interrupt |
-| CODDEX | Will run independent recruiter review after implementation |
-| Antigravity | Quota-blocked — skip |
+| CODDEX + Composer | **GP-VISUAL-OVERHAUL-REVIEW** — rendered GitHub preview, recruiter scan |
+| Owner | Approve or request revisions before `main` promotion |
 
 ## Completed on candidate (do not redo)
 

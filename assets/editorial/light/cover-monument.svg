@@ -1,0 +1,26 @@
+<svg viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
+  <style>
+    .mono { font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace; }
+    .draw { stroke-dasharray:1000; stroke-dashoffset:0; }
+    .rise,.fade { opacity:1; }
+    @keyframes draw { from { stroke-dashoffset:1000; } to { stroke-dashoffset:0; } }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fade { from { opacity:0; } to { opacity:1; } }
+    .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s}
+    .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
+    @media (prefers-reduced-motion: no-preference) {
+      .draw { animation:draw 1.4s cubic-bezier(.6,0,.2,1) both; }
+      .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .fade { animation:fade .7s ease both; }
+    }
+</style>
+  <g class="rise a1">
+    <text fill="#0F1729" class="mono" x="46" y="200" font-size="88" letter-spacing="6">MANPREET</text>
+    <text fill="#0F1729" class="mono" x="46" y="292" font-size="88" letter-spacing="6">SINGH</text>
+  </g>
+  <line class="draw a2" x1="48" y1="318" x2="200" y2="318" stroke="#0B8F8A" stroke-width="2.5"/>
+  <g class="fade a3">
+    <text fill="#1A2438" class="mono" x="48" y="362" font-size="20" letter-spacing="0.5">Software engineering · AI systems · Fintech</text>
+  </g>
+  <text class="mono fade a4" x="48" y="468" fill="#5A6578" font-size="11" letter-spacing="3">MONUMENT COVER — IDENTITY IN MARKDOWN BELOW</text>
+</svg>

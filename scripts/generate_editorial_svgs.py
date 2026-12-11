@@ -1124,6 +1124,185 @@ def section_mobile(num: str, label: str, hint: str, c: dict, mode: str = "dark")
 </svg>'''
 
 
+# ─── Portfolio 2.0 visual overhaul (hybrid monument + studio + signal) ─────────
+
+
+def cover_monument(mode: str = "dark", mobile: bool = False) -> str:
+    """Monumental mono name cover — no versions, no index folio."""
+    h = HERO_COLORS[mode]
+    if mobile:
+        return f'''<svg viewBox="0 0 390 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
+  <style>{hero_css(340)}</style>
+  <g class="rise a2">
+    <text fill="{h['ink']}" class="mono" x="18" y="108" font-size="34" letter-spacing="4">MANPREET</text>
+    <text fill="{h['ink']}" class="mono" x="18" y="158" font-size="34" letter-spacing="4">SINGH</text>
+  </g>
+  <line class="draw a3" x1="20" y1="184" x2="120" y2="184" stroke="{h['cyan']}" stroke-width="2"/>
+  <g class="fade a4">
+    <text fill="{h['subtitle']}" class="mono" x="20" y="216" font-size="14">Software engineering · AI systems</text>
+    <text fill="{h['subtitle']}" class="mono" x="20" y="238" font-size="14">· Fintech</text>
+  </g>
+  <text class="mono fade a5" x="20" y="280" fill="{h['dim']}" font-size="11" letter-spacing="1.5">PORTFOLIO COVER</text>
+</svg>'''
+    return f'''<svg viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
+  <style>{hero_css(1000)}</style>
+  <g class="rise a1">
+    <text fill="{h['ink']}" class="mono" x="46" y="200" font-size="88" letter-spacing="6">MANPREET</text>
+    <text fill="{h['ink']}" class="mono" x="46" y="292" font-size="88" letter-spacing="6">SINGH</text>
+  </g>
+  <line class="draw a2" x1="48" y1="318" x2="200" y2="318" stroke="{h['cyan']}" stroke-width="2.5"/>
+  <g class="fade a3">
+    <text fill="{h['subtitle']}" class="mono" x="48" y="362" font-size="20" letter-spacing="0.5">Software engineering · AI systems · Fintech</text>
+  </g>
+  <text class="mono fade a4" x="48" y="468" fill="{h['dim']}" font-size="11" letter-spacing="3">MONUMENT COVER — IDENTITY IN MARKDOWN BELOW</text>
+</svg>'''
+
+
+def opener_feature(
+    folio: str,
+    title: str,
+    kicker: str,
+    accent_key: str,
+    mode: str = "dark",
+    mobile: bool = False,
+) -> str:
+    h = HERO_COLORS[mode]
+    accent = h.get(accent_key, h["cyan"])
+    ghost = "#A8B8CC" if mode == "dark" else "#8A96AB"
+    if mobile:
+        return f'''<svg viewBox="0 0 390 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{folio} — {title}">
+  <style>{flagship_css(350)}</style>
+  <text class="mono fade a1" x="20" y="52" font-size="40" fill="{ghost}">{folio}</text>
+  <text class="mono rise a2" x="20" y="108" font-size="28" fill="{h['ink']}" letter-spacing="-0.5">{title}</text>
+  <line class="draw a2" x1="20" y1="122" x2="370" y2="122" stroke="{accent}" stroke-width="1.5"/>
+  <text class="mono fade a3" x="20" y="148" font-size="13" fill="{h['muted']}">{kicker}</text>
+</svg>'''
+    return f'''<svg viewBox="0 0 1000 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{folio} — {title}">
+  <style>{flagship_css(904)}</style>
+  <text class="mono fade a1" x="48" y="72" font-size="56" fill="{ghost}">{folio}</text>
+  <text class="mono rise a2" x="48" y="148" font-size="52" fill="{h['ink']}" letter-spacing="-1">{title}</text>
+  <line class="draw a2" x1="48" y1="168" x2="952" y2="168" stroke="{accent}" stroke-width="1.5"/>
+  <text class="mono fade a3" x="48" y="200" font-size="18" fill="{h['muted']}">{kicker}</text>
+</svg>'''
+
+
+def letterbox_frame(mode: str = "dark", mobile: bool = False, part: str = "top") -> str:
+    """Matte rails for widescreen product stills (top or bottom)."""
+    h = HERO_COLORS[mode]
+    soft = "#12182A" if mode == "dark" else "#F4F6FA"
+    soft_op = "0.65" if mode == "dark" else "0.55"
+    label_top = "FEATURE STILL — LETTERBOX"
+    label_bot = "REAL PRODUCT SCREENSHOT"
+    if mobile:
+        w, x0, x1 = 390, 20, 370
+        vb_h = 36 if part == "top" else 32
+        label = label_top if part == "top" else label_bot
+        y_line = 12 if part == "top" else 20
+        y_txt = 30 if part == "top" else 28
+        return f'''<svg viewBox="0 0 {w} {vb_h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Letterbox frame {part}">
+  <style>{flagship_css(w - 40)}</style>
+  <rect x="0" y="0" width="{w}" height="{vb_h}" fill="{soft}" opacity="{soft_op}"/>
+  <path class="fade a1" d="M{x0} {y_line + 8} V{y_line} H{x0 + 12}" stroke="{h['cyan']}" stroke-width="1.25" fill="none"/>
+  <path class="fade a1" d="M{x1} {y_line + 8} V{y_line} H{x1 - 12}" stroke="{h['cyan']}" stroke-width="1.25" fill="none"/>
+  <line class="draw a1" x1="{x0 + 16}" y1="{y_line}" x2="{x1 - 16}" y2="{y_line}" stroke="{h['rule']}" stroke-width="1"/>
+  <text class="mono fade a2" x="{x0}" y="{y_txt}" fill="{h['dim']}" font-size="10" letter-spacing="1.5">{label}</text>
+</svg>'''
+    w, x0, x1 = 1000, 48, 952
+    vb_h = 44 if part == "top" else 40
+    label = label_top if part == "top" else label_bot
+    y_line = 14 if part == "top" else 22
+    y_txt = 36 if part == "top" else 34
+    return f'''<svg viewBox="0 0 {w} {vb_h}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Letterbox frame {part}">
+  <style>{flagship_css(904)}</style>
+  <rect x="0" y="0" width="{w}" height="{vb_h}" fill="{soft}" opacity="{soft_op}"/>
+  <path class="fade a1" d="M{x0} {y_line + 10} V{y_line} H{x0 + 16}" stroke="{h['cyan']}" stroke-width="1.25" fill="none"/>
+  <path class="fade a1" d="M{x1} {y_line + 10} V{y_line} H{x1 - 16}" stroke="{h['cyan']}" stroke-width="1.25" fill="none"/>
+  <line class="draw a1" x1="{x0 + 24}" y1="{y_line}" x2="{x1 - 24}" y2="{y_line}" stroke="{h['rule']}" stroke-width="1"/>
+  <text class="mono fade a2" x="{x0}" y="{y_txt}" fill="{h['dim']}" font-size="11" letter-spacing="2.5">{label}</text>
+  <text class="mono fade a2" x="{x1}" y="{y_txt}" fill="{h['muted']}" font-size="11" letter-spacing="2" text-anchor="end">STUDIO MATTE</text>
+</svg>'''
+
+
+def live_duo_header(mode: str = "dark", mobile: bool = False) -> str:
+    """Now playing — two browser demos with LIVE signal accent."""
+    h = HERO_COLORS[mode]
+    if mobile:
+        return f'''<svg viewBox="0 0 390 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Now playing — StrikeCaller and System Down live demos">
+  <style>{flagship_css(350)}</style>
+  <line class="draw a1" x1="20" y1="24" x2="370" y2="24" stroke="{h['rule']}" stroke-width="1"/>
+  <text class="mono fade a1" x="20" y="16" fill="{h['muted']}" font-size="11" letter-spacing="2.5">NOW PLAYING</text>
+  <text class="mono fade a2" x="20" y="54" fill="{h['lavender']}" font-size="14">StrikeCaller</text>
+  <circle cx="148" cy="49" r="4" fill="{h['cyan']}" class="pulse"/>
+  <text class="mono fade a2" x="160" y="54" fill="{h['cyan']}" font-size="11" letter-spacing="2">LIVE</text>
+  <text class="mono fade a3" x="20" y="88" fill="{h['coral']}" font-size="14">System Down</text>
+  <circle cx="158" cy="83" r="4" fill="{h['cyan']}" class="pulse"/>
+  <text class="mono fade a3" x="170" y="88" fill="{h['cyan']}" font-size="11" letter-spacing="2">LIVE</text>
+  <text class="mono fade a4" x="20" y="112" fill="{h['dim']}" font-size="11">Try in the browser — links in Markdown</text>
+</svg>'''
+    return f'''<svg viewBox="0 0 1000 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Now playing — StrikeCaller and System Down live demos">
+  <style>
+    {flagship_css(904).strip()}
+    .pulse {{ opacity:1; }}
+    @keyframes pulse {{ 0%,100% {{ opacity:.55; }} 50% {{ opacity:1; }} }}
+    @media (prefers-reduced-motion: no-preference) {{
+      .pulse {{ animation:pulse 2.4s ease-in-out infinite; }}
+    }}
+  </style>
+  <line class="draw a1" x1="48" y1="28" x2="952" y2="28" stroke="{h['rule']}" stroke-width="1"/>
+  <text class="mono fade a1" x="48" y="20" fill="{h['muted']}" font-size="11" letter-spacing="3.5">NOW PLAYING · INTERACTIVE PROOFS</text>
+  <text class="mono fade a1" x="952" y="20" fill="{h['dim']}" font-size="11" letter-spacing="2" text-anchor="end">DUO HEADER</text>
+  <g class="rise a2">
+    <text class="mono" x="48" y="64" fill="{h['lavender']}" font-size="20" letter-spacing="-0.3">StrikeCaller</text>
+    <circle cx="208" cy="58" r="5" fill="{h['cyan']}" class="pulse"/>
+    <text class="mono" x="222" y="64" fill="{h['cyan']}" font-size="12" letter-spacing="2.5">LIVE</text>
+    <line x1="320" y1="52" x2="320" y2="72" stroke="{h['rule']}" stroke-width="1"/>
+    <text class="mono" x="344" y="64" fill="{h['coral']}" font-size="20" letter-spacing="-0.3">System Down</text>
+    <circle cx="512" cy="58" r="5" fill="{h['cyan']}" class="pulse"/>
+    <text class="mono" x="526" y="64" fill="{h['cyan']}" font-size="12" letter-spacing="2.5">LIVE</text>
+  </g>
+  <text class="mono fade a3" x="48" y="88" fill="{h['dim']}" font-size="12" letter-spacing="1">Open either demo in the browser — URLs and proof contracts are Markdown text below.</text>
+</svg>'''
+
+
+def system_map_section(mode: str = "dark", mobile: bool = False) -> str:
+    """Elevated system-map band header (section 02 in hybrid IA)."""
+    c = PALETTE[mode]
+    if mobile:
+        return section_mobile("02", "SYSTEM MAP", "~/map", c, mode)
+    return section("02", "SYSTEM MAP", "~/02-system-map", c, mode)
+
+
+def write_v2_overhaul_assets() -> None:
+    """Cover, feature openers, letterbox rails, live duo, system-map header."""
+    openers = [
+        ("opener-careerpilot.svg", "I", "CareerPilot", "Evidence-driven job search workspace", "cyan"),
+        ("opener-strikecaller.svg", "II", "StrikeCaller", "Local-first striking coach in the browser", "lavender"),
+        ("opener-systemdown.svg", "III", "System Down", "On-call incident triage simulator", "coral"),
+    ]
+    for mode in ("dark", "light"):
+        c = PALETTE[mode]
+        d = OUT[("desktop", mode)]
+        m = OUT[("mobile", mode)]
+        write(d / "cover-monument.svg", cover_monument(mode, mobile=False))
+        write(m / "cover-monument.svg", cover_monument(mode, mobile=True))
+        write(d / "letterbox-frame.svg", letterbox_frame(mode, mobile=False, part="top"))
+        write(m / "letterbox-frame.svg", letterbox_frame(mode, mobile=True, part="top"))
+        write(d / "letterbox-frame-bottom.svg", letterbox_frame(mode, mobile=False, part="bottom"))
+        write(m / "letterbox-frame-bottom.svg", letterbox_frame(mode, mobile=True, part="bottom"))
+        write(d / "live-duo-header.svg", live_duo_header(mode, mobile=False))
+        write(m / "live-duo-header.svg", live_duo_header(mode, mobile=True))
+        write(d / "s02-system-map.svg", system_map_section(mode, mobile=False))
+        write(m / "s02-system-map.svg", system_map_section(mode, mobile=True))
+        for fname, folio, title, kicker, ak in openers:
+            write(d / fname, opener_feature(folio, title, kicker, ak, mode, mobile=False))
+            write(m / fname, opener_feature(folio, title, kicker, ak, mode, mobile=True))
+        # Evidence + colophon headers
+        write(d / "s04-evidence.svg", section("04", "EVIDENCE", "~/04-evidence", c, mode))
+        write(m / "s04-evidence.svg", section_mobile("04", "EVIDENCE", "~/04", c, mode))
+        write(d / "s05-research.svg", section("05", "RESEARCH", "~/05-research", c, mode))
+        write(m / "s05-research.svg", section_mobile("05", "RESEARCH", "~/05", c, mode))
+
+
 def renumber_system_map_headers() -> None:
     """SYSTEM MAP becomes 03 after CareerPilot moves to 02 — numeral/hint only."""
     replacements = [
@@ -1165,8 +1344,9 @@ def renumber_system_map_headers() -> None:
 
 
 def main() -> None:
-    """Default: write unlocked sections only (hero/WHOAMI stay locked)."""
+    """Default: unlocked sections + Portfolio 2.0 overhaul assets."""
     write_unlocked()
+    write_v2_overhaul_assets()
 
 
 if __name__ == "__main__":
