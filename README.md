@@ -1,4 +1,4 @@
-<!-- Profile portfolio — Portfolio 2.1 compact editorial (candidate). -->
+<!-- Profile portfolio — Portfolio 2.1 compact editorial. -->
 
 <div align="center">
 

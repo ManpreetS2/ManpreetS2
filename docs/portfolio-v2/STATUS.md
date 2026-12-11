@@ -1,15 +1,14 @@
 # Portfolio status
 
-Updated: 2026-12-11T23:02Z
+Updated: 2026-12-11T07:00Z
 
 ## Published
-Portfolio 2.0 on `main` @ `cb85347` (PR #2).
+- Portfolio 2.0 @ `cb85347` (historical)
+- **Portfolio 2.1** compact editorial on `main` via PR #5 (after viewport gate)
 
-## Active candidate
-**Portfolio 2.1** — `portfolio/v2.1-candidate` — compact editorial (~40–50% less scroll via density, not shrinkage).
+## Freeze
+**Portfolio development FROZEN** after 2.1 publish. No Portfolio 2.2 / redesign cycles unless the owner explicitly requests.
+Optional Composer cosmetic suggestions deferred.
 
-## Reviews
-- Composer compact review: [V21_COMPACT_REVIEW-COMPOSER.md](reviews/V21_COMPACT_REVIEW-COMPOSER.md) — **APPROVE** (content @ `5f00f46`)
-- CODDEX compact review: [V21_COMPACT_REREVIEW-CODDEX.md](reviews/V21_COMPACT_REREVIEW-CODDEX.md) — **APPROVE** (`5f00f46`)
-
-Independent CODDEX + Composer reviews required before owner promote to main.
+## Reviews (2.1)
+Composer APPROVE · CODDEX REVISE → fix → REREVIEW APPROVE · owner desktop/mobile light/dark viewport PASS.
