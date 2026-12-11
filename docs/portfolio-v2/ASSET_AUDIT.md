@@ -73,3 +73,8 @@ GET requests made with system curl, following redirects (30-second timeout). Sta
 - **999** `text/html` — https://www.linkedin.com/in/manpreet-singh-1018b3299/
 
 Checks do not verify image rendering, video playback, link destination content, email delivery, or access from every region or account.
+
+## Link corrections
+
+- Replaced the unavailable StrikeCaller v1.5.0 release link with the published [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0), and removed v1.5.0 claims. A follow-up GET returned **200**.
+- Corrected the case-sensitive [System Down demo URL](https://manpreets2.github.io/System-Down-Simulator/); a follow-up GET returned **200**.

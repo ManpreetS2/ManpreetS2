@@ -6,7 +6,7 @@
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/hero.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/hero.svg"/>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/hero.svg"/>
-  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller v1.5.0, PagePulse v1.1.1. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
+  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller, PagePulse v1.1.1. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
 </picture>
 
 <p align="center">
@@ -94,11 +94,11 @@ Source-visible portfolio project; not an open-source license or hosted service.
 
 A free, local-first combination coach for boxing, Muay Thai and MMA striking. Adaptive timing, spoken cues, offline training and browser-local session history.
 
-**300 curated combinations · 3 striking disciplines · v1.5.0**
+**300 curated combinations · 3 striking disciplines**
 
 **React · TypeScript · Vite · IndexedDB · Web Speech API**
 
-[Try it live](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [Release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.5.0)
+[Try it live](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
 
 <details>
 <summary><b>Training screens and engineering details</b></summary>
@@ -141,11 +141,11 @@ Integration diagnostics with signed Stripe test webhooks, GitHub OAuth, SDK tele
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://manpreets2.github.io/system-down-simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" alt="System Down incident response simulator" width="100%"/></a>
+<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" alt="System Down incident response simulator" width="100%"/></a>
 <h3>System Down</h3>
 Play as an on-call engineer and balance reliability, budget, time and customer trust across realistic incidents.<br/><br/>
 <b>12 incident scenarios · Browser game</b><br/>
-<a href="https://manpreets2.github.io/system-down-simulator/">Play live</a> · <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a>
+<a href="https://manpreets2.github.io/System-Down-Simulator/">Play live</a> · <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/ManpreetS2/EquityTrace"><img src="https://img.shields.io/badge/EquityTrace-SEC%20filings%20%7C%20Factors%20%7C%20Backtests-334155?style=for-the-badge" alt="EquityTrace: SEC filings, factors and backtests"/></a>
