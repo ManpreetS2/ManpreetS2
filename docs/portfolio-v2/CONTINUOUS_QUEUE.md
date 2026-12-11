@@ -1,6 +1,6 @@
 # Portfolio 2.0 — Continuous queue
 
-**Updated:** 2026-12-11T22:15Z  
+**Updated:** 2026-12-11T06:11Z  
 **Charter:** Premium multi-product developer portfolio README. Live `main` stays as-is until owner approves candidate.
 
 | ID | Pri | Lane | Status | Summary | Owner | Notes |
@@ -28,3 +28,7 @@
 - GitHub sanitizer limits (TOOL_DECISIONS.md)
 - WHOAMI intent locked; presentation redesignable
 - Light/dark + mobile; expandable depth in `<details>`
+
+## Coordinator event queue
+
+Owner policy ADOPTED — see [COORD_EVENT_QUEUE.md](COORD_EVENT_QUEUE.md).
