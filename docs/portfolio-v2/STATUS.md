@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11T21:22Z
 
-**COORD_CHECKPOINT:** Recruiter review change #3 on candidate (StrikeCaller). Live demo link and concise try-it copy before screenshots; scope states activity tracking (not technique accuracy). Demo URL verified HTTP 200. No Impeccable/Recordly installs; `main` still frozen. Tip: see branch head after push.  
+**COORD_CHECKPOINT:** Recruiter review change #3 on candidate (StrikeCaller). Live demo link and concise try-it copy before screenshots; scope states activity tracking (not technique accuracy). Demo URL verified HTTP 200. No Impeccable/Recordly installs; `main` still frozen. Tip: `8a98bb3`.  
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
