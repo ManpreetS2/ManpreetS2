@@ -3,7 +3,7 @@
 **When:** 2026-12-11T22:52Z  
 **Lane:** Visual / sanitizer (Composer 2.5 Medium)  
 **Branch:** `portfolio/v2.1-candidate`  
-**Reviewed impl:** `969accd` · **Tip SHA (after review commit):** *(see git push output)*  
+**Reviewed impl:** `969accd` · **Tip SHA:** `605bc4d`  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/5 (`main` frozen)
 
 ## Status

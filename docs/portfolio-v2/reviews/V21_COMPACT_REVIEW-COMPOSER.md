@@ -3,7 +3,7 @@
 **Reviewer:** Composer 2.5 Medium (visual / sanitizer lane)  
 **When:** 2026-12-11T22:52Z  
 **Branch:** `portfolio/v2.1-candidate`  
-**Impl commit:** `969accd` · **Content reviewed @:** `969accd`  
+**Impl commit:** `969accd` · **Content reviewed @:** `969accd` · **Review doc tip:** `605bc4d`  
 **Compare base:** `origin/main` (Portfolio 2.0 @ `cb85347`)  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/5 (`main` frozen)  
 **Brief:** [V2_1_COMPACT_BRIEF.md](../V2_1_COMPACT_BRIEF.md)
