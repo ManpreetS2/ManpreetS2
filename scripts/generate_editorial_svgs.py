@@ -190,12 +190,13 @@ def hero_desktop(c: dict, mode: str = "dark") -> str:
 
   <line class="draw a5" x1="48" y1="342" x2="952" y2="342" stroke="{h['rule']}" stroke-width="1"/>
   <g class="fade a6">
-    <text fill="{h['cyan']}" class="mono" x="48" y="374" font-size="11.5" letter-spacing="3">BUILD</text>
-    <text fill="{h['lavender']}" class="mono" x="128" y="374" font-size="11.5">·</text>
-    <text fill="{h['lavender']}" class="mono" x="152" y="374" font-size="11.5" letter-spacing="3">TEST</text>
-    <text fill="{h['coral']}" class="mono" x="228" y="374" font-size="11.5">·</text>
-    <text fill="{h['coral']}" class="mono" x="252" y="374" font-size="11.5" letter-spacing="3">SHIP</text>
-    <text fill="{h['muted']}" class="mono" x="952" y="374" font-size="11.5" letter-spacing="3" text-anchor="end">DE ANZA → SJSU / 2027</text>
+    <text fill="{h['dim']}" class="mono" x="48" y="374" font-size="11" letter-spacing="1">proof  ▸</text>
+    <text fill="{h['cyan']}" class="mono" x="118" y="374" font-size="11" letter-spacing="0.3">CareerPilot v1.0.0</text>
+    <text fill="{h['muted']}" class="mono" x="278" y="374" font-size="11">·</text>
+    <text fill="{h['lavender']}" class="mono" x="294" y="374" font-size="11" letter-spacing="0.3">StrikeCaller v1.5.0</text>
+    <text fill="{h['muted']}" class="mono" x="440" y="374" font-size="11">·</text>
+    <text fill="{h['coral']}" class="mono" x="456" y="374" font-size="11" letter-spacing="0.3">PagePulse v1.1.1</text>
+    <text fill="{h['muted']}" class="mono" x="952" y="374" font-size="11.5" letter-spacing="2.5" text-anchor="end">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>'''
 
@@ -797,7 +798,7 @@ def hero_mobile(c: dict, mode: str = "dark") -> str:
     Same editorial language/animation; larger type; simplified secondary meta.
     """
     h = HERO_COLORS[mode]
-    return f'''<svg viewBox="0 0 390 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
+    return f'''<svg viewBox="0 0 390 496" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
   <style>{hero_css(340)}</style>
 
   <line class="draw a1" x1="20" y1="44" x2="370" y2="44" stroke="{h['rule']}" stroke-width="1"/>
@@ -828,12 +829,10 @@ def hero_mobile(c: dict, mode: str = "dark") -> str:
 
   <line class="draw a5" x1="20" y1="400" x2="370" y2="400" stroke="{h['rule']}" stroke-width="1"/>
   <g class="fade a6">
-    <text fill="{h['cyan']}" class="mono" x="20" y="428" font-size="12" letter-spacing="2">BUILD</text>
-    <text fill="{h['lavender']}" class="mono" x="90" y="428" font-size="12">·</text>
-    <text fill="{h['lavender']}" class="mono" x="110" y="428" font-size="12" letter-spacing="2">TEST</text>
-    <text fill="{h['coral']}" class="mono" x="172" y="428" font-size="12">·</text>
-    <text fill="{h['coral']}" class="mono" x="192" y="428" font-size="12" letter-spacing="2">SHIP</text>
-    <text fill="{h['muted']}" class="mono" x="20" y="450" font-size="11" letter-spacing="1.5">DE ANZA → SJSU / 2027</text>
+    <text fill="{h['dim']}" class="mono" x="20" y="424" font-size="11" letter-spacing="1">proof  ▸</text>
+    <text fill="{h['cyan']}" class="mono" x="20" y="444" font-size="11">CareerPilot v1.0.0</text>
+    <text fill="{h['lavender']}" class="mono" x="20" y="462" font-size="11">StrikeCaller v1.5.0 · PagePulse v1.1.1</text>
+    <text fill="{h['muted']}" class="mono" x="20" y="482" font-size="11" letter-spacing="1">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>'''
 

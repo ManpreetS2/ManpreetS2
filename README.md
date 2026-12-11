@@ -6,7 +6,7 @@
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/hero.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/hero.svg"/>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/hero.svg"/>
-  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
+  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller v1.5.0, PagePulse v1.1.1. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
 </picture>
 
 <p align="center">
@@ -54,15 +54,24 @@
 </picture>
 
 
-## Featured products
+<!-- 02 — FLAGSHIP -->
+<picture>
+  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s02.svg"/>
+  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s02.svg"/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s02.svg"/>
+  <img src="assets/editorial/light/s02.svg" alt="02 — FLAGSHIP" width="100%"/>
+</picture>
 
-### CareerPilot — evidence-driven job search
+<picture>
+  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-meta.svg"/>
+  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-meta.svg"/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-meta.svg"/>
+  <img src="assets/editorial/light/flagship-meta.svg" alt="CareerPilot — evidence-driven job search workspace. Python, FastAPI, React, TypeScript, SQLite, Chrome extension." width="100%"/>
+</picture>
 
 <a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
 
 A local, self-hostable engineering project that turns résumé evidence into explainable job matches and human-approved application materials. Browser assistance never submits applications on the user's behalf.
-
-**Python · FastAPI · React · TypeScript · SQLite · Chromium extension**
 
 [Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
 
@@ -79,7 +88,7 @@ Source-visible portfolio project; not an open-source license or hosted service.
 
 </details>
 
-### StrikeCaller — spoken combat-sports training
+### StrikeCaller — live training product
 
 <a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/01-home-desktop.png" width="100%" alt="StrikeCaller training dashboard"/></a>
 
@@ -105,7 +114,13 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues an
 
 </details>
 
-## More things I've built
+<!-- 03 — PROJECTS -->
+<picture>
+  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s03.svg"/>
+  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s03.svg"/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s03.svg"/>
+  <img src="assets/editorial/light/s03.svg" alt="03 — PROJECTS" width="100%"/>
+</picture>
 
 <table>
 <tr>

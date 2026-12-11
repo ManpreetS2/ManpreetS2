@@ -9,7 +9,7 @@
 | GP-DESIGN-PROPOSE | P0 | A | ASSIGNED | Propose 2–3 visual/IA options inspired by Mukund604 (hero film/product-first, not clone) | Claude 1 | Document in docs/portfolio-v2/ |
 | GP-ASSET-VERIFY | P0 | C | ASSIGNED | Verify assets/, remote images, demo links, badges resolve | CODEX | Terra Low; report dead links |
 | GP-RECRUITER-REVIEW | P0 | E | ASSIGNED | Independent recruiter-appeal critique of live + candidate direction | CODDEX | Terra Medium; no implementation |
-| GP-VISUAL-REDESIGN | P1 | B | QUEUED | Implement chosen design on candidate branch (SVG/README) | Composer | after design proposal |
+| GP-VISUAL-REDESIGN | P1 | B | IN_PROGRESS | Conservative Option A on candidate (hero proof + README section SVGs) | Composer | DESIGN_PROPOSALS.md fallback |
 | GP-MACROFUEL-HONESTY | P0 | A | QUEUED | Decide public framing for private MacroFuel (omit or “private WIP”) | after claims audit | never invent public URL |
 | GP-CANDIDATE-PR | P1 | D | QUEUED | Draft PR portfolio/v2-candidate → main for owner review only | Cursor | no merge |
 

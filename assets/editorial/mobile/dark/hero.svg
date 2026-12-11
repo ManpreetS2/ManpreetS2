@@ -1,4 +1,4 @@
-<svg viewBox="0 0 390 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
+<svg viewBox="0 0 390 496" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manpreet Singh — software engineering, AI systems, fintech">
   <style>
     .mono { font-family:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace; }
     .draw { stroke-dasharray:340; stroke-dashoffset:0; }
@@ -9,9 +9,9 @@
     .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s}
     .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
     @media (prefers-reduced-motion: no-preference) {
-      .draw { animation:draw 1.4s cubic-bezier(.6,0,.2,1) forwards; }
-      .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
-      .fade { animation:fade .7s ease forwards; }
+      .draw { animation:draw 1.4s cubic-bezier(.6,0,.2,1) both; }
+      .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .fade { animation:fade .7s ease both; }
     }
 </style>
 
@@ -43,11 +43,9 @@
 
   <line class="draw a5" x1="20" y1="400" x2="370" y2="400" stroke="#5A7190" stroke-width="1"/>
   <g class="fade a6">
-    <text fill="#3DDBD9" class="mono" x="20" y="428" font-size="12" letter-spacing="2">BUILD</text>
-    <text fill="#B8A9E8" class="mono" x="90" y="428" font-size="12">·</text>
-    <text fill="#B8A9E8" class="mono" x="110" y="428" font-size="12" letter-spacing="2">TEST</text>
-    <text fill="#E08A7A" class="mono" x="172" y="428" font-size="12">·</text>
-    <text fill="#E08A7A" class="mono" x="192" y="428" font-size="12" letter-spacing="2">SHIP</text>
-    <text fill="#C5CEDC" class="mono" x="20" y="450" font-size="11" letter-spacing="1.5">DE ANZA → SJSU / 2027</text>
+    <text fill="#A8B4C6" class="mono" x="20" y="424" font-size="11" letter-spacing="1">proof  ▸</text>
+    <text fill="#3DDBD9" class="mono" x="20" y="444" font-size="11">CareerPilot v1.0.0</text>
+    <text fill="#B8A9E8" class="mono" x="20" y="462" font-size="11">StrikeCaller v1.5.0 · PagePulse v1.1.1</text>
+    <text fill="#C5CEDC" class="mono" x="20" y="482" font-size="11" letter-spacing="1">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>

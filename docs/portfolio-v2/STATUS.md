@@ -1,6 +1,6 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T04:59Z  
+**Updated:** 2026-12-11T05:15Z  
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
@@ -13,7 +13,7 @@
 | Claude 1 | **GP-CLAIMS-AUDIT** + design proposal (vs Mukund604 patterns) |
 | CODEX | **GP-ASSET-VERIFY** — link/media/broken-path audit |
 | CODDEX | **GP-RECRUITER-REVIEW** — independent recruiter-appeal review |
-| Composer | **GP-VISUAL-REDESIGN** — implement candidate README/SVG after design proposal |
+| Composer | **GP-VISUAL-REDESIGN** — Option A on candidate (hero proof row + FLAGSHIP/PROJECTS SVG wiring) |
 | Claude 2 | MacroFuel primary (part-day pair) — portfolio only after MF checkpoint |
 | Antigravity | Quota-blocked — skip |
 

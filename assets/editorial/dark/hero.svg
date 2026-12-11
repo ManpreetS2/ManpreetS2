@@ -9,9 +9,9 @@
     .a1{animation-delay:.2s} .a2{animation-delay:.5s} .a3{animation-delay:.9s}
     .a4{animation-delay:1.2s} .a5{animation-delay:1.4s} .a6{animation-delay:1.7s}
     @media (prefers-reduced-motion: no-preference) {
-      .draw { animation:draw 1.4s cubic-bezier(.6,0,.2,1) forwards; }
-      .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
-      .fade { animation:fade .7s ease forwards; }
+      .draw { animation:draw 1.4s cubic-bezier(.6,0,.2,1) both; }
+      .rise { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .fade { animation:fade .7s ease both; }
     }
 </style>
 
@@ -38,11 +38,12 @@
 
   <line class="draw a5" x1="48" y1="342" x2="952" y2="342" stroke="#5A7190" stroke-width="1"/>
   <g class="fade a6">
-    <text fill="#3DDBD9" class="mono" x="48" y="374" font-size="11.5" letter-spacing="3">BUILD</text>
-    <text fill="#B8A9E8" class="mono" x="128" y="374" font-size="11.5">·</text>
-    <text fill="#B8A9E8" class="mono" x="152" y="374" font-size="11.5" letter-spacing="3">TEST</text>
-    <text fill="#E08A7A" class="mono" x="228" y="374" font-size="11.5">·</text>
-    <text fill="#E08A7A" class="mono" x="252" y="374" font-size="11.5" letter-spacing="3">SHIP</text>
-    <text fill="#C5CEDC" class="mono" x="952" y="374" font-size="11.5" letter-spacing="3" text-anchor="end">DE ANZA → SJSU / 2027</text>
+    <text fill="#A8B4C6" class="mono" x="48" y="374" font-size="11" letter-spacing="1">proof  ▸</text>
+    <text fill="#3DDBD9" class="mono" x="118" y="374" font-size="11" letter-spacing="0.3">CareerPilot v1.0.0</text>
+    <text fill="#C5CEDC" class="mono" x="278" y="374" font-size="11">·</text>
+    <text fill="#B8A9E8" class="mono" x="294" y="374" font-size="11" letter-spacing="0.3">StrikeCaller v1.5.0</text>
+    <text fill="#C5CEDC" class="mono" x="440" y="374" font-size="11">·</text>
+    <text fill="#E08A7A" class="mono" x="456" y="374" font-size="11" letter-spacing="0.3">PagePulse v1.1.1</text>
+    <text fill="#C5CEDC" class="mono" x="952" y="374" font-size="11.5" letter-spacing="2.5" text-anchor="end">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>
