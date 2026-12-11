@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-11T21:30Z
 
-**COORD_CHECKPOINT:** Recruiter review change #4 on candidate (secondary projects & research). Compact status-first tables; screenshots and deep engineering notes in expandable sections; prototype/staged-data caveats beside claims. No Impeccable/Recordly installs; `main` still frozen. Tip: see latest push on `portfolio/v2-candidate`.  
+**COORD_CHECKPOINT:** Recruiter review change #4 on candidate (secondary projects & research). Compact status-first tables; screenshots and deep engineering notes in expandable sections; prototype/staged-data caveats beside claims. No Impeccable/Recordly installs; `main` still frozen. Tip: `f5ba0a6`.  
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
