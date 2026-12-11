@@ -6,7 +6,7 @@
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/hero.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/hero.svg"/>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/hero.svg"/>
-  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller, PagePulse v1.1.1. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
+  <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller v1.4.0, PagePulse. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
 </picture>
 
 <p align="center">
@@ -128,7 +128,7 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues an
 <a href="https://github.com/ManpreetS2/PagePulse"><img src="https://raw.githubusercontent.com/ManpreetS2/PagePulse/main/docs/screenshots/dashboard.png" alt="PagePulse monitoring dashboard" width="100%"/></a>
 <h3>PagePulse</h3>
 Evidence-first webpage monitoring. Detects relevant changes rather than cosmetic noise and shows the old and new facts.<br/><br/>
-<b>v1.1.1 · Local full-stack app</b><br/>
+<b>Local full-stack app</b><br/>
 <a href="https://github.com/ManpreetS2/PagePulse">Repository &amp; setup</a>
 </td>
 <td width="50%" valign="top">

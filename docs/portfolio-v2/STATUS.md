@@ -4,7 +4,7 @@
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
-**Constraints:** draft PRs only; zero extra cost; private MacroFuel not claimed as public; no fake metrics
+**Constraints:** draft PRs only; zero extra cost; no fake metrics
 
 ## Agent allocation (~30% of dual-track)
 
@@ -14,7 +14,7 @@
 | CODEX | **GP-ASSET-VERIFY** — link/media/broken-path audit |
 | CODDEX | **GP-RECRUITER-REVIEW** — independent recruiter-appeal review |
 | Composer | **GP-VISUAL-REDESIGN** — Option A on candidate (hero proof row + FLAGSHIP/PROJECTS SVG wiring) |
-| Claude 2 | MacroFuel primary (part-day pair) — portfolio only after MF checkpoint |
+| Claude 2 | nutrition/PWA primary elsewhere|
 | Antigravity | Quota-blocked — skip |
 
 ## Rules
@@ -22,5 +22,5 @@
 1. Never force-push or merge to `main` without owner auth.
 2. Candidate work stays on `portfolio/v2-candidate` (+ draft PRs).
 3. Claims must be verifiable from public repos/releases/READMEs.
-4. MacroFuel is private — do not present as a public product.
+4. Private personal apps are omitted from the public profile.
 5. Preserve WHOAMI locked content intent unless owner says otherwise; redesign presentation.

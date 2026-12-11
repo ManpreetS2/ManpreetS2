@@ -27,7 +27,7 @@ The stated software and solutions engineering interest, full-stack stack, access
 
 - **Keep distinctions visible:** CareerPilot is self-hostable and source-visible, not represented as a hosted service or open-source licensed; IntegrationLab imagery is staged; the Minecraft multi-agent demo is not yet verified; R.E.A.C.T. has no published model rankings. Do not move these qualifications so far away that a reader misses them.
 - **Verify before promoting:** counts, releases, demo availability, educational timing, ownership and any results require their own supporting evidence. The parallel claims and asset audits should resolve these; screenshots and project descriptions alone do not establish users or impact.
-- **No fabricated scale:** use features, tests, links and observable behavior as proof when there are no defensible adoption metrics. Private MacroFuel should not be presented as a public product.
+- **No fabricated scale:** use features, tests, links and observable behavior as proof when there are no defensible adoption metrics. a private personal app should not be presented as a public product.
 - **Image reliance:** ensure identity, role, education, links and important project descriptions are real text with meaningful image alternatives. Check light/dark and narrow-screen rendering before publication.
 
 ## Top five changes, in order

@@ -193,9 +193,9 @@ def hero_desktop(c: dict, mode: str = "dark") -> str:
     <text fill="{h['dim']}" class="mono" x="48" y="374" font-size="11" letter-spacing="1">proof  ▸</text>
     <text fill="{h['cyan']}" class="mono" x="118" y="374" font-size="11" letter-spacing="0.3">CareerPilot v1.0.0</text>
     <text fill="{h['muted']}" class="mono" x="278" y="374" font-size="11">·</text>
-    <text fill="{h['lavender']}" class="mono" x="294" y="374" font-size="11" letter-spacing="0.3">StrikeCaller v1.5.0</text>
+    <text fill="{h['lavender']}" class="mono" x="294" y="374" font-size="11" letter-spacing="0.3">StrikeCaller v1.4.0</text>
     <text fill="{h['muted']}" class="mono" x="440" y="374" font-size="11">·</text>
-    <text fill="{h['coral']}" class="mono" x="456" y="374" font-size="11" letter-spacing="0.3">PagePulse v1.1.1</text>
+    <text fill="{h['coral']}" class="mono" x="456" y="374" font-size="11" letter-spacing="0.3">PagePulse</text>
     <text fill="{h['muted']}" class="mono" x="952" y="374" font-size="11.5" letter-spacing="2.5" text-anchor="end">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>'''
@@ -831,7 +831,7 @@ def hero_mobile(c: dict, mode: str = "dark") -> str:
   <g class="fade a6">
     <text fill="{h['dim']}" class="mono" x="20" y="424" font-size="11" letter-spacing="1">proof  ▸</text>
     <text fill="{h['cyan']}" class="mono" x="20" y="444" font-size="11">CareerPilot v1.0.0</text>
-    <text fill="{h['lavender']}" class="mono" x="20" y="462" font-size="11">StrikeCaller v1.5.0 · PagePulse v1.1.1</text>
+    <text fill="{h['lavender']}" class="mono" x="20" y="462" font-size="11">StrikeCaller v1.4.0 · PagePulse</text>
     <text fill="{h['muted']}" class="mono" x="20" y="482" font-size="11" letter-spacing="1">DE ANZA → SJSU / 2027</text>
   </g>
 </svg>'''

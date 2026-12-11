@@ -8,7 +8,7 @@
 - **Hero:** Replace generic BUILD/TEST/SHIP strip with **verifiable public proof** (CareerPilot v1.0.0, StrikeCaller v1.5.0, PagePulse v1.1.1); education line unchanged.
 - **IA:** Keep locked WHOAMI block and content order; wire existing editorial **02 FLAGSHIP** and **03 PROJECTS** section SVGs into README for recruiter scan.
 - **CareerPilot:** Flagship meta SVG + screenshot first; engineering honesty unchanged (no auto-submit, source-visible, not a hosted service).
-- **MacroFuel:** Omitted (private); no public URL or product claim.
+- **Private apps:** Omitted from the public profile (no public URL).
 - **Metrics:** Only release tags and facts already stated in public READMEs/releases.
 
 ## Option B — Product-first fold (deferred)

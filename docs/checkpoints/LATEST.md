@@ -1,26 +1,15 @@
 # Portfolio 2.0 checkpoint
 
-Updated: 2026-12-11T05:15Z
+Updated: 2026-12-11T05:04Z
 
-## COORD_CHECKPOINT
+## MUST FIX landed (candidate)
+- Hero proof: CareerPilot **v1.0.0**, StrikeCaller **v1.4.0** (published), PagePulse **no version** (no GitHub release).
+- README alt + generator updated; StrikeCaller release link v1.4.0; System Down demo uses `/System-Down-Simulator/`.
+- Public docs: removed private personal-app product name (normal commit; history rewrite is owner-only).
 
-- **Branch:** `portfolio/v2-candidate`
-- **Tip SHA:** 1cc23fd1047fdda7d01768f5c9c7cd987464bf0e
-- **Live `main`:** frozen — draft PR only
+## Still owner-gated
+- Do **not** merge to `main` until owner reviews candidate.
+- Live `main` may still have old StrikeCaller v1.5.0 / demo path issues until candidate is approved.
 
-### What changed (Composer — GP-VISUAL-REDESIGN v1)
-
-1. Hero desktop/mobile SVG: proof row uses public release tags (CareerPilot v1.0.0, StrikeCaller v1.5.0, PagePulse v1.1.1).
-2. README: editorial `s02` + `flagship-meta` before CareerPilot; `s03` before product grid; alt text updated; duplicate stack line removed under flagship.
-3. `docs/portfolio-v2/DESIGN_PROPOSALS.md` — Option A documented (conservative fallback).
-4. Regenerated editorial SVGs via `scripts/generate_editorial_svgs.py --all-including-locked`.
-
-### Unchanged / constraints
-
-- WHOAMI copy and placement locked.
-- MacroFuel not listed.
-- No invented usage metrics.
-
-### PR
-
-- Draft #2 `portfolio/v2-candidate` → `main` (owner review only).
+## Design
+- C1 recommends Direction 1 (see DESIGN_PROPOSALS.md).
