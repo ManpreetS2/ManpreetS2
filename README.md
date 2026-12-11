@@ -9,6 +9,18 @@
   <img src="assets/editorial/light/hero.svg" alt="Manpreet Singh — Software Engineering · AI Systems · Fintech. Proof: CareerPilot v1.0.0, StrikeCaller v1.4.0, PagePulse. Open to software engineering and solutions engineering internships. De Anza → SJSU / 2027." width="100%"/>
 </picture>
 
+**Manpreet Singh** · Software engineering, AI systems, and fintech
+
+Seeking **software engineering** and **solutions engineering** internships. Computer Science — De Anza College → San José State University (Spring 2027).
+
+**Verifiable proof:** [CareerPilot v1.0.0](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [StrikeCaller v1.4.0](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) · [PagePulse](https://github.com/ManpreetS2/PagePulse) (public repository; no published release tag)
+
+<p align="center">
+<a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+<a href="mailto:manpreetsm2@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/ManpreetS2?tab=repositories"><b>All repositories</b></a>
+</p>
+
 <p align="center">
   <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/" style="display:inline-block;text-decoration:none;border:0;margin:0 6px;">
     <picture>
@@ -69,11 +81,13 @@
   <img src="assets/editorial/light/flagship-meta.svg" alt="CareerPilot — evidence-driven job search workspace. Python, FastAPI, React, TypeScript, SQLite, Chrome extension." width="100%"/>
 </picture>
 
-<a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
-
 A local, self-hostable engineering project that turns résumé evidence into explainable job matches and human-approved application materials. Browser assistance never submits applications on the user's behalf.
 
+**Engineering decision:** deterministic Fit scoring with source-traced evidence; fingerprint-based invalidation when résumé or job inputs change.
+
 [Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
+
+<a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
 
 <details>
 <summary><b>Engineering details and more screens</b></summary>
@@ -90,15 +104,13 @@ Source-visible portfolio project; not an open-source license or hosted service.
 
 ### StrikeCaller — live training product
 
-<a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/01-home-desktop.png" width="100%" alt="StrikeCaller training dashboard"/></a>
+A free, local-first combination coach for boxing, Muay Thai and MMA striking. **[Try it live](https://manpreets2.github.io/StrikeCaller/)** in the browser — adaptive timing, spoken cues, offline training and browser-local session history (tracks activity, not technique accuracy).
 
-A free, local-first combination coach for boxing, Muay Thai and MMA striking. Adaptive timing, spoken cues, offline training and browser-local session history.
-
-**300 curated combinations · 3 striking disciplines**
-
-**React · TypeScript · Vite · IndexedDB · Web Speech API**
+**300 curated combinations · 3 striking disciplines** · React · TypeScript · Vite · IndexedDB · Web Speech API
 
 [Try it live](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
+
+<a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/01-home-desktop.png" width="100%" alt="StrikeCaller training dashboard"/></a>
 
 <details>
 <summary><b>Training screens and engineering details</b></summary>
@@ -169,11 +181,11 @@ Point-in-time financial research with traceable SEC filing data, factor ranking 
 
 ## AI systems &amp; research prototypes
 
-| Project | What it explores | Status |
-| :--- | :--- | :--- |
-| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Persistent autonomous citizens, bounded tools, isolated memory and survival in a shared Minecraft world | Research prototype; public multi-agent demo not yet verified |
-| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Simulator-scored controller revisions, numerical feedback vs. no feedback, sealed held-out evaluation | Offline harness demonstrated; no published LLM rankings |
-| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Read-only agent activity observability from task ledgers and GitHub | Local engineering tool |
+| Project | What it explores | Status | What it does not show |
+| :--- | :--- | :--- | :--- |
+| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Persistent autonomous citizens, bounded tools, isolated memory and survival in a shared Minecraft world | Research prototype | A verified public multi-agent live demo |
+| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Simulator-scored controller revisions, numerical feedback vs. no feedback, sealed held-out evaluation | Offline harness demonstrated | Published LLM rankings or production deployment |
+| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Read-only agent activity observability from task ledgers and GitHub | Local engineering tool | Hosted service or write access to task systems |
 
 <details>
 <summary><b>Research approach and architecture</b></summary>
@@ -197,6 +209,8 @@ I am interested in AI systems that can be evaluated against observable outcomes 
 | Backend | FastAPI · Node.js · REST APIs |
 | Data | PostgreSQL · SQLite · DuckDB |
 | Engineering | Git · Docker · GitHub Actions · pytest · Vitest · Playwright · JUnit |
+
+**Java evidence:** [JavaBankingSystem](https://github.com/ManpreetS2/JavaBankingSystem) (Java, JavaFX, JUnit).
 
 **Computer Science — De Anza College → San José State University (Spring 2027).**
 
