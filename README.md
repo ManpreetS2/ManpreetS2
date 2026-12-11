@@ -1,9 +1,4 @@
-<!--
-  Editorial profile README — SVG-driven portfolio (Sharann-inspired structure, original art).
-  Light/dark + mobile via <picture>. Animations fail-safe: resting SVG state is always visible.
-  No JavaScript. Links are HTML <a> wrappers (SVG-as-img is not clickable inside).
-  LOCKED: hero + WHOAMI (s01/whoami) — do not modify.
--->
+<!-- Profile portfolio. Original responsive hero and WHOAMI preserved. Project descriptions sourced from public repository READMEs. -->
 
 <div align="center">
 
@@ -58,218 +53,142 @@
   <img src="assets/editorial/light/whoami.svg" alt="Building end-to-end software, from backend systems to user-facing products. Projects span career tools, AI experimentation, and financial research. Focus: full-stack engineering, applied AI, quantitative research. Seeking software engineering and solutions engineering internships. Education: Computer Science, De Anza College → SJSU (Spring 2027)." width="100%"/>
 </picture>
 
-<!-- 02 — FLAGSHIP / CareerPilot -->
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s02.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s02.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s02.svg"/>
-  <img src="assets/editorial/light/s02.svg" alt="02 — FLAGSHIP" width="100%"/>
-</picture>
 
-<a href="https://github.com/ManpreetS2/CareerPilot" style="display:block;text-decoration:none;border:0;color:inherit;">
-  <picture>
-    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-meta.svg"/>
-    <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-meta.svg"/>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-meta.svg"/>
-    <img src="assets/editorial/light/flagship-meta.svg" alt="CareerPilot — Evidence-driven job search workspace. Python · FastAPI · React · TypeScript · SQLite · Chrome Extension. Local / self-hostable." width="100%"/>
-  </picture>
-</a>
+## Featured products
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-frame.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-frame.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-frame.svg"/>
-  <img src="assets/editorial/light/flagship-frame.svg" alt="" width="100%"/>
-</picture>
+### CareerPilot — evidence-driven job search
 
-<a href="https://github.com/ManpreetS2/CareerPilot" style="display:block;text-decoration:none;border:0;">
-  <img
-    src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp"
-    alt="CareerPilot Discover workspace — actual product screenshot (local self-hostable app, not a public hosted demo)"
-    width="100%"
-  />
-</a>
+<a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-frame-bottom.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-frame-bottom.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-frame-bottom.svg"/>
-  <img src="assets/editorial/light/flagship-frame-bottom.svg" alt="" width="100%"/>
-</picture>
+A local, self-hostable engineering project that turns résumé evidence into explainable job matches and human-approved application materials. Browser assistance never submits applications on the user's behalf.
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-detail-rail.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-detail-rail.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-detail-rail.svg"/>
-  <img src="assets/editorial/light/flagship-detail-rail.svg" alt="CareerPilot engineering detail — two real product views" width="100%"/>
-</picture>
+**Python · FastAPI · React · TypeScript · SQLite · Chromium extension**
 
-<a href="https://github.com/ManpreetS2/CareerPilot" style="display:block;text-decoration:none;border:0;">
-  <picture>
-    <source media="(max-width: 500px)" srcset="assets/editorial/flagship-detail-stack.webp"/>
-    <img
-      src="assets/editorial/flagship-detail-side.webp"
-      alt="CareerPilot engineering detail — Match Evidence (rule-backed Fit) beside Prepare (source-traced drafts); real product screenshots"
-      width="100%"
-    />
-  </picture>
-</a>
+[Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-detail-caps.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-detail-caps.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-detail-caps.svg"/>
-  <img src="assets/editorial/light/flagship-detail-caps.svg" alt="01 Match Evidence: rule-backed Fit. 02 Prepare: source-traced drafts." width="100%"/>
-</picture>
+<details>
+<summary><b>Engineering details and more screens</b></summary>
 
-<a href="https://github.com/ManpreetS2/CareerPilot" style="display:block;text-decoration:none;border:0;color:inherit;">
-  <picture>
-    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-points.svg"/>
-    <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-points.svg"/>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-points.svg"/>
-    <img src="assets/editorial/light/flagship-points.svg" alt="CareerPilot highlights: explainable Fit matching from resume and posting evidence; discover–analyze–prepare–track workflow; human-controlled Chrome assistance that never auto-submits." width="100%"/>
-  </picture>
-</a>
+<p align="center"><img src="assets/editorial/flagship-detail-side.webp" width="100%" alt="CareerPilot evidence and preparation workflows"/></p>
+
+- Deterministic Fit scoring with source-traced evidence and explicit unknowns.
+- Fingerprint-based invalidation of stale recommendations and drafts.
+- User-scoped data and human-controlled Greenhouse/Lever form assistance.
+
+Source-visible portfolio project; not an open-source license or hosted service.
+
+</details>
+
+### StrikeCaller — spoken combat-sports training
+
+<a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/01-home-desktop.png" width="100%" alt="StrikeCaller training dashboard"/></a>
+
+A free, local-first combination coach for boxing, Muay Thai and MMA striking. Adaptive timing, spoken cues, offline training and browser-local session history.
+
+**300 curated combinations · 3 striking disciplines · v1.5.0**
+
+**React · TypeScript · Vite · IndexedDB · Web Speech API**
+
+[Try it live](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [Release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.5.0)
+
+<details>
+<summary><b>Training screens and engineering details</b></summary>
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/03-session-desktop.png" alt="Active spoken training session"/></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/05-builder-desktop.png" alt="Custom combination builder"/></td>
+</tr>
+</table>
+
+Stance-aware combinations, technique-dependent timing, accessible visual cues and persistent local workout summaries. Tracks activity, not technique accuracy.
+
+</details>
+
+## More things I've built
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/ManpreetS2/PagePulse"><img src="https://raw.githubusercontent.com/ManpreetS2/PagePulse/main/docs/screenshots/dashboard.png" alt="PagePulse monitoring dashboard" width="100%"/></a>
+<h3>PagePulse</h3>
+Evidence-first webpage monitoring. Detects relevant changes rather than cosmetic noise and shows the old and new facts.<br/><br/>
+<b>v1.1.1 · Local full-stack app</b><br/>
+<a href="https://github.com/ManpreetS2/PagePulse">Repository &amp; setup</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/ManpreetS2/IntegrationLab"><img src="https://raw.githubusercontent.com/ManpreetS2/IntegrationLab/main/design/stage2/overview-light-desktop.png" alt="IntegrationLab staged evidence dashboard" width="100%"/></a>
+<h3>IntegrationLab</h3>
+Integration diagnostics with signed Stripe test webhooks, GitHub OAuth, SDK telemetry and an operator audit trail.<br/><br/>
+<b>Self-hosted · Evidence-first</b><br/>
+<a href="https://github.com/ManpreetS2/IntegrationLab">Repository &amp; setup</a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://manpreets2.github.io/system-down-simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" alt="System Down incident response simulator" width="100%"/></a>
+<h3>System Down</h3>
+Play as an on-call engineer and balance reliability, budget, time and customer trust across realistic incidents.<br/><br/>
+<b>12 incident scenarios · Browser game</b><br/>
+<a href="https://manpreets2.github.io/system-down-simulator/">Play live</a> · <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/ManpreetS2/EquityTrace"><img src="https://img.shields.io/badge/EquityTrace-SEC%20filings%20%7C%20Factors%20%7C%20Backtests-334155?style=for-the-badge" alt="EquityTrace: SEC filings, factors and backtests"/></a>
+<h3>EquityTrace</h3>
+Point-in-time financial research with traceable SEC filing data, factor ranking and reproducible historical backtesting.<br/><br/>
+<b>v0.3.2 · Python · DuckDB</b><br/>
+<a href="https://github.com/ManpreetS2/EquityTrace">Repository &amp; documentation</a>
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>More on engineering and reliability</b></summary>
+
+- **PagePulse:** DNS-pinned fetch protection, user-confirmed monitoring scope, structured fact extraction, and evidence for both alerts and filtered noise.
+- **IntegrationLab:** distinguishes observed provider activity, application-reported telemetry and simulated failures; uses webhook signature verification and duplicate handling. Screenshots are staged local data.
+- **System Down:** timed triage, evidence investigation, delayed consequences, and postmortems. Released under MIT.
+- **EquityTrace:** public-availability timestamps prevent look-ahead bias; values retain source filing provenance. Research tool, not personalized investment advice.
+
+</details>
+
+## AI systems &amp; research prototypes
+
+| Project | What it explores | Status |
+| :--- | :--- | :--- |
+| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Persistent autonomous citizens, bounded tools, isolated memory and survival in a shared Minecraft world | Research prototype; public multi-agent demo not yet verified |
+| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Simulator-scored controller revisions, numerical feedback vs. no feedback, sealed held-out evaluation | Offline harness demonstrated; no published LLM rankings |
+| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Read-only agent activity observability from task ledgers and GitHub | Local engineering tool |
+
+<details>
+<summary><b>Research approach and architecture</b></summary>
+
+I am interested in AI systems that can be evaluated against observable outcomes rather than confident text alone.
+
+- Minecraft AI Civilization separates observations, agent decisions, persistent identity and real in-game actions.
+- R.E.A.C.T. separates development revisions from held-out evaluation and uses a physics simulator as the scoring authority.
+- Agent Mindmap reads activity without writing to task ledgers or storing GitHub credentials.
+
+[ Minecraft project charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md) · [R.E.A.C.T. architecture and experiment workflow](https://github.com/ManpreetS2/R.E.A.C.T#architecture)
+
+</details>
+
+## Toolkit &amp; education
+
+| | |
+| :--- | :--- |
+| Languages | Python · TypeScript · Java · JavaScript · SQL |
+| Frontend | React · Vite · JavaFX |
+| Backend | FastAPI · Node.js · REST APIs |
+| Data | PostgreSQL · SQLite · DuckDB |
+| Engineering | Git · Docker · GitHub Actions · pytest · Vitest · Playwright · JUnit |
+
+**Computer Science — De Anza College → San José State University (Spring 2027).**
+
+I'm interested in software engineering, applied AI, developer tools and building useful products that people can rely on. Open to software engineering and solutions engineering internships.
 
 <p align="center">
-  <a href="https://github.com/ManpreetS2/CareerPilot" style="display:inline-block;text-decoration:none;border:0;margin:4px 6px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/flagship-cta.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/flagship-cta.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/flagship-cta.svg"/>
-      <img src="assets/editorial/light/flagship-cta.svg" alt="Open CareerPilot repository" height="30"/>
-    </picture>
-  </a>
-  <a href="https://github.com/ManpreetS2/CareerPilot/tree/main/docs/showcase" style="display:inline-block;text-decoration:none;border:0;margin:4px 6px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-showcase.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-showcase.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-showcase.svg"/>
-      <img src="assets/editorial/light/link-showcase.svg" alt="CareerPilot architecture and showcase" height="30"/>
-    </picture>
-  </a>
-  <a href="https://github.com/ManpreetS2/CareerPilot/actions/workflows/ci.yml" style="display:inline-block;text-decoration:none;border:0;margin:4px 6px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-ci.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-ci.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-ci.svg"/>
-      <img src="assets/editorial/light/link-ci.svg" alt="CareerPilot CI workflow" height="30"/>
-    </picture>
-  </a>
+<a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+<a href="mailto:manpreetsm2@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
+<a href="https://github.com/ManpreetS2?tab=repositories"><b>All repositories</b></a>
 </p>
-
-<!-- 03 — PROJECTS -->
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s03.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s03.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s03.svg"/>
-  <img src="assets/editorial/light/s03.svg" alt="03 — PROJECTS" width="100%"/>
-</picture>
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/projects.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/projects.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/projects.svg"/>
-  <img src="assets/editorial/light/projects.svg" alt="Selected projects: IntegrationLab, R.E.A.C.T., EquityTrace, Minecraft AI Civilization" width="100%"/>
-</picture>
-
-<p align="center">
-  <a href="https://github.com/ManpreetS2/IntegrationLab" style="display:inline-block;text-decoration:none;border:0;margin:4px 4px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-proj-01.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-proj-01.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-proj-01.svg"/>
-      <img src="assets/editorial/light/link-proj-01.svg" alt="01 IntegrationLab repository" height="28"/>
-    </picture>
-  </a>
-  <a href="https://github.com/ManpreetS2/R.E.A.C.T" style="display:inline-block;text-decoration:none;border:0;margin:4px 4px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-proj-02.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-proj-02.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-proj-02.svg"/>
-      <img src="assets/editorial/light/link-proj-02.svg" alt="02 R.E.A.C.T. repository" height="28"/>
-    </picture>
-  </a>
-  <a href="https://github.com/ManpreetS2/EquityTrace" style="display:inline-block;text-decoration:none;border:0;margin:4px 4px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-proj-03.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-proj-03.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-proj-03.svg"/>
-      <img src="assets/editorial/light/link-proj-03.svg" alt="03 EquityTrace repository" height="28"/>
-    </picture>
-  </a>
-  <a href="https://github.com/ManpreetS2/Minecraft-Ai-Civilization" style="display:inline-block;text-decoration:none;border:0;margin:4px 4px;">
-    <picture>
-      <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-proj-04.svg"/>
-      <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-proj-04.svg"/>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-proj-04.svg"/>
-      <img src="assets/editorial/light/link-proj-04.svg" alt="04 Minecraft AI Civilization repository" height="28"/>
-    </picture>
-  </a>
-</p>
-
-<!-- 04 — SYSTEM MAP -->
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s04.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s04.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s04.svg"/>
-  <img src="assets/editorial/light/s04.svg" alt="04 — SYSTEM MAP" width="100%"/>
-</picture>
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/system-map.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/system-map.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/system-map.svg"/>
-  <img src="assets/editorial/light/system-map.svg" alt="System map with CareerPilot at the center, connecting products, AI experimentation, integrations, and EquityTrace quantitative research" width="100%"/>
-</picture>
-
-<!-- 05 — TOOLKIT -->
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s05.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s05.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s05.svg"/>
-  <img src="assets/editorial/light/s05.svg" alt="05 — TOOLKIT" width="100%"/>
-</picture>
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/toolkit.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/toolkit.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/toolkit.svg"/>
-  <img src="assets/editorial/light/toolkit.svg" alt="Toolkit: Languages Python TypeScript Java JavaScript SQL; Backend FastAPI Node.js REST APIs; Frontend React JavaFX; Data PostgreSQL SQLite DuckDB; Tooling Git Docker GitHub Actions pytest Vitest Playwright JUnit" width="100%"/>
-</picture>
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/footer.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/footer.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/footer.svg"/>
-  <img src="assets/editorial/light/footer.svg" alt="Manpreet Singh — open to software engineering and solutions engineering internships. Bay Area · De Anza → SJSU / 2027." width="100%"/>
-</picture>
-
-<div align="center">
-  <p align="center">
-    <a href="https://github.com/ManpreetS2" style="display:inline-block;text-decoration:none;border:0;margin:0 6px;">
-      <picture>
-        <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-github.svg"/>
-        <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-github.svg"/>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-github.svg"/>
-        <img src="assets/editorial/light/link-github.svg" alt="GitHub" height="26"/>
-      </picture>
-    </a>
-    <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/" style="display:inline-block;text-decoration:none;border:0;margin:0 6px;">
-      <picture>
-        <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-linkedin.svg"/>
-        <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-linkedin.svg"/>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-linkedin.svg"/>
-        <img src="assets/editorial/light/link-linkedin.svg" alt="LinkedIn" height="26"/>
-      </picture>
-    </a>
-    <a href="mailto:manpreetsm2@gmail.com" style="display:inline-block;text-decoration:none;border:0;margin:0 6px;">
-      <picture>
-        <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/link-email.svg"/>
-        <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/link-email.svg"/>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/link-email.svg"/>
-        <img src="assets/editorial/light/link-email.svg" alt="Email" height="26"/>
-      </picture>
-    </a>
-  </p>
-</div>
