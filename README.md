@@ -1,4 +1,4 @@
-<!-- Profile portfolio — Portfolio 2.0 hybrid IA (main frozen; candidate branch). -->
+<!-- Profile portfolio — Portfolio 2.0 hybrid Studio–Signal Monument IA. -->
 
 <div align="center">
 

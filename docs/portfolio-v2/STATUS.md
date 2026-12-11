@@ -1,34 +1,18 @@
-# Portfolio 2.0 — Status
+# Portfolio 2.0 status
 
-**Updated:** 2026-12-11T06:12Z
+Updated: 2026-12-11T06:35Z
 
-**Live profile:** `main` — **frozen** until owner approval of candidate  
-**Candidate branch:** `portfolio/v2-candidate` — CODDEX top-5 revise landed; awaiting owner GitHub preview + recruiter re-check  
-**Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/2  
-**Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
-**Constraints:** draft PRs only; zero extra cost; no fake metrics; no installs of Taste/Emil/UI-UX-Pro-Max (principles only per TOOL_DECISIONS.md)
+## Publish
+Owner approved publishing. Candidate tip `f25b240` (+ publish banner commit) → `main` via PR #2.
 
-## Current phase — REVIEW (post-implementation)
+## Independent reviews
+| Lane | Result |
+|---|---|
+| Composer visual/sanitizer | **APPROVE** |
+| CODDEX recruiter | REVISE → revise @ `a9ef614` → **REREVIEW APPROVE** @ `7ca5471` |
 
-Hybrid **Studio–Signal Monument** landed on candidate per [OVERHAUL_SYNTHESIS.md](OVERHAUL_SYNTHESIS.md): monumental cover, Markdown WHOAMI, elevated system map, three letterboxed feature stories, live-duo header, evidence cells with proof contracts, research honesty, colophon. **No `main` merge until owner + CODDEX review.**
-
-| Agent | Assignment |
-|-------|------------|
-| Composer | **GP-VISUAL-OVERHAUL-REVISE** — DONE (push tip on branch) |
-| CODDEX | Re-review after owner preview |
-| Owner | 390/desktop light/dark viewport eyeball; approve before `main` |
-
-## Completed on candidate (do not redo)
-
-- Direction 1 text polish, CareerPilot proof-before-image, StrikeCaller demo-first, secondary compress, ownership/freshness
-- Asset/link audits, claims audit, tool decisions (Impeccable skipped, Recordly deferred)
-- Option A hero proof wiring (incremental — insufficient vs new overhaul ask)
-
-## Rules
-
-1. Never force-push or merge to `main` without owner auth.
-2. Candidate work stays on `portfolio/v2-candidate` (+ draft PRs).
-3. Claims must be verifiable from public repos/releases/READMEs.
-4. Private personal apps are omitted from the public profile.
-5. Preserve WHOAMI locked content intent; redesign presentation.
-6. GitHub sanitizer: no script/style/inline SVG; light/dark/mobile via `<picture>`; identity/versions/contact as real Markdown text.
+## Pre-merge verification
+- Local README assets: 50/50 present
+- External links: 32/32 HTTP 200 (LinkedIn bot-restricted 405; not treated as broken)
+- Releases: CareerPilot v1.0.0, StrikeCaller v1.4.0 confirmed
+- Live demos: StrikeCaller + System-Down-Simulator GitHub Pages 200

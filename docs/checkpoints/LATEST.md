@@ -1,11 +1,6 @@
-# Portfolio 2.0 checkpoint
+# Latest checkpoint
 
-Updated: 2026-12-11T22:15Z
+Updated: 2026-12-11T06:35Z
 
-- **COORD_CHECKPOINT** GP-VISUAL-OVERHAUL-REVISE READY @ `a9ef614` — [checkpoint](COORD_CHECKPOINT-2026-12-11-visual-revise.md)
-- **COORD_CHECKPOINT** GP-VISUAL-OVERHAUL-REVIEW READY (Composer visual/sanitizer) @ `0cf6495` on `portfolio/v2-candidate`
-- **COORD_CHECKPOINT** Recruiter review #5 — ownership statements and link freshness (Composer) @ `607ae6b` on `portfolio/v2-candidate`
-- README: evidence-backed “My role” on featured projects; role column on secondary/research tables; Minecraft design-intent wording
-- [OWNERSHIP_AND_FRESHNESS.md](../portfolio-v2/OWNERSHIP_AND_FRESHNESS.md): contributor evidence + README link re-check
-- `main` frozen; draft PR #2 only — no merge
-- No Impeccable/Recordly installs
+## Publish
+Owner approved Portfolio 2.0 → `main`. Independent reviews APPROVE (Composer + CODDEX rereview). Assets/links re-verified at publish time.
