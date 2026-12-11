@@ -30,3 +30,5 @@
 - Internship-seeking clarity (De Anza → SJSU)
 
 | GP-PROOF-HONESTY | P0 | D | DONE | Hero/README only published release tags; scrub private-app name from public docs | Cursor | after C1 audit |
+
+| GP-TOOL-DECISIONS | P2 | D | DONE | TOOL_DECISIONS.md + measured GH markdown constraints | #3 @ `369aa49` | on candidate |
