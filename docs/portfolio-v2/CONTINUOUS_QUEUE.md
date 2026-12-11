@@ -1,34 +1,28 @@
 # Portfolio 2.0 — Continuous queue
 
-**Updated:** 2026-12-11T21:15Z  
+**Updated:** 2026-12-11T05:50Z  
 **Charter:** Premium multi-product developer portfolio README. Live `main` stays as-is until owner approves candidate.
 
 | ID | Pri | Lane | Status | Summary | Owner | Notes |
 |----|-----|------|--------|---------|-------|-------|
-| GP-CLAIMS-AUDIT | P0 | A | DONE | Audit every product claim vs public repo evidence; list unverifiable lines | Claude 1 | Fail-closed: demote/remove weak claims |
-| GP-DESIGN-PROPOSE | P0 | A | DONE | Propose 2–3 visual/IA options inspired by Mukund604 (hero film/product-first, not clone) | Claude 1 | Document in docs/portfolio-v2/ |
-| GP-ASSET-VERIFY | P0 | C | DONE | Verify assets/, remote images, demo links, badges resolve | CODEX | Terra Low; report dead links |
-| GP-RECRUITER-REVIEW | P0 | E | DONE | Independent recruiter-appeal critique of live + candidate direction | CODDEX | Terra Medium; no implementation |
-| GP-VISUAL-REDESIGN | P1 | B | IN_PROGRESS | Conservative Option A on candidate (hero proof + README section SVGs) | Composer | DESIGN_PROPOSALS.md fallback |
-| GP-PRIVATE-APP-HONESTY | P0 | A | DONE | Private personal apps omitted from public profile | claims audit | no public URL |
-| GP-CANDIDATE-PR | P1 | D | QUEUED | Draft PR portfolio/v2-candidate → main for owner review only | Cursor | no merge |
+| GP-CLAIMS-AUDIT | P0 | A | DONE | Audit every product claim vs public repo evidence | Claude 1 | |
+| GP-DESIGN-PROPOSE | P0 | A | DONE | Earlier 3 directions (incremental) | Claude 1 | superseded by overhaul |
+| GP-ASSET-VERIFY | P0 | C | DONE | Link/media audit | CODEX | |
+| GP-RECRUITER-REVIEW | P0 | E | DONE | Earlier recruiter critique | CODDEX | re-run after overhaul |
+| GP-VISUAL-REDESIGN | P1 | B | DONE | Option A incremental | Composer | insufficient vs overhaul ask |
+| GP-PRIVATE-APP-HONESTY | P0 | A | DONE | Private apps omitted | | |
+| GP-PROOF-HONESTY | P0 | D | DONE | Only published release tags in hero | Cursor | |
+| GP-TOOL-DECISIONS | P2 | D | DONE | Render constraints + Taste/Emil/UIUX principles | #3 | |
+| GP-DIR1-POLISH…OWNERSHIP | P1 | D | DONE | Recruiter #1–#5 text polish | Composer | |
+| GP-VISUAL-OVERHAUL-DIRS | P0 | D | IN_PROGRESS | Three independent major visual directions (A/B/C) | Composer×2 + Claude | async |
+| GP-VISUAL-OVERHAUL-SYNTH | P0 | D | QUEUED | Cursor synthesizes strongest elements → implement on candidate | Cursor | after dirs |
+| GP-VISUAL-OVERHAUL-REVIEW | P0 | E | QUEUED | Independent visual + recruiter review of rendered preview | CODDEX + Composer | after impl |
+| GP-CANDIDATE-PR | P1 | D | QUEUED | Keep draft PR #2 updated; no merge to main | Cursor | owner approval gate |
 
-## Mukund604 patterns to adapt (not copy)
+## Overhaul constraints (non-negotiable)
 
-- Product-first narrative with concrete outcomes and stack lines
-- Hero that states role + openness + proof points (only if verifiable for Manpreet)
-- Deep-dives in `<details>` for engineering substance
-- Dark/light media pairs
-- Apps/products grid with real screenshots when available
-- Research/publications only if real
-
-## Manpreet live strengths to keep
-
-- Editorial SVG system (light/dark/mobile)
-- CareerPilot flagship with screenshots/demo/architecture
-- Honest Minecraft “not yet verified” wording
-- Internship-seeking clarity (De Anza → SJSU)
-
-| GP-PROOF-HONESTY | P0 | D | DONE | Hero/README only published release tags; scrub private-app name from public docs | Cursor | after C1 audit |
-
-| GP-TOOL-DECISIONS | P2 | D | DONE | TOOL_DECISIONS.md + measured GH markdown constraints | #3 @ `369aa49` | on candidate |
+- Surpass Mukund604 visually; do not copy claims/assets
+- No shields/snakes/stat widgets; no fabricated metrics
+- GitHub sanitizer limits (TOOL_DECISIONS.md)
+- WHOAMI intent locked; presentation redesignable
+- Light/dark + mobile; expandable depth in `<details>`
