@@ -1,8 +1,8 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T21:30Z
+**Updated:** 2026-12-11T21:45Z
 
-**COORD_CHECKPOINT:** Recruiter review change #4 on candidate (secondary projects & research). Compact status-first tables; screenshots and deep engineering notes in expandable sections; prototype/staged-data caveats beside claims. No Impeccable/Recordly installs; `main` still frozen. Tip: `f5ba0a6`.  
+**COORD_CHECKPOINT:** Recruiter review change #5 on candidate (ownership & freshness). Evidence-backed role statements on featured projects; role columns on secondary/research tables; README links re-checked (200); prototype/staged caveats unchanged beside claims. No Impeccable/Recordly installs; `main` still frozen. Tip: `607ae6b`.  
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  
