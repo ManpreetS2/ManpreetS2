@@ -1,6 +1,6 @@
 # Latest checkpoint
 
-Updated: 2026-12-11T06:35Z
+Updated: 2026-12-11T06:50Z
 
-## Publish
-Owner approved Portfolio 2.0 → `main`. Independent reviews APPROVE (Composer + CODDEX rereview). Assets/links re-verified at publish time.
+## Portfolio 2.1
+Candidate branch `portfolio/v2.1-candidate` — compact editorial READY for independent review.
