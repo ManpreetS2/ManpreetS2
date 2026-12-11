@@ -1,9 +1,9 @@
 # GP-V21-COMPACT-REVIEW — Composer (visual / sanitizer)
 
 **Reviewer:** Composer 2.5 Medium (visual / sanitizer lane)  
-**When:** 2026-12-11T22:52Z  
+**When:** 2026-12-11T22:52Z (amended 2026-12-11T23:02Z)  
 **Branch:** `portfolio/v2.1-candidate`  
-**Impl commit:** `969accd` · **Content reviewed @:** `969accd` · **Review doc tip:** `f017ab8f165f6818253260b4a012094b61031200`  
+**Impl commit:** `969accd` · **Content reviewed @:** `5f00f46` (CODDEX REVISE copy) · **Review doc tip:** *(branch HEAD after amend commit)*  
 **Compare base:** `origin/main` (Portfolio 2.0 @ `cb85347`)  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/5 (`main` frozen)  
 **Brief:** [V2_1_COMPACT_BRIEF.md](../V2_1_COMPACT_BRIEF.md)
@@ -12,14 +12,16 @@
 
 Portfolio 2.1 meets the compact brief: materially less scroll via editorial density (not typographic shrink), Monument anchors retained, progressive disclosure intact, and sanitizer-safe constructs. Honesty caveats from 2.0 are mostly preserved in inline copy, table cells, and research bullets; one StrikeCaller omission rationale moved out of the primary scan — ranked P2 polish only, not a block.
 
+**Amendment @ `5f00f46`:** Independent re-check after [CODDEX REVISE](V21_COMPACT_REVIEW-CODDEX.md) copy landed (`fix(portfolio): restore CareerPilot licence boundary and focus line`). Verified hero **Focus** line and CareerPilot “not an open-source licence” wording; `gh api markdown` smoke on `5f00f46:README.md` unchanged (no script/style). [CODDEX re-review](V21_COMPACT_REREVIEW-CODDEX.md) **APPROVE** on same tip. Verdict remains **APPROVE**.
+
 ---
 
 ## 1. Scroll reduction (density vs cramped)
 
 | Metric | Portfolio 2.0 (`main`) | 2.1 candidate | Delta |
 | --- | --- | --- | --- |
-| README lines | 293 | 154 | **−47%** |
-| README bytes | ~19.5 KB | ~9.3 KB | **−52%** |
+| README lines | 293 | 156 @ `5f00f46` | **−47%** |
+| README bytes | ~19.5 KB | ~9.5 KB @ `5f00f46` | **−51%** |
 | `<picture>` bands (above fold + sections) | 16 | 4 | By design (brief) |
 
 Composition removes duplicate WHOAMI, decorative openers/letterbox/live-header/section mats (`s04`/`s05`), and folds system map + extra flagship UI into `<details>`. Body copy remains full sentences with role links and proof URLs — not micro-type or bullet-only stubs. **Pass** for “density not cramped shrink.”
@@ -99,7 +101,8 @@ Rendered via `gh api markdown` (GFM, `ManpreetS2/ManpreetS2` context): `<table>`
 
 | Topic | 2.0 | 2.1 | Status |
 | --- | --- | --- | --- |
-| CareerPilot synthetic / not hosted SaaS | Proof contract | Italic under role + alt text | **Met** |
+| CareerPilot synthetic / licence / not hosted SaaS | Proof contract | Italic: synthetic + not open-source licence + not SaaS | **Met** @ `5f00f46` |
+| WHOAMI focus (full-stack / applied AI / quant) | `## Whoami` block | Hero **Focus** line @ `5f00f46` | **Met** |
 | StrikeCaller activity vs technique | Body + contract | Table subtitle | **Met** |
 | StrikeCaller live vs tag / MMA counts | Contract + details | Details only | **Met** (depth) |
 | StrikeCaller omitted home / `package.json` versions | **What this does not show** | Not stated in primary view | **Gap** (P2) |
@@ -118,7 +121,7 @@ No new invented metrics spotted; numbers (**225**, **300**, **12** scenarios, **
 | Brief item | Status |
 | --- | --- |
 | ~40–50% scroll cut | **Met** (~47% lines) |
-| Remove duplicate Whoami | **Met** (focus narrative trimmed; status/education in hero) |
+| Remove duplicate Whoami | **Met** (status/education in hero; **Focus** line restores intent @ `5f00f46`) |
 | Remove decorative bands listed | **Met** |
 | System map in `<details>` | **Met** |
 | Flagship one hero + depth in `<details>` | **Met** |
@@ -134,7 +137,6 @@ No new invented metrics spotted; numbers (**225**, **300**, **12** scenarios, **
 | Pri | Item | Action |
 | --- | --- | --- |
 | P2 | StrikeCaller screen-selection honesty | Add one italic line under the live-demo table (or StrikeCaller cell): home dashboard omitted; unreleased version labels not shown — mirrors 2.0 proof contract |
-| P3 | WHOAMI narrative | Optional single sentence under hero if owner wants “building end-to-end…” warmth without restoring `## Whoami` |
 | P3 | LIVE visual accent | Brief removed `live-duo-header`; optional micro “LIVE” text in `### Live demos` if scan feels too quiet vs 2.0 |
 | P4 | Evidence table on 320px | Owner preview only; consider shortening “Check” header if wrap looks noisy |
 
@@ -142,4 +144,4 @@ No new invented metrics spotted; numbers (**225**, **300**, **12** scenarios, **
 
 ## Sign-off
 
-**APPROVE** for compact editorial from the visual/sanitizer lane, pending parallel CODDEX review and owner GitHub preview on PR #5. No merge to `main` without owner auth.
+**APPROVE** for compact editorial @ `5f00f46` from the visual/sanitizer lane. CODDEX compact re-review **APPROVE** on the same impl tip; owner GitHub preview and measured scroll/mobile gates remain owner-side. No merge to `main` without owner auth.

@@ -1,19 +1,19 @@
 # COORD_CHECKPOINT — GP-V21-COMPACT-REVIEW-COMPOSER
 
-**When:** 2026-12-11T22:52Z  
+**When:** 2026-12-11T22:52Z · **Amended:** 2026-12-11T23:02Z  
 **Lane:** Visual / sanitizer (Composer 2.5 Medium)  
 **Branch:** `portfolio/v2.1-candidate`  
-**Reviewed impl:** `969accd` · **Tip SHA:** `f017ab8f165f6818253260b4a012094b61031200`  
+**Reviewed impl:** `5f00f46` (CODDEX REVISE README) · **Prior baseline:** `969accd`  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/5 (`main` frozen)
 
 ## Status
 
-`COORD_CHECKPOINT GP-V21-COMPACT-REVIEW-COMPOSER status=APPROVE tip=f017ab8f165f6818253260b4a012094b61031200`
+`COORD_CHECKPOINT GP-V21-COMPACT-REVIEW-COMPOSER status=APPROVE tip=<docs commit on push>`
 
 ## Delivered
 
 - [V21_COMPACT_REVIEW-COMPOSER.md](../portfolio-v2/reviews/V21_COMPACT_REVIEW-COMPOSER.md) — independent compact editorial review  
-- Verdict: **APPROVE** (optional P2–P4 polish only)
+- Verdict: **APPROVE** @ `5f00f46` — amended after licence + Focus copy (optional P2/P3/P4 only)
 
 ## Verification (Composer lane)
 
