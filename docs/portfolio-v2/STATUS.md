@@ -1,8 +1,8 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T21:15Z
+**Updated:** 2026-12-11T21:22Z
 
-**COORD_CHECKPOINT:** Direction 1 recruiter polish on candidate (Composer idle). First-screen Markdown proof line (CareerPilot v1.0.0, StrikeCaller v1.4.0, PagePulse without version), text contact links, flagship/StrikeCaller copy before screenshots, research “What it does not show” column, JavaBankingSystem link. No Impeccable/Recordly installs; `main` still frozen. Tip: `89d9e0e`.  
+**COORD_CHECKPOINT:** Recruiter review change #3 on candidate (StrikeCaller). Live demo link and concise try-it copy before screenshots; scope states activity tracking (not technique accuracy). Demo URL verified HTTP 200. No Impeccable/Recordly installs; `main` still frozen. Tip: see branch head after push.  
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate`  
 **Reference (structure/appeal only — do not copy claims/assets):** https://github.com/Mukund604  

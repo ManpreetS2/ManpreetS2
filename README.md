@@ -104,11 +104,11 @@ Source-visible portfolio project; not an open-source license or hosted service.
 
 ### StrikeCaller — live training product
 
-A free, local-first combination coach for boxing, Muay Thai and MMA striking. **[Try it live](https://manpreets2.github.io/StrikeCaller/)** in the browser — adaptive timing, spoken cues, offline training and browser-local session history (tracks activity, not technique accuracy).
+**[Try it live](https://manpreets2.github.io/StrikeCaller/)** · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
+
+Free, local-first combination coach for boxing, Muay Thai and MMA striking. In the browser you can run adaptive timed rounds with spoken cues, train offline, and review browser-local session history. **Tracks activity, not technique accuracy.**
 
 **300 curated combinations · 3 striking disciplines** · React · TypeScript · Vite · IndexedDB · Web Speech API
-
-[Try it live](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
 
 <a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/01-home-desktop.png" width="100%" alt="StrikeCaller training dashboard"/></a>
 
