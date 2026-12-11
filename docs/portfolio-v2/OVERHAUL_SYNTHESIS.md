@@ -1,40 +1,48 @@
-# Visual overhaul — synthesis criteria (pre-brief)
+# Visual overhaul — synthesis (chosen)
 
-**Updated:** 2026-12-11T05:50Z  
-Awaiting DIR-A / DIR-B / DIR-C briefs. This file records how Cursor will choose and combine.
+**Updated:** 2026-12-11T05:55Z  
+**Candidate:** `portfolio/v2-candidate` · **`main` frozen**  
+**Briefs:** [DIR-A](directions/DIR-A-STUDIO-SHOWCASE.md) · [DIR-B](directions/DIR-B-SIGNAL-ARCHITECTURE.md) · [DIR-C](directions/DIR-C-EDITORIAL-MONUMENT.md)
 
-## Status snapshot (pre-overhaul)
+## Verdict
 
-| Item | State |
-|------|--------|
-| Candidate tip | `d8d8f10` on `portfolio/v2-candidate` |
-| Live `main` | frozen |
-| Prior work | Recruiter honesty + Option A incremental — still reads as conventional README |
-| Gap vs Mukund604 | Mukund leads with full-bleed product media + architecture diagrams as first-class visuals; our tables/secondary systems underplay screenshots |
+Implement **hybrid Studio–Signal Monument** (not a pure copy of A, B, or C).
 
-## Selection rubric (Taste / Emil / UI UX Pro Max principles)
+| Take from | Element |
+|-----------|---------|
+| **C Editorial Monument** | Cover-first composition; one cropped still per feature; WHOAMI as selectable Markdown; **no primary project tables**; magazine feature order CareerPilot → StrikeCaller → System Down; avoid StrikeCaller home (shows nonexistent v1.5.0) and System Down HUD crop that looks like real traffic |
+| **A Studio Showcase** | Letterbox / matte frames around product stills; “Now playing” dual live demos immediately after flagship; product-cinema pacing |
+| **B Signal Architecture** | Fixed proof contract under each product (`What you can check` / `What this does not show`); elevate `system-map` as index after WHOAMI; architecture diagram as a first-class band inside CareerPilot `<details>`; signal accent for LIVE |
 
-1. **One idea per section** (Taste) — flagship, live products, evidence systems, research each get one job.
-2. **Motion only if it explains** (Emil) — prefer static; any SVG motion must respect `prefers-reduced-motion` (generator already does).
-3. **Hierarchy & contrast** (UI UX Pro Max) — name/role/proof in first viewport at 390px light+dark; type contrast ≥4.5:1.
-4. **Product screenshots as primary visual plane** for CareerPilot + StrikeCaller (Mukund-level ambition).
-5. **Architecture diagrams** as first-class bands, not afterthought links.
-6. **Expandable depth** via `<details>` — no wall of engineering on first scan.
-7. **No shields, snakes, fake metrics, template badge rows.**
+## Explicitly rejected
 
-## Planned synthesis (unless briefs overturn)
+- Bodoni / `fontTools` outlining (C) — needs owner tool approval; use **large system mono** for monument scale instead (zero cost).
+- Direction-3 style primary index table as the page’s visual identity.
+- Film-forward hero MP4 (blocked on owner media).
+- Shields, snakes, fake metrics, version numbers baked into hero SVGs.
 
-Combine:
-- **A Studio Showcase:** full-bleed product bands + premium section frames
-- **B Signal Architecture:** system-map index + “what you can check / does not show” honesty lines
-- **C Editorial Monument:** stronger hero typography / whitespace (without losing real-text identity)
+## Information architecture (implement)
 
-Avoid: Direction 3-style primary table; film-forward hero (blocked on owner media).
+1. **Cover** — monumental mono name SVG (light/dark/mobile) + Markdown identity / role / education / proof / contact  
+2. **WHOAMI** — locked wording as real Markdown (not only SVG)  
+3. **System map** — existing `system-map.svg` elevated  
+4. **I · CareerPilot** — opener + one still + proof contract + links; depth + architecture in `<details>`  
+5. **II · StrikeCaller** — opener + session still (not home v1.5.0) + Try live + proof contract; depth in `<details>`  
+6. **III · System Down** — opener + cropped incident still + Play live + proof contract; depth in `<details>`  
+7. **Evidence systems** — PagePulse / IntegrationLab / EquityTrace as short Markdown cells with proof contracts; screenshots only in `<details>`  
+8. **Research** — honesty lines kept visible  
+9. **Colophon** — toolkit + Java evidence + education + contact  
 
-## Implementation path
+## Asset work
 
-1. Extend `scripts/generate_editorial_svgs.py` for new section frames / project cards / hero.
-2. Rewrite README IA on candidate only.
-3. `gh api markdown` + html_preview / screenshots for light+dark+mobile.
-4. Independent CODDEX recruiter + Composer visual review.
-5. Owner approval before any `main` change.
+Extend `scripts/generate_editorial_svgs.py`:
+
+- `cover-monument.{light,dark}` + mobile  
+- `opener-{careerpilot,strikecaller,systemdown}.{light,dark}` + mobile  
+- `letterbox-frame.{light,dark}` (+ mobile)  
+- `live-duo-header.{light,dark}` (+ mobile)  
+- Keep existing system-map / toolkit / footer; retire redundant image link-button row from first viewport  
+
+## Gate
+
+Independent recruiter + visual review of **rendered** GitHub preview before any `main` change.
