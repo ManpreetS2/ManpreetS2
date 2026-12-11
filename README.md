@@ -81,11 +81,11 @@ Seeking **software engineering** and **solutions engineering** internships. Comp
   <img src="assets/editorial/light/flagship-meta.svg" alt="CareerPilot — evidence-driven job search workspace. Python, FastAPI, React, TypeScript, SQLite, Chrome extension." width="100%"/>
 </picture>
 
-A local, self-hostable engineering project that turns résumé evidence into explainable job matches and human-approved application materials. Browser assistance never submits applications on the user's behalf.
+Candidates need explainable job matches and application materials they can approve—grounded in their own résumé evidence, not opaque scores or silent auto-submit flows.
 
-**Engineering decision:** deterministic Fit scoring with source-traced evidence; fingerprint-based invalidation when résumé or job inputs change.
+**Engineering decision:** deterministic Fit scoring with source-traced evidence and explicit unknowns.
 
-[Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
+**Self-hostable and source-visible** (not a hosted SaaS): [Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
 
 <a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
 
