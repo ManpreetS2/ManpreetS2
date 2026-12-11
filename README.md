@@ -35,18 +35,13 @@ I care about clear interfaces, reliable systems, and results I can explain.
 **Education** · Computer Science · De Anza College → SJSU (Spring 2027)
 
 <picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/s02-system-map.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/s02-system-map.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/s02-system-map.svg"/>
-  <img src="assets/editorial/light/s02-system-map.svg" alt="Section 02 — system map index" width="100%"/>
-</picture>
-
-<picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/system-map.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/system-map.svg"/>
   <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/system-map.svg"/>
   <img src="assets/editorial/light/system-map.svg" alt="System map — CareerPilot flagship connected to products, integrations, AI experimentation, and quant research" width="100%"/>
 </picture>
+
+### CareerPilot
 
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/opener-careerpilot.svg"/>
@@ -61,11 +56,9 @@ Candidates need explainable job matches and application materials they can appro
 
 **My role:** Primary author and maintainer (largest share of public GitHub commits; additional collaborator commits on the repository). Implemented the Fit scoring pipeline in [`scoring_orchestrator.py`](https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py).
 
-**What you can check:** [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0), [demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4), scoring code linked above.
+**What you can check:** [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0), scoring code linked above, [repository](https://github.com/ManpreetS2/CareerPilot), [demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4), and [architecture diagram](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg).
 
 **What this does not show:** Screenshots use synthetic sample data. Source-visible portfolio project—not an open-source license or hosted SaaS.
-
-**Self-hostable and source-visible:** [Repository](https://github.com/ManpreetS2/CareerPilot) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture diagram](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
 
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/letterbox-frame.svg"/>
@@ -105,6 +98,8 @@ Candidates need explainable job matches and application materials they can appro
   <img src="assets/editorial/light/live-duo-header.svg" alt="Now playing — StrikeCaller and System Down browser demos" width="100%"/>
 </picture>
 
+### StrikeCaller
+
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/opener-strikecaller.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/opener-strikecaller.svg"/>
@@ -116,9 +111,9 @@ Free, local-first combination coach for boxing, Muay Thai and MMA striking. Time
 
 **Try it live:** [manpreets2.github.io/StrikeCaller](https://manpreets2.github.io/StrikeCaller/) · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
 
-**My role:** Author and maintainer (sole human author on the public repository). Built session pacing and combination generation in [`sessionEngine.ts`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/engines/sessionEngine.ts); combination totals are covered by Vitest in [`mmaStriking.v15.test.tsx`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx).
+**My role:** Author and maintainer (sole human author on the public repository). Built session pacing and combination generation in [`sessionEngine.ts`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/engines/sessionEngine.ts).
 
-**What you can check:** Live site, [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0), combination count tests (100 + 125 + 75 = 300 across disciplines).
+**What you can check:** [Live site](https://manpreets2.github.io/StrikeCaller/) (tracks current `main`; version may differ from tagged releases), [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) (boxing and Muay Thai — **225** curated combinations per release notes), and on current `main` MMA striking plus Vitest count coverage (100 + 125 + 75 = **300** across three disciplines) in [`mmaStriking.v15.test.tsx`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx).
 
 **What this does not show:** No published release for versions listed only in `package.json`; home dashboard screen omitted here because it displays an unreleased version label.
 
@@ -152,6 +147,8 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues, a
 
 </details>
 
+### System Down
+
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/opener-systemdown.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/opener-systemdown.svg"/>
@@ -169,6 +166,8 @@ Play on-call in the browser: balance reliability, budget, time, and customer tru
 
 **What this does not show:** All metrics in the UI are **in-game simulation values**, not real production traffic.
 
+*Simulated incident triage — headline numbers are part of the game.*
+
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/letterbox-frame.svg"/>
   <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/letterbox-frame.svg"/>
@@ -176,7 +175,7 @@ Play on-call in the browser: balance reliability, budget, time, and customer tru
   <img src="assets/editorial/light/letterbox-frame.svg" alt="" width="100%"/>
 </picture>
 
-<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" width="100%" alt="System Down simulated incident board — figures shown are in-game stats, not real traffic"/></a>
+<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="assets/editorial/systemdown-incident-crop.webp" width="100%" alt="System Down — cropped incident triage view (simulation); top-row traffic/revenue stats omitted"/></a>
 
 <picture>
   <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/letterbox-frame-bottom.svg"/>
@@ -185,12 +184,12 @@ Play on-call in the browser: balance reliability, budget, time, and customer tru
   <img src="assets/editorial/light/letterbox-frame-bottom.svg" alt="" width="100%"/>
 </picture>
 
-*Simulated incident triage; headline numbers are part of the game.*
-
 <details>
 <summary><b>Scenario mechanics and full dashboard</b></summary>
 
 Timed triage loops, evidence investigation, and postmortem flows — see the repository README for scenario structure.
+
+<p><a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" width="100%" alt="Full simulated incident dashboard — all figures are in-game stats"/></a></p>
 
 </details>
 
