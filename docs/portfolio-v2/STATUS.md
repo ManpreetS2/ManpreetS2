@@ -1,6 +1,6 @@
 # Portfolio 2.0 — Status
 
-**Updated:** 2026-12-11T06:05Z
+**Updated:** 2026-12-11T06:00Z
 
 **Live profile:** `main` — **frozen** until owner approval of candidate  
 **Candidate branch:** `portfolio/v2-candidate` — hybrid visual overhaul **implemented** (awaiting recruiter/visual review)  
@@ -14,7 +14,8 @@ Hybrid **Studio–Signal Monument** landed on candidate per [OVERHAUL_SYNTHESIS.
 
 | Agent | Assignment |
 |-------|------------|
-| CODDEX + Composer | **GP-VISUAL-OVERHAUL-REVIEW** — rendered GitHub preview, recruiter scan |
+| CODDEX | **GP-VISUAL-OVERHAUL-REVIEW** (recruiter/honesty) |
+| Composer | **GP-VISUAL-OVERHAUL-REVIEW** (visual/sanitizer rendered) |
 | Owner | Approve or request revisions before `main` promotion |
 
 ## Completed on candidate (do not redo)
