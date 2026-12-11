@@ -1,6 +1,5 @@
 # Latest checkpoint
 
-Updated: 2026-12-11T06:35Z
+Updated: 2026-12-11T07:00Z
 
-## Publish
-Owner approved Portfolio 2.0 → `main`. Independent reviews APPROVE (Composer + CODDEX rereview). Assets/links re-verified at publish time.
+Portfolio 2.1 published to main; development frozen. Capacity → MacroFuel.

@@ -1,18 +1,14 @@
-# Portfolio 2.0 status
+# Portfolio status
 
-Updated: 2026-12-11T06:35Z
+Updated: 2026-12-11T07:00Z
 
-## Publish
-Owner approved publishing. Candidate tip `f25b240` (+ publish banner commit) → `main` via PR #2.
+## Published
+- Portfolio 2.0 @ `cb85347` (historical)
+- **Portfolio 2.1** compact editorial on `main` via PR #5 (after viewport gate)
 
-## Independent reviews
-| Lane | Result |
-|---|---|
-| Composer visual/sanitizer | **APPROVE** |
-| CODDEX recruiter | REVISE → revise @ `a9ef614` → **REREVIEW APPROVE** @ `7ca5471` |
+## Freeze
+**Portfolio development FROZEN** after 2.1 publish. No Portfolio 2.2 / redesign cycles unless the owner explicitly requests.
+Optional Composer cosmetic suggestions deferred.
 
-## Pre-merge verification
-- Local README assets: 50/50 present
-- External links: 32/32 HTTP 200 (LinkedIn bot-restricted 405; not treated as broken)
-- Releases: CareerPilot v1.0.0, StrikeCaller v1.4.0 confirmed
-- Live demos: StrikeCaller + System-Down-Simulator GitHub Pages 200
+## Reviews (2.1)
+Composer APPROVE · CODDEX REVISE → fix → REREVIEW APPROVE · owner desktop/mobile light/dark viewport PASS.
