@@ -13,6 +13,8 @@
 
 Seeking **software engineering** and **solutions engineering** internships · CS — De Anza → SJSU (Spring 2027)
 
+**Focus:** full-stack engineering · applied AI · quantitative research — backend systems through user-facing products.
+
 **Proof:** [CareerPilot v1.0.0](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [StrikeCaller demo](https://manpreets2.github.io/StrikeCaller/) · [StrikeCaller v1.4.0](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) · [PagePulse](https://github.com/ManpreetS2/PagePulse) (repo; no release tag)
 
 <p align="center">
@@ -31,7 +33,7 @@ Deterministic **Fit** scoring with source-traced evidence and explicit unknowns 
 
 **Role:** Primary author · Fit pipeline in [`scoring_orchestrator.py`](https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py) · [v1.0.0](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [repo](https://github.com/ManpreetS2/CareerPilot) · [demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4)
 
-*Screenshots use synthetic sample data. Source-visible portfolio project — not a hosted SaaS.*
+*Screenshots use synthetic sample data. Source-visible portfolio project — not an open-source licence and not a hosted SaaS.*
 
 <a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot Discover — match verdict with synthetic sample data"/></a>
 
