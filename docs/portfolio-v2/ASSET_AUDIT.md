@@ -74,6 +74,10 @@ GET requests made with system curl, following redirects (30-second timeout). Sta
 
 Checks do not verify image rendering, video playback, link destination content, email delivery, or access from every region or account.
 
+## Recruiter change #5 re-check (2026-12-11 UTC)
+
+Rechecked every outbound URL in the candidate README; all returned **200** except LinkedIn **999** (unchanged). Ownership deep links (`scoring_orchestrator.py`, `sessionEngine.ts`, `mmaStriking.v15.test.tsx`) returned **200**. Contributor evidence and role wording: [OWNERSHIP_AND_FRESHNESS.md](OWNERSHIP_AND_FRESHNESS.md).
+
 ## Link corrections
 
 - Replaced the unavailable StrikeCaller v1.5.0 release link with the published [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0), and removed v1.5.0 claims. A follow-up GET returned **200**.

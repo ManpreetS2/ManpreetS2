@@ -1,6 +1,6 @@
 # Claims audit — profile README
 
-Checked 2026-12-11 UTC. Profile: live `main` `4466740`, candidate `d6c097e`.
+Checked 2026-12-11 UTC. Profile: live `main` `4466740` (frozen); candidate ownership/freshness pass on `portfolio/v2-candidate` (see [OWNERSHIP_AND_FRESHNESS.md](OWNERSHIP_AND_FRESHNESS.md)). Earlier full pass at candidate `d6c097e`.
 
 **What "supported" means here:** the claim has evidence in a public repository (code, tests, files or a published release). Code was read, not built or run, so it does not mean the feature was seen working.
 

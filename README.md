@@ -85,6 +85,8 @@ Candidates need explainable job matches and application materials they can appro
 
 **Engineering decision:** deterministic Fit scoring with source-traced evidence and explicit unknowns.
 
+**My role:** Primary author and maintainer (largest share of public GitHub commits; additional collaborator commits on the repository). Implemented the Fit scoring pipeline in [`scoring_orchestrator.py`](https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py).
+
 **Self-hostable and source-visible** (not a hosted SaaS): [Repository](https://github.com/ManpreetS2/CareerPilot) · [v1.0.0 release](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [Watch demo](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg)
 
 <a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot job discovery workspace with synthetic sample data"/></a>
@@ -107,6 +109,8 @@ Source-visible portfolio project; not an open-source license or hosted service.
 **[Try it live](https://manpreets2.github.io/StrikeCaller/)** · [Repository](https://github.com/ManpreetS2/StrikeCaller) · [v1.4.0 release](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0)
 
 Free, local-first combination coach for boxing, Muay Thai and MMA striking. In the browser you can run adaptive timed rounds with spoken cues, train offline, and review browser-local session history. **Tracks activity, not technique accuracy.**
+
+**My role:** Author and maintainer (sole human author on the public repository). Built session pacing and combination generation in [`sessionEngine.ts`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/engines/sessionEngine.ts); combination counts are covered by Vitest in [`mmaStriking.v15.test.tsx`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx).
 
 **300 curated combinations · 3 striking disciplines** · React · TypeScript · Vite · IndexedDB · Web Speech API
 
@@ -134,12 +138,12 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues an
   <img src="assets/editorial/light/s03.svg" alt="03 — PROJECTS" width="100%"/>
 </picture>
 
-| Project | Status | Problem · differentiator | Proof |
-| :--- | :--- | :--- | :--- |
-| **PagePulse** | Local full-stack app | Monitors pages for substantive changes—not cosmetic noise—and surfaces old vs. new facts with evidence. | [Repository &amp; setup](https://github.com/ManpreetS2/PagePulse) |
-| **IntegrationLab** | Self-hosted · evidence-first | Integration diagnostics: signed Stripe test webhooks, GitHub OAuth, SDK telemetry, operator audit trail. **Dashboard screenshots use staged local data.** | [Repository &amp; setup](https://github.com/ManpreetS2/IntegrationLab) |
-| **System Down** | 12 scenarios · browser game | Play on-call: balance reliability, budget, time and customer trust across incident scenarios. | [Play live](https://manpreets2.github.io/System-Down-Simulator/) · [Repository](https://github.com/ManpreetS2/System-Down-Simulator) |
-| **EquityTrace** | v0.3.2 · Python · DuckDB | Point-in-time SEC filing research with traceable factors and reproducible backtests. **Research tool—not investment advice.** | [Repository &amp; docs](https://github.com/ManpreetS2/EquityTrace) |
+| Project | Status | My role | Problem · differentiator | Proof |
+| :--- | :--- | :--- | :--- | :--- |
+| **PagePulse** | Local full-stack app | Author (repository owner) | Monitors pages for substantive changes—not cosmetic noise—and surfaces old vs. new facts with evidence. | [Repository &amp; setup](https://github.com/ManpreetS2/PagePulse) |
+| **IntegrationLab** | Self-hosted · evidence-first | Primary author (GitHub commits) | Integration diagnostics: signed Stripe test webhooks, GitHub OAuth, SDK telemetry, operator audit trail. **Dashboard screenshots use staged local data.** | [Repository &amp; setup](https://github.com/ManpreetS2/IntegrationLab) |
+| **System Down** | 12 scenarios · browser game | Sole author | Play on-call: balance reliability, budget, time and customer trust across incident scenarios. | [Play live](https://manpreets2.github.io/System-Down-Simulator/) · [Repository](https://github.com/ManpreetS2/System-Down-Simulator) |
+| **EquityTrace** | v0.3.2 · Python · DuckDB | Sole author | Point-in-time SEC filing research with traceable factors and reproducible backtests. **Research tool—not investment advice.** | [Repository &amp; docs](https://github.com/ManpreetS2/EquityTrace) |
 
 <details>
 <summary><b>Screenshots and engineering details (secondary systems)</b></summary>
@@ -162,18 +166,18 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues an
 
 ## AI systems &amp; research prototypes
 
-| Project | Status | Focus (one line) | Caveat · proof |
-| :--- | :--- | :--- | :--- |
-| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Research prototype | Persistent citizens, bounded tools, isolated memory, survival in a shared Minecraft world | **No verified public multi-agent live demo yet** · [Charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md) |
-| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Offline harness demonstrated | Simulator-scored controller revisions; numerical feedback vs. none; sealed held-out evaluation | **No published LLM rankings or production deployment** · [Architecture](https://github.com/ManpreetS2/R.E.A.C.T#architecture) |
-| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Local engineering tool | Read-only observability from task ledgers and GitHub | **Not a hosted service; no write access to task systems** · [Repository](https://github.com/ManpreetS2/agent-mindmap) |
+| Project | Status | My role | Focus (one line) | Caveat · proof |
+| :--- | :--- | :--- | :--- | :--- |
+| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Research prototype | Sole author | Design: persistent citizens, bounded tools, isolated memory, survival in a shared Minecraft world | **No verified public multi-agent live demo yet** · [Charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md) |
+| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Offline harness demonstrated | Primary author | Simulator-scored controller revisions; numerical feedback vs. none; sealed held-out evaluation | **No published LLM rankings or production deployment** · [Architecture](https://github.com/ManpreetS2/R.E.A.C.T#architecture) |
+| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Local engineering tool | Sole author | Read-only observability from task ledgers and GitHub | **Not a hosted service; no write access to task systems** · [Repository](https://github.com/ManpreetS2/agent-mindmap) |
 
 <details>
 <summary><b>Research approach and deeper architecture</b></summary>
 
 I am interested in AI systems that can be evaluated against observable outcomes rather than confident text alone.
 
-- **Minecraft AI Civilization** separates observations, agent decisions, persistent identity and real in-game actions. Multi-agent live demo not yet verified for public claims.
+- **Minecraft AI Civilization** is designed to separate observations, agent decisions, persistent identity and real in-game actions. Multi-agent live demo not yet verified for public claims.
 - **R.E.A.C.T.** separates development revisions from held-out evaluation and uses a physics simulator as the scoring authority. No published model rankings.
 - **Agent Mindmap** reads activity without writing to task ledgers or storing GitHub credentials.
 
