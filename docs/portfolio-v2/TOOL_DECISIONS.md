@@ -1,6 +1,6 @@
 # Portfolio 2.0 — Tool decisions and README rendering constraints
 
-**Date:** 2026-12-11. **Scope:** this repo only (the public profile README). MacroFuel's decisions are recorded separately in that repo's `docs/tool-decisions.md`; a decision here does not carry over.
+**Date:** 2026-12-11. **Scope:** this repo only (the public profile README). Engineering decisions for other private apps are recorded in those repos; a decision here does not carry over.
 **Policy:** zero extra cost; nothing installed or run for this review. License, last-commit and description facts are from each project's public GitHub metadata and README read on 2026-12-11 (`gh api repos/<owner>/<repo>`). The authors' benchmark and savings claims are theirs and unverified. Prefer principles over installs; no third-party skill, hook or CLI is added to any agent config without owner approval.
 
 ## 1. What GitHub actually renders (measured, not assumed)
