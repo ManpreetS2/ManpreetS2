@@ -134,69 +134,48 @@ Stance-aware combinations, technique-dependent timing, accessible visual cues an
   <img src="assets/editorial/light/s03.svg" alt="03 — PROJECTS" width="100%"/>
 </picture>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/ManpreetS2/PagePulse"><img src="https://raw.githubusercontent.com/ManpreetS2/PagePulse/main/docs/screenshots/dashboard.png" alt="PagePulse monitoring dashboard" width="100%"/></a>
-<h3>PagePulse</h3>
-Evidence-first webpage monitoring. Detects relevant changes rather than cosmetic noise and shows the old and new facts.<br/><br/>
-<b>Local full-stack app</b><br/>
-<a href="https://github.com/ManpreetS2/PagePulse">Repository &amp; setup</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/ManpreetS2/IntegrationLab"><img src="https://raw.githubusercontent.com/ManpreetS2/IntegrationLab/main/design/stage2/overview-light-desktop.png" alt="IntegrationLab staged evidence dashboard" width="100%"/></a>
-<h3>IntegrationLab</h3>
-Integration diagnostics with signed Stripe test webhooks, GitHub OAuth, SDK telemetry and an operator audit trail.<br/><br/>
-<b>Self-hosted · Evidence-first</b><br/>
-<a href="https://github.com/ManpreetS2/IntegrationLab">Repository &amp; setup</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" alt="System Down incident response simulator" width="100%"/></a>
-<h3>System Down</h3>
-Play as an on-call engineer and balance reliability, budget, time and customer trust across realistic incidents.<br/><br/>
-<b>12 incident scenarios · Browser game</b><br/>
-<a href="https://manpreets2.github.io/System-Down-Simulator/">Play live</a> · <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/ManpreetS2/EquityTrace"><img src="https://img.shields.io/badge/EquityTrace-SEC%20filings%20%7C%20Factors%20%7C%20Backtests-334155?style=for-the-badge" alt="EquityTrace: SEC filings, factors and backtests"/></a>
-<h3>EquityTrace</h3>
-Point-in-time financial research with traceable SEC filing data, factor ranking and reproducible historical backtesting.<br/><br/>
-<b>v0.3.2 · Python · DuckDB</b><br/>
-<a href="https://github.com/ManpreetS2/EquityTrace">Repository &amp; documentation</a>
-</td>
-</tr>
-</table>
+| Project | Status | Problem · differentiator | Proof |
+| :--- | :--- | :--- | :--- |
+| **PagePulse** | Local full-stack app | Monitors pages for substantive changes—not cosmetic noise—and surfaces old vs. new facts with evidence. | [Repository &amp; setup](https://github.com/ManpreetS2/PagePulse) |
+| **IntegrationLab** | Self-hosted · evidence-first | Integration diagnostics: signed Stripe test webhooks, GitHub OAuth, SDK telemetry, operator audit trail. **Dashboard screenshots use staged local data.** | [Repository &amp; setup](https://github.com/ManpreetS2/IntegrationLab) |
+| **System Down** | 12 scenarios · browser game | Play on-call: balance reliability, budget, time and customer trust across incident scenarios. | [Play live](https://manpreets2.github.io/System-Down-Simulator/) · [Repository](https://github.com/ManpreetS2/System-Down-Simulator) |
+| **EquityTrace** | v0.3.2 · Python · DuckDB | Point-in-time SEC filing research with traceable factors and reproducible backtests. **Research tool—not investment advice.** | [Repository &amp; docs](https://github.com/ManpreetS2/EquityTrace) |
 
 <details>
-<summary><b>More on engineering and reliability</b></summary>
+<summary><b>Screenshots and engineering details (secondary systems)</b></summary>
 
-- **PagePulse:** DNS-pinned fetch protection, user-confirmed monitoring scope, structured fact extraction, and evidence for both alerts and filtered noise.
-- **IntegrationLab:** distinguishes observed provider activity, application-reported telemetry and simulated failures; uses webhook signature verification and duplicate handling. Screenshots are staged local data.
-- **System Down:** timed triage, evidence investigation, delayed consequences, and postmortems. Released under MIT.
-- **EquityTrace:** public-availability timestamps prevent look-ahead bias; values retain source filing provenance. Research tool, not personalized investment advice.
+**PagePulse** — DNS-pinned fetch protection, user-confirmed monitoring scope, structured fact extraction, evidence for alerts and filtered noise.
+
+<a href="https://github.com/ManpreetS2/PagePulse"><img src="https://raw.githubusercontent.com/ManpreetS2/PagePulse/main/docs/screenshots/dashboard.png" width="100%" alt="PagePulse monitoring dashboard"/></a>
+
+**IntegrationLab** — separates observed provider activity, app-reported telemetry and simulated failures; webhook signature verification and duplicate handling. Imagery is staged local data.
+
+<a href="https://github.com/ManpreetS2/IntegrationLab"><img src="https://raw.githubusercontent.com/ManpreetS2/IntegrationLab/main/design/stage2/overview-light-desktop.png" width="100%" alt="IntegrationLab staged evidence dashboard"/></a>
+
+**System Down** — timed triage, evidence investigation, delayed consequences, postmortems. Released under MIT.
+
+<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" width="100%" alt="System Down incident response simulator"/></a>
+
+**EquityTrace** — public-availability timestamps prevent look-ahead bias; values retain source filing provenance.
 
 </details>
 
 ## AI systems &amp; research prototypes
 
-| Project | What it explores | Status | What it does not show |
+| Project | Status | Focus (one line) | Caveat · proof |
 | :--- | :--- | :--- | :--- |
-| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Persistent autonomous citizens, bounded tools, isolated memory and survival in a shared Minecraft world | Research prototype | A verified public multi-agent live demo |
-| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Simulator-scored controller revisions, numerical feedback vs. no feedback, sealed held-out evaluation | Offline harness demonstrated | Published LLM rankings or production deployment |
-| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Read-only agent activity observability from task ledgers and GitHub | Local engineering tool | Hosted service or write access to task systems |
+| [Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization) | Research prototype | Persistent citizens, bounded tools, isolated memory, survival in a shared Minecraft world | **No verified public multi-agent live demo yet** · [Charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md) |
+| [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) | Offline harness demonstrated | Simulator-scored controller revisions; numerical feedback vs. none; sealed held-out evaluation | **No published LLM rankings or production deployment** · [Architecture](https://github.com/ManpreetS2/R.E.A.C.T#architecture) |
+| [Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap) | Local engineering tool | Read-only observability from task ledgers and GitHub | **Not a hosted service; no write access to task systems** · [Repository](https://github.com/ManpreetS2/agent-mindmap) |
 
 <details>
-<summary><b>Research approach and architecture</b></summary>
+<summary><b>Research approach and deeper architecture</b></summary>
 
 I am interested in AI systems that can be evaluated against observable outcomes rather than confident text alone.
 
-- Minecraft AI Civilization separates observations, agent decisions, persistent identity and real in-game actions.
-- R.E.A.C.T. separates development revisions from held-out evaluation and uses a physics simulator as the scoring authority.
-- Agent Mindmap reads activity without writing to task ledgers or storing GitHub credentials.
-
-[ Minecraft project charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md) · [R.E.A.C.T. architecture and experiment workflow](https://github.com/ManpreetS2/R.E.A.C.T#architecture)
+- **Minecraft AI Civilization** separates observations, agent decisions, persistent identity and real in-game actions. Multi-agent live demo not yet verified for public claims.
+- **R.E.A.C.T.** separates development revisions from held-out evaluation and uses a physics simulator as the scoring authority. No published model rankings.
+- **Agent Mindmap** reads activity without writing to task ledgers or storing GitHub credentials.
 
 </details>
 

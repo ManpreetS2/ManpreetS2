@@ -1,8 +1,8 @@
 # Portfolio 2.0 checkpoint
 
-Updated: 2026-12-11T21:22Z
+Updated: 2026-12-11T21:30Z
 
-- **COORD_CHECKPOINT** Recruiter review #3 — StrikeCaller demo-first copy (Composer) @ `8a98bb3` on `portfolio/v2-candidate`
-- README: StrikeCaller live link + scope before screenshots; demo URL GET 200
+- **COORD_CHECKPOINT** Recruiter review #4 — compress secondary projects & research (Composer) on `portfolio/v2-candidate` (tip at push)
+- README: status-first table for four secondary systems; screenshots/engineering in `<details>`; research table keeps status + caveats beside claims
 - `main` frozen; draft PR #2 only — no merge
 - No Impeccable/Recordly installs
