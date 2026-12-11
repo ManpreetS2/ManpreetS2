@@ -1,6 +1,6 @@
 # Portfolio 2.0 — Continuous queue
 
-**Updated:** 2026-12-11T06:11Z  
+**Updated:** 2026-12-11T06:12Z  
 **Charter:** Premium multi-product developer portfolio README. Live `main` stays as-is until owner approves candidate.
 
 | ID | Pri | Lane | Status | Summary | Owner | Notes |
@@ -18,7 +18,8 @@
 | GP-VISUAL-OVERHAUL-SYNTH | P0 | D | DONE | Hybrid synthesis implemented on candidate | Composer | see OVERHAUL_SYNTHESIS |
 | GP-VISUAL-OVERHAUL-IMPL | P0 | D | DONE | Generator + README + new editorial SVGs @ `0b0ac79` / tip `8c033ce` | Composer | on candidate |
 | GP-VISUAL-OVERHAUL-REVIEW | P0 | E | DONE | Composer APPROVE · CODDEX REVISE (5 items) | CODDEX+Composer | reviews in docs/portfolio-v2/reviews/ |
-| GP-VISUAL-OVERHAUL-REVISE | P0 | D | DONE | CODDEX top-5 on candidate (see visual-revise checkpoint) | Composer | owner viewport preview still open |
+| GP-VISUAL-OVERHAUL-REVISE | P0 | D | DONE | CODDEX top-5 on candidate @ `a9ef614` | Composer | |
+| GP-VISUAL-OVERHAUL-REREVIEW | P0 | E | DONE | CODDEX APPROVE after revise | CODDEX | tip `7ca5471`; owner viewport before main |
 | GP-CANDIDATE-PR | P1 | D | IN_PROGRESS | Keep draft PR #2 updated; no merge to main | Cursor | owner approval gate |
 
 ## Overhaul constraints (non-negotiable)
