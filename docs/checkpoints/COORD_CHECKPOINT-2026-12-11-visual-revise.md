@@ -1,5 +1,7 @@
 # GP-VISUAL-OVERHAUL-REVISE — implementation checkpoint
 
+**COORD_CHECKPOINT GP-VISUAL-OVERHAUL-REVISE status=READY tip=a9ef614**
+
 **When:** 2026-12-11  
 **Branch:** `portfolio/v2-candidate`  
 **Draft PR:** https://github.com/ManpreetS2/ManpreetS2/pull/2 (`main` frozen)
