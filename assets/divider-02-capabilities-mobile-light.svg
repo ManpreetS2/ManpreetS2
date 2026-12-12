@@ -1,0 +1,8 @@
+<svg viewBox="0 0 390 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="02 TECHNICAL CAPABILITIES">
+  <rect width="390" height="38" fill="#F5F8F6"/>
+  <line x1="0" y1="36" x2="390" y2="36" stroke="#8FB0A1" stroke-width="1"/>
+  <rect x="0" y="6" width="4" height="30" fill="#136040"/>
+  <polygon points="0,36 96,36 104,28 0,28" fill="rgba(19, 96, 64, 0.07)"/>
+  <text x="14" y="24" font-family="'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#0B1712">02 // TECHNICAL CAPABILITIES</text>
+  <text x="382" y="24" text-anchor="end" font-family="'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="0.5" fill="#5F7D6F">SPEC. 2.1</text>
+</svg>
