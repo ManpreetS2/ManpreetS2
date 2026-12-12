@@ -20,112 +20,96 @@
   <a href="mailto:manpreetsm2@gmail.com">Email</a>
 </p>
 
----
+<h2><a id="01--engineered-systems"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-01-systems-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-01-systems-light.svg"><img alt="01 // Engineered Systems — FIG. 1.1 - 1.7" src="./assets/divider-01-systems-dark.svg" width="100%"></picture></h2>
 
-## 01 // Engineered Systems
+<table>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/01-careerpilot.webp">
+        <img src="./assets/illustrations/01-careerpilot.webp" width="100%" alt="CareerPilot — two document streams converging into a precision optical-prism and geared processing mechanism">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.01</code> — <a href="https://github.com/ManpreetS2/CareerPilot">CareerPilot</a></strong> · <a href="https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0"><code>v1.0.0</code></a> · <code>Local / Self-Hostable</code><br>
+      Evidence-backed job matching and application preparation. Computes deterministic Fit scoring in <a href="https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py"><code>scoring_orchestrator.py</code></a> and drafts application materials for human approval without auto-submitting. <em>Source-visible portfolio project — not an open-source licence and not a hosted SaaS.</em><br>
+      <code>Python</code> <code>FastAPI</code> <code>React</code> <code>TypeScript</code> <code>SQLite</code> <code>Chromium Extension</code> · <a href="https://github.com/ManpreetS2/CareerPilot">Repository</a> · <a href="https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0">Release v1.0.0</a> · <a href="https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4">Demo video</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/02-equitytrace.webp">
+        <img src="./assets/illustrations/02-equitytrace.webp" width="100%" alt="EquityTrace — exploded data-processing instrument with layered financial ledger plates and temporal indexing gears">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.02</code> — <a href="https://github.com/ManpreetS2/EquityTrace">EquityTrace</a></strong> · <a href="https://github.com/ManpreetS2/EquityTrace/releases/tag/v0.3.2"><code>v0.3.2</code></a> · <code>v1.0 In Development</code><br>
+      Point-in-time quantitative financial research across SEC filing normalization, <code>available_at</code>-guarded facts, fundamental factors, and reproducible backtesting. <em>Experimental research tool, not investment advice.</em><br>
+      <code>Python</code> <code>DuckDB</code> <code>Polars</code> <code>SQL</code> · <a href="https://github.com/ManpreetS2/EquityTrace">Repository</a> · <a href="https://github.com/ManpreetS2/EquityTrace/releases/tag/v0.3.2">Release v0.3.2</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/03-react.webp">
+        <img src="./assets/illustrations/03-react.webp" width="100%" alt="R.E.A.C.T. — precision aerospace engineering cutaway of a lunar lander with observation optics, trajectory geometry, and control instrumentation">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.03</code> — <a href="https://github.com/ManpreetS2/R.E.A.C.T">R.E.A.C.T.</a></strong> · <code>Experimental Research</code> · <code>In Development</code><br>
+      <strong>Reward-Enhanced Adaptive Controller Testing.</strong> Evaluates AI controller adaptation and reward feedback; current research explores blind visual gameplay via screenshot observations and constrained keyboard actions. <em>In active development; no validated model rankings or completed blind visual AI results.</em><br>
+      <code>Python</code> <code>Simulation Environments</code> <code>Model Interfaces</code> <code>SQLite</code> · <a href="https://github.com/ManpreetS2/R.E.A.C.T">Repository</a> · <a href="https://github.com/ManpreetS2/R.E.A.C.T#architecture">Architecture</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/04-strikecaller.webp">
+        <img src="./assets/illustrations/04-strikecaller.webp" width="100%" alt="StrikeCaller — technical human movement study with striking trajectories, rotational geometry, and timing signals">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.04</code> — <a href="https://github.com/ManpreetS2/StrikeCaller">StrikeCaller</a></strong> · <a href="https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0"><code>v1.4.0</code></a> · <a href="https://manpreets2.github.io/StrikeCaller/"><code>Live Demo</code></a><br>
+      Local-first spoken martial arts combination coach (<code>v1.4.0</code> ships 225 Boxing + Muay Thai combinations; <code>main</code> adds MMA Striking to 300 in <a href="https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx"><code>mmaStriking.v15.test.tsx</code></a>) with adaptive timing and stance-aware rounds. <em>Tracks activity, not technique accuracy.</em><br>
+      <code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Web Speech API</code> <code>IndexedDB</code> · <a href="https://github.com/ManpreetS2/StrikeCaller">Repository</a> · <a href="https://manpreets2.github.io/StrikeCaller/">Live demo</a> · <a href="https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0">Release v1.4.0</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/05-system-down-simulator.webp">
+        <img src="./assets/illustrations/05-system-down-simulator.webp" width="100%" alt="System Down Simulator — isometric server infrastructure cutaway with interconnected relays, cascading failure pathways, and diagnostic isolation">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.05</code> — <a href="https://github.com/ManpreetS2/System-Down-Simulator">System Down Simulator</a></strong> · <a href="https://manpreets2.github.io/System-Down-Simulator/"><code>Live Application</code></a><br>
+      Browser-based infrastructure incident-response simulator across 12 scenarios, driven by a central state reducer (<a href="https://github.com/ManpreetS2/System-Down-Simulator/blob/main/src/game/engine.ts"><code>src/game/engine.ts</code></a>) with capped progression, evidence investigation, delayed consequences, and postmortem grading. <em>In-game simulation metrics only.</em><br>
+      <code>React</code> <code>TypeScript</code> · <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a> · <a href="https://manpreets2.github.io/System-Down-Simulator/">Live Application</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/06-pagepulse.webp">
+        <img src="./assets/illustrations/06-pagepulse.webp" width="100%" alt="PagePulse — two layered webpage specimen plates inside an optical scanning and differential-analysis instrument">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.06</code> — <a href="https://github.com/ManpreetS2/PagePulse">PagePulse</a></strong> · <code>Local Application (No Release Tag)</code><br>
+      Evidence-first monitor for meaningful public webpage changes (<code>1.1.1</code> in <code>package.json</code>) using DNS-pinned SSRF-safe fetching (<a href="https://github.com/ManpreetS2/PagePulse/blob/main/server/src/lib/fetcher.ts"><code>fetcher.ts</code></a>), confirmed scopes, structured diffs, intent matching, and quiet reports.<br>
+      <code>Node.js</code> <code>TypeScript</code> <code>Express</code> <code>React</code> <code>SQLite</code> · <a href="https://github.com/ManpreetS2/PagePulse">Repository</a> · <a href="https://github.com/ManpreetS2/PagePulse/blob/main/server/src/lib/fetcher.ts">Fetcher hardening</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/07-integrationlab.webp">
+        <img src="./assets/illustrations/07-integrationlab.webp" width="100%" alt="IntegrationLab — precision diagnostic instrument with interconnected service channels, signal isolation valves, and mechanical evidence recording">
+      </a>
+    </td>
+    <td valign="top">
+      <strong><code>SYS.07</code> — <a href="https://github.com/ManpreetS2/IntegrationLab">IntegrationLab</a></strong> · <code>Local Portfolio Application</code><br>
+      Self-hosted integration failure diagnostics capturing OAuth observations, signed webhook processing, SDK-reported HTTP outcomes, controlled failure simulations, and audit evidence. <em>Self-hosted; staged local data.</em><br>
+      <code>OAuth</code> <code>Signed Webhooks</code> <code>HTTP Diagnostics</code> <code>Audit Evidence</code> · <a href="https://github.com/ManpreetS2/IntegrationLab">Repository</a>
+    </td>
+  </tr>
+</table>
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-mobile-dark.svg">
-  <source media="(max-width: 500px)" srcset="./assets/divider-01-systems-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-01-systems-light.svg">
-  <img alt="01 // Engineered Systems — FIG. 1.1 - 1.7" src="./assets/divider-01-systems-dark.svg" width="100%">
-</picture>
-
-#### `SYS.01` — [CareerPilot](https://github.com/ManpreetS2/CareerPilot) · [`v1.0.0`](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · `Local / Self-Hostable`
-
-<a href="https://github.com/ManpreetS2/CareerPilot">
-  <img src="./assets/illustrations/01-careerpilot.webp" alt="CareerPilot — two document streams converging into a precision optical-prism and geared processing mechanism" width="100%">
-</a>
-
-Evidence-backed job matching and application preparation. Builds resume-derived candidate profiles, extracts structured job requirements, computes deterministic Fit scoring in [`scoring_orchestrator.py`](https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py), and drafts application materials for human approval without auto-submitting. · [Demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4)
-
-`Python` `FastAPI` `React` `TypeScript` `SQLite` `Chromium Extension`  
-*Conceptual plate. Source-visible portfolio project — not an open-source licence and not a hosted SaaS.*
-
----
-
-#### `SYS.02` — [EquityTrace](https://github.com/ManpreetS2/EquityTrace) · [`v0.3.2`](https://github.com/ManpreetS2/EquityTrace/releases/tag/v0.3.2) · `v1.0 In Development`
-
-<a href="https://github.com/ManpreetS2/EquityTrace">
-  <img src="./assets/illustrations/02-equitytrace.webp" alt="EquityTrace — exploded data-processing instrument with layered financial ledger plates and temporal indexing gears" width="100%">
-</a>
-
-Transparent, point-in-time quantitative financial research. Handles SEC filing normalization, `available_at`-guarded timestamped financial facts, fundamental factor computation, and reproducible backtesting. *Experimental research tool, not investment advice.*
-
-`Python` `DuckDB` `Polars` `SQL`
-
----
-
-#### `SYS.03` — [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T) · `Experimental Research` · `In Development`
-
-<a href="https://github.com/ManpreetS2/R.E.A.C.T">
-  <img src="./assets/illustrations/03-react.webp" alt="R.E.A.C.T. — precision aerospace engineering cutaway of a lunar lander with observation optics, trajectory geometry, and control instrumentation" width="100%">
-</a>
-
-**Reward-Enhanced Adaptive Controller Testing.** Experimental research into AI controller adaptation and reward feedback ([architecture](https://github.com/ManpreetS2/R.E.A.C.T#architecture)). Current research direction explores blind visual gameplay using screenshot observations and constrained keyboard actions. *(In active development; no validated model rankings or completed blind visual AI results.)*
-
-`Python` `Simulation Environments` `Model Interfaces` `SQLite`
-
----
-
-#### `SYS.04` — [StrikeCaller](https://github.com/ManpreetS2/StrikeCaller) · [`v1.4.0`](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) · [`Live Demo`](https://manpreets2.github.io/StrikeCaller/)
-
-<a href="https://github.com/ManpreetS2/StrikeCaller">
-  <img src="./assets/illustrations/04-strikecaller.webp" alt="StrikeCaller — technical human movement study with striking trajectories, rotational geometry, and timing signals" width="100%">
-</a>
-
-Local-first spoken martial arts combination coach (`v1.4.0` ships 225 Boxing + Muay Thai combinations; `main` adds MMA Striking to reach 300 in [`mmaStriking.v15.test.tsx`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx)). Delivers adaptive execution timing, stance-aware instructions, and timed training rounds. Tracks activity, not technique accuracy. · [Live demo](https://manpreets2.github.io/StrikeCaller/)
-
-`React` `TypeScript` `Vite` `Web Speech API` `IndexedDB`
-
----
-
-#### `SYS.05` — [System Down Simulator](https://github.com/ManpreetS2/System-Down-Simulator) · [`Live Browser Application`](https://manpreets2.github.io/System-Down-Simulator/)
-
-<a href="https://github.com/ManpreetS2/System-Down-Simulator">
-  <img src="./assets/illustrations/05-system-down-simulator.webp" alt="System Down Simulator — isometric server infrastructure cutaway with interconnected relays, cascading failure pathways, and diagnostic isolation" width="100%">
-</a>
-
-Interactive infrastructure incident-response strategy simulator across 12 scenarios. Driven by a central state reducer in [`src/game/engine.ts`](https://github.com/ManpreetS2/System-Down-Simulator/blob/main/src/game/engine.ts) with capped time progression, structured investigation evidence, delayed consequences, and postmortem grading. *In-game simulation metrics only.* · [Live Application](https://manpreets2.github.io/System-Down-Simulator/)
-
-`React` `TypeScript`
-
----
-
-#### `SYS.06` — [PagePulse](https://github.com/ManpreetS2/PagePulse) · `Local Application (Repo · No Release Tag)`
-
-<a href="https://github.com/ManpreetS2/PagePulse">
-  <img src="./assets/illustrations/06-pagepulse.webp" alt="PagePulse — two layered webpage specimen plates inside an optical scanning and differential-analysis instrument" width="100%">
-</a>
-
-Evidence-first monitoring of meaningful public webpage changes (`1.1.1` in `package.json`, no GitHub release tag). Operates across DNS-pinned SSRF-safe fetching in [`fetcher.ts`](https://github.com/ManpreetS2/PagePulse/blob/main/server/src/lib/fetcher.ts), confirmed monitoring scopes, baseline snapshots, structured diffs, intent matching, and quiet reports.
-
-`Node.js` `TypeScript` `Express` `React` `SQLite`
-
----
-
-#### `SYS.07` — [IntegrationLab](https://github.com/ManpreetS2/IntegrationLab) · `Local Portfolio Application`
-
-<a href="https://github.com/ManpreetS2/IntegrationLab">
-  <img src="./assets/illustrations/07-integrationlab.webp" alt="IntegrationLab — precision diagnostic instrument with interconnected service channels, signal isolation valves, and mechanical evidence recording" width="100%">
-</a>
-
-Self-hosted integration failure diagnostics. Captures OAuth observations, signed webhook processing, SDK-reported HTTP outcomes, controlled failure simulations, and stored audit evidence. *Self-hosted; staged local data.*
-
-`OAuth` `Signed Webhooks` `HTTP Diagnostics` `Audit Evidence`
-
----
-
-## 02 // Technical Capabilities
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-mobile-dark.svg">
-  <source media="(max-width: 500px)" srcset="./assets/divider-02-capabilities-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-02-capabilities-light.svg">
-  <img alt="02 // Technical Capabilities — SPEC. 2.1" src="./assets/divider-02-capabilities-dark.svg" width="100%">
-</picture>
+<h2><a id="02--technical-capabilities"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-02-capabilities-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-02-capabilities-light.svg"><img alt="02 // Technical Capabilities — SPEC. 2.1" src="./assets/divider-02-capabilities-dark.svg" width="100%"></picture></h2>
 
 | Domain | Verified Stack & Primitives |
 | :--- | :--- |
@@ -134,17 +118,7 @@ Self-hosted integration failure diagnostics. Captures OAuth observations, signed
 | **Data & Research** | `DuckDB` · `Polars` · `SQLite` · `IndexedDB` · `Point-in-Time Financial Pipelines` · `Simulation Environments` |
 | **Frontend & Interfaces** | `React` · `Vite` · `Web Speech API` · `Central Reducer State Machines` |
 
----
-
-## 03 // Operating Standards
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-03-standards-mobile-dark.svg">
-  <source media="(max-width: 500px)" srcset="./assets/divider-03-standards-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-03-standards-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-03-standards-light.svg">
-  <img alt="03 // Operating Standards — STD. 3.1 - 3.4" src="./assets/divider-03-standards-dark.svg" width="100%">
-</picture>
+<h2><a id="03--operating-standards"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-03-standards-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-03-standards-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-03-standards-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-03-standards-light.svg"><img alt="03 // Operating Standards — STD. 3.1 - 3.4" src="./assets/divider-03-standards-dark.svg" width="100%"></picture></h2>
 
 <details>
 <summary><strong>Engineering Principles</strong></summary>

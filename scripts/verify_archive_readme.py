@@ -84,9 +84,23 @@ def check_github_markdown_api(md: str) -> list[str]:
         errors.append(f"Expected >= 5 <picture> elements in rendered output, got {picture_count}")
     if img_count < 12:
         errors.append(f"Expected >= 12 <img> elements in rendered output, got {img_count}")
-    for heading in ("01 // Engineered Systems", "02 // Technical Capabilities", "03 // Operating Standards"):
-        if not re.search(rf"<h2[^>]*>{re.escape(heading)}</h2>", rendered):
-            errors.append(f"Missing rendered GFM heading <h2>{heading}</h2>")
+    for anchor in ("01--engineered-systems", "02--technical-capabilities", "03--operating-standards"):
+        if f'id="user-content-{anchor}"' not in rendered:
+            errors.append(f"Missing anchor id=user-content-{anchor} in rendered HTML")
+    for idx, slug in enumerate(
+        (
+            "01-careerpilot.webp",
+            "02-equitytrace.webp",
+            "03-react.webp",
+            "04-strikecaller.webp",
+            "05-system-down-simulator.webp",
+            "06-pagepulse.webp",
+            "07-integrationlab.webp",
+        ),
+        start=1,
+    ):
+        if f'href="./assets/illustrations/{slug}"' not in rendered:
+            errors.append(f"Thumbnail #{idx} does not link to full-res ./assets/illustrations/{slug}")
     if "prefers-color-scheme: dark" not in rendered:
         errors.append("Dark mode <source> missing from rendered HTML")
     if "max-width: 500px" not in rendered:
