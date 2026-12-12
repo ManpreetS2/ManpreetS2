@@ -1,0 +1,9 @@
+<svg viewBox="0 0 68 72" width="68" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SQLite">
+  <rect x="1" y="1" width="66" height="70" fill="#FFFFFF" stroke="#8FB0A1" stroke-width="1"/>
+  <rect x="1" y="1" width="66" height="3" fill="#136040"/>
+  <polyline points="5,10 5,6 9,6" fill="none" stroke="#5F7D6F" stroke-width="0.9"/>
+  <polyline points="59,6 63,6 63,10" fill="none" stroke="#5F7D6F" stroke-width="0.9"/>
+  <g transform="translate(34, 30)"><ellipse cx="0" cy="-10" rx="13" ry="4.5" fill="rgba(19, 96, 64, 0.07)" stroke="#136040" stroke-width="1.4"/><path d="M -13 -10 V 10 C -13 12.5 13 12.5 13 10 V -10" fill="none" stroke="#3D574B" stroke-width="1.4"/><path d="M -13 0 C -13 2.5 13 2.5 13 0" fill="none" stroke="#136040" stroke-width="1.2"/></g>
+  <line x1="8" y1="53" x2="60" y2="53" stroke="#D1E1D9" stroke-width="0.8"/>
+  <text x="34" y="65" text-anchor="middle" font-family="'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#0B1712">SQLITE</text>
+</svg>

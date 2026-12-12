@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Verify ManpreetS2 Engineering Archive README, supplied assets, mobile/desktop SVGs,
-GitHub GFM sanitization, and outbound links.
+Verify ManpreetS2 Engineering Archive README (Simplified Catalog Pass),
+assets, mobile/desktop SVGs, tech icons, GitHub GFM sanitization, and links.
 """
 
 from __future__ import annotations
@@ -52,13 +52,14 @@ def check_forbidden_gfm_constructs(md: str) -> list[str]:
         (r"\btarget\s*=", "Contains target= attribute"),
         (r"manpreet@example\.com", "Contains placeholder email"),
         (r"ManpreetS2/ApplyReady", "Contains unverified ApplyReady link"),
-        (r"StrikeCaller/releases/tag/v1\.5\.0", "Contains nonexistent StrikeCaller v1.5.0 release tag"),
-        (r"PagePulse/releases/tag/", "Contains nonexistent PagePulse release tag"),
+        (r"Operating Standards|Engineering Principles", "Operating Standards / Engineering Principles not removed"),
+        (r"03--operating-standards", "Old standards anchor remains"),
+        (r"scoring_orchestrator\.py|mmaStriking\.v15\.test\.tsx|src/game/engine\.ts|fetcher\.ts", "Inline source filenames remain"),
     ]
     for pat, msg in checks:
         if re.search(pat, md, flags=re.IGNORECASE):
             errors.append(f"GFM check failed: {msg}")
-    print("[gfm-static] Verified zero forbidden GFM constructs or unverified links")
+    print("[gfm-static] Verified zero forbidden GFM constructs, standards text, or inline filenames")
     return errors
 
 
@@ -80,11 +81,11 @@ def check_github_markdown_api(md: str) -> list[str]:
             errors.append(f"GitHub sanitized/escaped tag into literal text: {forbidden}")
     picture_count = rendered.count("<picture")
     img_count = rendered.count("<img")
-    if picture_count < 5:
-        errors.append(f"Expected >= 5 <picture> elements in rendered output, got {picture_count}")
-    if img_count < 12:
-        errors.append(f"Expected >= 12 <img> elements in rendered output, got {img_count}")
-    for anchor in ("01--engineered-systems", "02--technical-capabilities", "03--operating-standards"):
+    if picture_count < 14:
+        errors.append(f"Expected >= 14 <picture> elements (hero, 2 dividers, footer, 10 tech icons), got {picture_count}")
+    if img_count < 21:
+        errors.append(f"Expected >= 21 <img> elements (4 structural + 7 illustrations + 10 icons), got {img_count}")
+    for anchor in ("01--engineered-systems", "02--technical-capabilities"):
         if f'id="user-content-{anchor}"' not in rendered:
             errors.append(f"Missing anchor id=user-content-{anchor} in rendered HTML")
     for idx, slug in enumerate(
@@ -105,7 +106,7 @@ def check_github_markdown_api(md: str) -> list[str]:
         errors.append("Dark mode <source> missing from rendered HTML")
     if "max-width: 500px" not in rendered:
         errors.append("Mobile <source> missing from rendered HTML")
-    print(f"[gh-markdown] Rendered cleanly: {picture_count} <picture>, {img_count} <img>, headings & dark/light/mobile preserved")
+    print(f"[gh-markdown] Rendered cleanly: {picture_count} <picture>, {img_count} <img>, anchors & dark/light/mobile preserved")
     return errors
 
 

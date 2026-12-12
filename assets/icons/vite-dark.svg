@@ -1,0 +1,9 @@
+<svg viewBox="0 0 68 72" width="68" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vite">
+  <rect x="1" y="1" width="66" height="70" fill="#09110E" stroke="#234B3B" stroke-width="1"/>
+  <rect x="1" y="1" width="66" height="3" fill="#38A375"/>
+  <polyline points="5,10 5,6 9,6" fill="none" stroke="#4F7A67" stroke-width="0.9"/>
+  <polyline points="59,6 63,6 63,10" fill="none" stroke="#4F7A67" stroke-width="0.9"/>
+  <g transform="translate(34, 30)"><polygon points="-14,-12 14,-12 0,15" fill="none" stroke="#88A698" stroke-width="1.4"/><polygon points="3,-11 -5,1 1,1 -1,10 7,-2 1,-2" fill="#38A375"/></g>
+  <line x1="8" y1="53" x2="60" y2="53" stroke="#152C23" stroke-width="0.8"/>
+  <text x="34" y="65" text-anchor="middle" font-family="'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" font-weight="600" letter-spacing="0.7" fill="#DCE8E1">VITE</text>
+</svg>
