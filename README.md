@@ -1,156 +1,132 @@
-<!-- Profile portfolio — Portfolio 2.1 compact editorial. -->
-
-<div align="center">
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/cover-monument.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/cover-monument.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/cover-monument.svg"/>
-  <img src="assets/editorial/light/cover-monument.svg" alt="Manpreet Singh — software engineering, AI systems, fintech" width="100%"/>
-</picture>
-
-**Manpreet Singh** · Software engineering, AI systems, and fintech
-
-Seeking **software engineering** and **solutions engineering** internships · CS — De Anza → SJSU (Spring 2027)
-
-**Focus:** full-stack engineering · applied AI · quantitative research — backend systems through user-facing products.
-
-**Proof:** [CareerPilot v1.0.0](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [StrikeCaller demo](https://manpreets2.github.io/StrikeCaller/) · [StrikeCaller v1.4.0](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) · [PagePulse](https://github.com/ManpreetS2/PagePulse) (repo; no release tag)
-
-<p align="center">
-<a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
-<a href="mailto:manpreetsm2@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/ManpreetS2?tab=repositories"><b>Repositories</b></a>
-</p>
-
+<div align="center"><picture>
+    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
+    <source media="(max-width: 500px)" srcset="./assets/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img alt="Manpreet Singh — Software Systems, AI, and Quantitative Research" src="./assets/hero-dark.svg" width="100%">
+  </picture>
 </div>
 
-## Selected work
-
-### CareerPilot — explainable job-match workspace
-
-Deterministic **Fit** scoring with source-traced evidence and explicit unknowns — materials the candidate can approve, not opaque auto-submit.
-
-**Role:** Primary author · Fit pipeline in [`scoring_orchestrator.py`](https://github.com/ManpreetS2/CareerPilot/blob/main/backend/services/scoring_orchestrator.py) · [v1.0.0](https://github.com/ManpreetS2/CareerPilot/releases/tag/v1.0.0) · [repo](https://github.com/ManpreetS2/CareerPilot) · [demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4)
-
-*Screenshots use synthetic sample data. Source-visible portfolio project — not an open-source licence and not a hosted SaaS.*
-
-<a href="https://github.com/ManpreetS2/CareerPilot"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/screenshots/02-discover.webp" width="100%" alt="CareerPilot Discover — match verdict with synthetic sample data"/></a>
-
-<details>
-<summary><b>Architecture, evidence UI, engineering notes</b></summary>
-
-<p align="center"><img src="assets/editorial/flagship-detail-side.webp" width="100%" alt="CareerPilot evidence and preparation workflows — synthetic sample data"/></p>
-
-- Fingerprint invalidation of stale recommendations/drafts
-- User-scoped data; Greenhouse/Lever assistance never auto-submits
-
-<p align="center"><a href="https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture/careerpilot-architecture.svg"><img src="https://raw.githubusercontent.com/ManpreetS2/CareerPilot/main/docs/showcase/architecture/careerpilot-architecture.svg" width="100%" alt="CareerPilot architecture diagram"/></a></p>
-
-</details>
-
-### Live demos
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-**StrikeCaller** — local-first striking coach (activity, not technique accuracy).
-
-[Live](https://manpreets2.github.io/StrikeCaller/) · [v1.4.0](https://github.com/ManpreetS2/StrikeCaller/releases/tag/v1.4.0) · [repo](https://github.com/ManpreetS2/StrikeCaller)
-
-Sole author · [`sessionEngine.ts`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/engines/sessionEngine.ts)
-
-<a href="https://manpreets2.github.io/StrikeCaller/"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/03-session-desktop.png" width="100%" alt="StrikeCaller training session"/></a>
-
-</td>
-<td width="50%" valign="top">
-
-**System Down** — on-call triage simulator · **12** scenarios · MIT.
-
-[Live](https://manpreets2.github.io/System-Down-Simulator/) · [repo](https://github.com/ManpreetS2/System-Down-Simulator)
-
-Sole author · [`incidents.ts`](https://github.com/ManpreetS2/System-Down-Simulator/blob/main/src/data/incidents.ts)
-
-*UI metrics are in-game simulation values.*
-
-<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="assets/editorial/systemdown-incident-crop.webp" width="100%" alt="System Down incident triage (simulation crop)"/></a>
-
-</td>
-</tr>
-</table>
-
-<details>
-<summary><b>More screens — StrikeCaller + System Down</b></summary>
-
-<table>
-<tr>
-<td width="50%"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/05-builder-desktop.png" alt="StrikeCaller combination builder"/></td>
-<td width="50%"><img src="https://raw.githubusercontent.com/ManpreetS2/StrikeCaller/main/docs/screenshots/08-session-mobile.png" alt="StrikeCaller mobile session"/></td>
-</tr>
-</table>
-
-v1.4.0 ships boxing + Muay Thai (**225** combinations per release notes). Current `main` adds MMA striking tests (**300** across three disciplines) in [`mmaStriking.v15.test.tsx`](https://github.com/ManpreetS2/StrikeCaller/blob/main/src/test/mmaStriking.v15.test.tsx). Live site tracks `main` (may differ from the tag).
-
-<a href="https://manpreets2.github.io/System-Down-Simulator/"><img src="https://raw.githubusercontent.com/ManpreetS2/System-Down-Simulator/main/docs/screenshots/incident-dashboard.png" width="100%" alt="Full System Down dashboard — in-game stats only"/></a>
-
-</details>
-
-### Evidence systems
-
-| Project | One line | Check |
-|---|---|---|
-| **[PagePulse](https://github.com/ManpreetS2/PagePulse)** | Substantive page-change monitor with DNS-pinned fetch + confirmed scope | Repo / README (no release tag) |
-| **[IntegrationLab](https://github.com/ManpreetS2/IntegrationLab)** | Self-hosted integration diagnostics (webhooks, OAuth, audit trail) | Repo — screenshots are staged local data |
-| **[EquityTrace](https://github.com/ManpreetS2/EquityTrace)** | Point-in-time SEC research + reproducible backtests (**v0.3.2**) | [Release](https://github.com/ManpreetS2/EquityTrace/releases) — **not investment advice** |
-
-<details>
-<summary><b>Screenshots — PagePulse + IntegrationLab</b></summary>
-
-<a href="https://github.com/ManpreetS2/PagePulse"><img src="https://raw.githubusercontent.com/ManpreetS2/PagePulse/main/docs/screenshots/dashboard.png" width="100%" alt="PagePulse monitoring dashboard"/></a>
-
-<a href="https://github.com/ManpreetS2/IntegrationLab"><img src="https://raw.githubusercontent.com/ManpreetS2/IntegrationLab/main/design/stage2/overview-light-desktop.png" width="100%" alt="IntegrationLab staged evidence dashboard"/></a>
-
-</details>
-
-### Research prototypes
-
-- **[Minecraft AI Civilization](https://github.com/ManpreetS2/Minecraft-Ai-Civilization)** — persistent agents / bounded tools in Minecraft · **no verified public multi-agent live demo yet** · [charter](https://github.com/ManpreetS2/Minecraft-Ai-Civilization/blob/main/project.md)
-- **[R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)** — offline LLM-controller harness with sealed held-out eval · **no published rankings / production deploy** · [architecture](https://github.com/ManpreetS2/R.E.A.C.T#architecture)
-- **[Agent Mindmap](https://github.com/ManpreetS2/agent-mindmap)** — read-only ledger/GitHub observability via local `gh` · **not hosted; does not store credentials**
-
-<details>
-<summary><b>System map (optional overview)</b></summary>
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/system-map.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/system-map.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/system-map.svg"/>
-  <img src="assets/editorial/light/system-map.svg" alt="System map — CareerPilot connected to products, integrations, AI experimentation, and quant research" width="100%"/>
-</picture>
-
-</details>
-
-## Toolkit
-
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/toolkit.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/toolkit.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/toolkit.svg"/>
-  <img src="assets/editorial/light/toolkit.svg" alt="Technical toolkit — languages, backend, frontend, data, engineering tooling" width="100%"/>
-</picture>
-
-**Java:** [JavaBankingSystem](https://github.com/ManpreetS2/JavaBankingSystem) (Java, JavaFX, JUnit) · Open to SE / solutions engineering internships.
-
 <p align="center">
-<a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
-<a href="mailto:manpreetsm2@gmail.com"><b>Email</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/ManpreetS2?tab=repositories"><b>Repositories</b></a>
+  <strong>Manpreet Singh</strong> — Computer Science student (De Anza College → San Jose State University, Spring 2027) building deterministic software systems, AI tooling, and quantitative infrastructure.
 </p>
 
-<picture>
-  <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/editorial/mobile/dark/footer.svg"/>
-  <source media="(max-width: 500px)" srcset="assets/editorial/mobile/light/footer.svg"/>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/editorial/dark/footer.svg"/>
-  <img src="assets/editorial/light/footer.svg" alt="Manpreet Singh — open to software engineering internships. Bay Area · De Anza → SJSU / 2027." width="100%"/>
-</picture>
+<p align="center">
+  <a href="#01--engineered-systems">Systems</a> &nbsp;·&nbsp;
+  <a href="#02--technical-capabilities">Capabilities</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:manpreetsm2@gmail.com">Email</a>
+</p>
+
+<h2><a id="01--engineered-systems"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-01-systems-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-01-systems-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-01-systems-light.svg"><img alt="01 // Engineered Systems — FIG. 1.1 - 1.7" src="./assets/divider-01-systems-dark.svg" width="100%"></picture></h2>
+
+<table>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/01-careerpilot.webp">
+        <img src="./assets/illustrations/01-careerpilot.webp" width="100%" alt="CareerPilot — precision optical-prism and geared processing mechanism">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>CareerPilot</strong> · <code>v1.0.0</code><br>
+      Deterministic resume-to-job matching and human-approved application preparation; source-visible, not an open-source licence or hosted service.<br>
+      <a href="https://github.com/ManpreetS2/CareerPilot">Repository</a> · <a href="https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4">Demo video</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/02-equitytrace.webp">
+        <img src="./assets/illustrations/02-equitytrace.webp" width="100%" alt="EquityTrace — exploded financial ledger plates and temporal indexing instrument">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>EquityTrace</strong> · <code>v0.3.2</code><br>
+      Point-in-time SEC filing normalization, fundamental factors, and reproducible backtesting; experimental research tool, not investment advice.<br>
+      <a href="https://github.com/ManpreetS2/EquityTrace">Repository</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/03-react.webp">
+        <img src="./assets/illustrations/03-react.webp" width="100%" alt="R.E.A.C.T. — precision aerospace cutaway of a lunar lander with observation optics">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>R.E.A.C.T.</strong> · <code>In Development</code><br>
+      Evaluates AI controller adaptation with reward feedback; blind visual gameplay in development, no validated rankings.<br>
+      <a href="https://github.com/ManpreetS2/R.E.A.C.T">Repository</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/04-strikecaller.webp">
+        <img src="./assets/illustrations/04-strikecaller.webp" width="100%" alt="StrikeCaller — technical human movement study with striking trajectories and timing waveforms">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>StrikeCaller</strong> · <code>v1.4.0</code><br>
+      Local-first spoken Boxing, Muay Thai, and MMA striking coach; tracks training activity, not technique accuracy.<br>
+      <a href="https://github.com/ManpreetS2/StrikeCaller">Repository</a> · <a href="https://manpreets2.github.io/StrikeCaller/">Live demo</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/05-system-down-simulator.webp">
+        <img src="./assets/illustrations/05-system-down-simulator.webp" width="100%" alt="System Down Simulator — isometric server infrastructure cutaway with diagnostic isolation">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>System Down Simulator</strong><br>
+      Browser infrastructure incident-response simulator with timed triage and postmortem grading; in-game metrics only.<br>
+      <a href="https://github.com/ManpreetS2/System-Down-Simulator">Repository</a> · <a href="https://manpreets2.github.io/System-Down-Simulator/">Live demo</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/06-pagepulse.webp">
+        <img src="./assets/illustrations/06-pagepulse.webp" width="100%" alt="PagePulse — two webpage specimen plates inside an optical differential-analysis instrument">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>PagePulse</strong><br>
+      Evidence-first monitor tracking meaningful public webpage changes with SSRF-hardened fetching and intent-filtered alerts.<br>
+      <a href="https://github.com/ManpreetS2/PagePulse">Repository</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="32%" valign="top">
+      <a href="./assets/illustrations/07-integrationlab.webp">
+        <img src="./assets/illustrations/07-integrationlab.webp" width="100%" alt="IntegrationLab — precision diagnostic instrument with interconnected channels and isolation valves">
+      </a>
+    </td>
+    <td valign="top">
+      <strong>IntegrationLab</strong><br>
+      Self-hosted diagnostics for OAuth flows, signed webhooks, and failure simulations using staged local data.<br>
+      <a href="https://github.com/ManpreetS2/IntegrationLab">Repository</a>
+    </td>
+  </tr>
+</table>
+
+<h2><a id="02--technical-capabilities"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-02-capabilities-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-02-capabilities-light.svg"><img alt="02 // Technical Capabilities — SPEC. 2.1" src="./assets/divider-02-capabilities-dark.svg" width="100%"></picture></h2>
+
+<div align="center"><picture>
+    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/tech-strip-mobile-dark.svg">
+    <source media="(max-width: 500px)" srcset="./assets/tech-strip-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-strip-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-strip-light.svg">
+    <img alt="Verified Technologies: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars, Vite" src="./assets/tech-strip-dark.svg" width="100%">
+  </picture>
+</div>
+
+<br>
+
+<div align="center">
+  <picture>
+    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/footer-seal-mobile-dark.svg">
+    <source media="(max-width: 500px)" srcset="./assets/footer-seal-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-seal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-seal-light.svg">
+    <img alt="End of Document — MS-LAB-01 — ManpreetS2" src="./assets/footer-seal-dark.svg" width="100%">
+  </picture>
+</div>

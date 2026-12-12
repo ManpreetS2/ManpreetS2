@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 156" width="380" height="156" role="img" aria-label="Manpreet Singh — Software Systems, AI, and Quantitative Research">
+  <defs>
+    <pattern id="mgrid-minor-d" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#14211C" stroke-width="0.75"/>
+    </pattern>
+    <pattern id="mgrid-major-d" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#mgrid-minor-d)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#1B2E26" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="380" height="156" fill="#0B0F0E"/>
+  <rect width="380" height="156" fill="url(#mgrid-major-d)"/>
+  <rect x="10" y="10" width="360" height="136" fill="none" stroke="#22382F" stroke-width="1"/>
+  <path d="M 10 24 L 10 10 L 24 10" fill="none" stroke="#3FB984" stroke-width="1.5"/>
+  <path d="M 356 10 L 370 10 L 370 24" fill="none" stroke="#3FB984" stroke-width="1.5"/>
+  <path d="M 10 132 L 10 146 L 24 146" fill="none" stroke="#3FB984" stroke-width="1.5"/>
+  <path d="M 356 146 L 370 146 L 370 132" fill="none" stroke="#3FB984" stroke-width="1.5"/>
+  <text x="190" y="56" text-anchor="middle" fill="#E6ECE9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="24" font-weight="600" letter-spacing="4">MANPREET SINGH</text>
+  <line x1="64" y1="74" x2="316" y2="74" stroke="#2A5E48" stroke-width="1"/>
+  <line x1="162" y1="74" x2="218" y2="74" stroke="#3FB984" stroke-width="2"/>
+  <text x="190" y="102" text-anchor="middle" fill="#9BB0A7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="400" letter-spacing="2">SOFTWARE SYSTEMS · AI</text>
+  <text x="190" y="124" text-anchor="middle" fill="#9BB0A7" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="400" letter-spacing="2">QUANTITATIVE RESEARCH</text>
+</svg>
