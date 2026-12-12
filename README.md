@@ -1,9 +1,9 @@
 <div align="center"><picture>
-    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/hero-archive-mobile-dark.svg">
-    <source media="(max-width: 500px)" srcset="./assets/hero-archive-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-archive-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-archive-light.svg">
-    <img alt="Manpreet Singh — Engineering Archive: Software Systems, AI Intelligence, and Quantitative Research" src="./assets/hero-archive-dark.svg" width="100%">
+    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/hero-mobile-dark.svg">
+    <source media="(max-width: 500px)" srcset="./assets/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+    <img alt="Manpreet Singh — Software Systems, AI, and Quantitative Research" src="./assets/hero-dark.svg" width="100%">
   </picture>
 </div>
 
@@ -110,18 +110,14 @@
 
 <h2><a id="02--technical-capabilities"></a><picture><source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-mobile-dark.svg"><source media="(max-width: 500px)" srcset="./assets/divider-02-capabilities-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-02-capabilities-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/divider-02-capabilities-light.svg"><img alt="02 // Technical Capabilities — SPEC. 2.1" src="./assets/divider-02-capabilities-dark.svg" width="100%"></picture></h2>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/python-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/python-light.svg"><img src="./assets/icons/python-dark.svg" width="58" alt="Python"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/typescript-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/typescript-light.svg"><img src="./assets/icons/typescript-dark.svg" width="58" alt="TypeScript"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/react-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/react-light.svg"><img src="./assets/icons/react-dark.svg" width="58" alt="React"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/nodejs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/nodejs-light.svg"><img src="./assets/icons/nodejs-dark.svg" width="58" alt="Node.js"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/fastapi-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/fastapi-light.svg"><img src="./assets/icons/fastapi-dark.svg" width="58" alt="FastAPI"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/vite-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/vite-light.svg"><img src="./assets/icons/vite-dark.svg" width="58" alt="Vite"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/sqlite-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/sqlite-light.svg"><img src="./assets/icons/sqlite-dark.svg" width="58" alt="SQLite"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/duckdb-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/duckdb-light.svg"><img src="./assets/icons/duckdb-dark.svg" width="58" alt="DuckDB"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/polars-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/polars-light.svg"><img src="./assets/icons/polars-dark.svg" width="58" alt="Polars"></picture>&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icons/sql-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icons/sql-light.svg"><img src="./assets/icons/sql-dark.svg" width="58" alt="SQL"></picture>
-</p>
+<div align="center"><picture>
+    <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="./assets/tech-strip-mobile-dark.svg">
+    <source media="(max-width: 500px)" srcset="./assets/tech-strip-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech-strip-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech-strip-light.svg">
+    <img alt="Verified Technologies: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars, Vite" src="./assets/tech-strip-dark.svg" width="100%">
+  </picture>
+</div>
 
 <br>
 

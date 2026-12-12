@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Verify ManpreetS2 Engineering Archive README (Simplified Catalog Pass),
-assets, mobile/desktop SVGs, tech icons, GitHub GFM sanitization, and links.
+Verify ManpreetS2 Engineering Archive README (Final Layout Pass),
+assets, mobile/desktop SVGs, tech strips, GitHub GFM sanitization, and links.
 """
 
 from __future__ import annotations
@@ -81,10 +81,10 @@ def check_github_markdown_api(md: str) -> list[str]:
             errors.append(f"GitHub sanitized/escaped tag into literal text: {forbidden}")
     picture_count = rendered.count("<picture")
     img_count = rendered.count("<img")
-    if picture_count < 14:
-        errors.append(f"Expected >= 14 <picture> elements (hero, 2 dividers, footer, 10 tech icons), got {picture_count}")
-    if img_count < 21:
-        errors.append(f"Expected >= 21 <img> elements (4 structural + 7 illustrations + 10 icons), got {img_count}")
+    if picture_count < 5:
+        errors.append(f"Expected >= 5 <picture> elements (hero, 2 dividers, tech strip, footer), got {picture_count}")
+    if img_count < 12:
+        errors.append(f"Expected >= 12 <img> elements (hero, 2 dividers, 7 illustrations, tech strip, footer), got {img_count}")
     for anchor in ("01--engineered-systems", "02--technical-capabilities"):
         if f'id="user-content-{anchor}"' not in rendered:
             errors.append(f"Missing anchor id=user-content-{anchor} in rendered HTML")
