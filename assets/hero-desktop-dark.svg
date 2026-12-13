@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 210" width="840" height="210" role="img" aria-label="Manpreet Singh — Software Systems, AI, and Quantitative Research">
+  <defs>
+    <pattern id="h-d-d-a-gm" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#111C18" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="h-d-d-a-gM" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#h-d-d-a-gm)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#172721" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="h-d-d-a-canopy" cx="78%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#133528" stop-opacity="0.78"/>
+      <stop offset="65%" stop-color="#133528" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0A0E0D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="h-d-d-a-well" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#0D1512"/>
+      <stop offset="72%" stop-color="#050807"/>
+      <stop offset="100%" stop-color="#0B100E"/>
+    </radialGradient>
+    <linearGradient id="h-d-d-a-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1A2421"/>
+      <stop offset="55%" stop-color="#101614"/>
+      <stop offset="100%" stop-color="#0B100E"/>
+    </linearGradient>
+    <linearGradient id="h-d-d-a-gear" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#24302C"/>
+      <stop offset="52%" stop-color="#151E1B"/>
+      <stop offset="100%" stop-color="#0C1210"/>
+    </linearGradient>
+    <linearGradient id="h-d-d-a-igear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B3833"/>
+      <stop offset="100%" stop-color="#121A17"/>
+    </linearGradient>
+    <linearGradient id="h-d-d-a-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#83968E"/>
+      <stop offset="50%" stop-color="#3A5248"/>
+      <stop offset="100%" stop-color="#151F1B"/>
+    </linearGradient>
+    <linearGradient id="h-d-d-a-title" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCE5E1"/>
+      <stop offset="100%" stop-color="#B4C4BC"/>
+    </linearGradient>
+    <linearGradient id="h-d-d-a-scan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3E8E75" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#78B8A2" stop-opacity="0.10"/>
+    </linearGradient>
+    <clipPath id="h-d-d-a-clip">
+      <polygon points="24,10 816,10 830,24 830,186 816,200 24,200 10,186 10,24"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mech-cw { transform-box: fill-box; transform-origin: center; animation: rotCW 54s linear infinite; }
+    .mech-ccw { transform-box: fill-box; transform-origin: center; animation: rotCCW 36s linear infinite; }
+    .core-idle { animation: coreIdle 6s ease-in-out infinite; }
+    .sweep-line { animation: sweepX 14s linear infinite; }
+    @keyframes rotCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotCCW { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+    @keyframes coreIdle { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.92; } }
+    @keyframes sweepX { 0% { transform: translateX(-80px); opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(880px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .mech-cw, .mech-ccw, .core-idle, .sweep-line { animation: none !important; }
+      .sweep-line { opacity: 0 !important; }
+    }
+  </style>
+
+  <!-- Obsidian Drafting Base -->
+  <rect width="840" height="210" fill="#0A0E0D"/>
+  <g clip-path="url(#h-d-d-a-clip)">
+    <rect width="840" height="210" fill="url(#h-d-d-a-gM)"/>
+    <rect width="840" height="210" fill="url(#h-d-d-a-canopy)"/>
+    
+    <g class="sweep-line">
+      <rect x="0" y="14" width="38" height="182" fill="url(#h-d-d-a-scan)"/>
+      <line x1="38" y1="14" x2="38" y2="196" stroke="#78B8A2" stroke-width="0.9" opacity="0.20"/>
+    </g>
+
+    <!-- Left Subtle Armored Flange with 4 Precision Louvers -->
+    <polygon points="10,44 38,44 30,166 10,166" fill="url(#h-d-d-a-plate)" stroke="#1B2E27" stroke-width="1"/>
+    <g fill="#060A09" stroke="#2A473D" stroke-width="0.6">
+      <rect x="16" y="66" width="14" height="4"/>
+      <rect x="16" y="88" width="13" height="4"/>
+      <rect x="16" y="110" width="12" height="4"/>
+      <rect x="16" y="132" width="11" height="4"/>
+    </g>
+    <line x1="17" y1="90" x2="28" y2="90" stroke="#3E8E75" stroke-width="1"/>
+
+    <!-- Recessed Instrument Bay Divider -->
+    <line x1="558" y1="22" x2="558" y2="188" stroke="#1B2E27" stroke-width="1"/>
+    <line x1="558" y1="84" x2="558" y2="126" stroke="#3E8E75" stroke-width="1.5"/>
+
+    <!-- Substantial Machined Concentric Geared Instrument (Enhanced Depth, Zero Neon) -->
+    <g>
+      <!-- Outer Recessed Housing Bezel & Shadow Well -->
+      <circle cx="690" cy="105" r="88" fill="url(#h-d-d-a-plate)" stroke="url(#h-d-d-a-bevel)" stroke-width="1.35"/>
+      <circle cx="690" cy="105" r="84" fill="url(#h-d-d-a-well)" stroke="#1B2E27" stroke-width="1"/>
+      <circle cx="690" cy="105" r="76" fill="none" stroke="#2A473D" stroke-width="0.85" stroke-dasharray="22 6 4 6"/>
+      <path d="M 768.3,115.3 L 773.3,116.0 M 766.3,125.4 L 771.1,126.7 M 763.0,135.2 L 767.6,137.1 M 758.4,144.5 L 762.7,147.0 M 752.7,153.1 L 756.6,156.1 M 738.1,167.7 L 741.1,171.6 M 729.5,173.4 L 732.0,177.7 M 720.2,178.0 L 722.1,182.6 M 710.4,181.3 L 711.7,186.1 M 700.3,183.3 L 701.0,188.3 M 679.7,183.3 L 679.0,188.3 M 669.6,181.3 L 668.3,186.1 M 659.8,178.0 L 657.9,182.6 M 650.5,173.4 L 648.0,177.7 M 641.9,167.7 L 638.9,171.6 M 627.3,153.1 L 623.4,156.1 M 621.6,144.5 L 617.3,147.0 M 617.0,135.2 L 612.4,137.1 M 613.7,125.4 L 608.9,126.7 M 611.7,115.3 L 606.7,116.0 M 611.7,94.7 L 606.7,94.0 M 613.7,84.6 L 608.9,83.3 M 617.0,74.8 L 612.4,72.9 M 621.6,65.5 L 617.3,63.0 M 627.3,56.9 L 623.4,53.9 M 641.9,42.3 L 638.9,38.4 M 650.5,36.6 L 648.0,32.3 M 659.8,32.0 L 657.9,27.4 M 669.6,28.7 L 668.3,23.9 M 679.7,26.7 L 679.0,21.7 M 700.3,26.7 L 701.0,21.7 M 710.4,28.7 L 711.7,23.9 M 720.2,32.0 L 722.1,27.4 M 729.5,36.6 L 732.0,32.3 M 738.1,42.3 L 741.1,38.4 M 752.7,56.9 L 756.6,53.9 M 758.4,65.5 L 762.7,63.0 M 763.0,74.8 L 767.6,72.9 M 766.3,84.6 L 771.1,83.3 M 768.3,94.7 L 773.3,94.0" stroke="#5A7369" stroke-width="0.75" opacity="0.72"/>
+      <path d="M 764.5,105.0 L 774.0,105.0 M 742.7,157.7 L 749.4,164.4 M 690.0,179.5 L 690.0,189.0 M 637.3,157.7 L 630.6,164.4 M 615.5,105.0 L 606.0,105.0 M 637.3,52.3 L 630.6,45.6 M 690.0,30.5 L 690.0,21.0 M 742.7,52.3 L 749.4,45.6" stroke="#8FA39B" stroke-width="1.2" opacity="0.92"/>
+      <!-- Static Cardinal Reticle Pins -->
+      <line x1="598" y1="105" x2="616" y2="105" stroke="#3E8E75" stroke-width="1.3"/>
+      <line x1="764" y1="105" x2="782" y2="105" stroke="#3E8E75" stroke-width="1.3"/>
+      <line x1="690" y1="13" x2="690" y2="31" stroke="#3E8E75" stroke-width="1.3"/>
+      <line x1="690" y1="179" x2="690" y2="197" stroke="#3E8E75" stroke-width="1.3"/>
+
+      <!-- Outer Slow Clockwise Machined Gear Assembly -->
+      <g class="mech-cw">
+        <path d="M 752.50,105.00 L 752.43,107.99 L 759.74,111.01 L 758.92,117.25 L 751.08,118.27 L 750.37,121.18 L 749.53,124.05 L 755.81,128.85 L 753.40,134.67 L 745.56,133.62 L 744.13,136.25 L 742.57,138.81 L 747.39,145.07 L 743.56,150.07 L 736.26,147.03 L 734.19,149.19 L 732.03,151.26 L 735.07,158.56 L 730.07,162.39 L 723.81,157.57 L 721.25,159.13 L 718.62,160.56 L 719.67,168.40 L 713.85,170.81 L 709.05,164.53 L 706.18,165.37 L 703.27,166.08 L 702.25,173.92 L 696.01,174.74 L 692.99,167.43 L 690.00,167.50 L 687.01,167.43 L 683.99,174.74 L 677.75,173.92 L 676.73,166.08 L 673.82,165.37 L 670.95,164.53 L 666.15,170.81 L 660.33,168.40 L 661.38,160.56 L 658.75,159.13 L 656.19,157.57 L 649.93,162.39 L 644.93,158.56 L 647.97,151.26 L 645.81,149.19 L 643.74,147.03 L 636.44,150.07 L 632.61,145.07 L 637.43,138.81 L 635.87,136.25 L 634.44,133.62 L 626.60,134.67 L 624.19,128.85 L 630.47,124.05 L 629.63,121.18 L 628.92,118.27 L 621.08,117.25 L 620.26,111.01 L 627.57,107.99 L 627.50,105.00 L 627.57,102.01 L 620.26,98.99 L 621.08,92.75 L 628.92,91.73 L 629.63,88.82 L 630.47,85.95 L 624.19,81.15 L 626.60,75.33 L 634.44,76.38 L 635.87,73.75 L 637.43,71.19 L 632.61,64.93 L 636.44,59.93 L 643.74,62.97 L 645.81,60.81 L 647.97,58.74 L 644.93,51.44 L 649.93,47.61 L 656.19,52.43 L 658.75,50.87 L 661.38,49.44 L 660.33,41.60 L 666.15,39.19 L 670.95,45.47 L 673.82,44.63 L 676.73,43.92 L 677.75,36.08 L 683.99,35.26 L 687.01,42.57 L 690.00,42.50 L 692.99,42.57 L 696.01,35.26 L 702.25,36.08 L 703.27,43.92 L 706.18,44.63 L 709.05,45.47 L 713.85,39.19 L 719.67,41.60 L 718.62,49.44 L 721.25,50.87 L 723.81,52.43 L 730.07,47.61 L 735.07,51.44 L 732.03,58.74 L 734.19,60.81 L 736.26,62.97 L 743.56,59.93 L 747.39,64.93 L 742.57,71.19 L 744.13,73.75 L 745.56,76.38 L 753.40,75.33 L 755.81,81.15 L 749.53,85.95 L 750.37,88.82 L 751.08,91.73 L 758.92,92.75 L 759.74,98.99 L 752.43,102.01 Z" fill="url(#h-d-d-a-gear)" stroke="#566D64" stroke-width="1.2"/>
+        <circle cx="690" cy="105" r="60" fill="none" stroke="#83968E" stroke-width="0.75" opacity="0.65"/>
+        <circle cx="690" cy="105" r="47" fill="#050807" fill-opacity="0.75" stroke="#2A473D" stroke-width="1.1"/>
+        <circle cx="690" cy="105" r="45" fill="none" stroke="#3E8E75" stroke-width="0.9" stroke-dasharray="16 24"/>
+        <circle cx="743.5" cy="105.0" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="743.5" cy="105.0" r="1.5" fill="#3E8E75" opacity="0.85"/>
+        <circle cx="716.8" cy="151.3" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="716.8" cy="151.3" r="1.5" fill="#61756D" opacity="0.85"/>
+        <circle cx="663.2" cy="151.3" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="663.2" cy="151.3" r="1.5" fill="#3E8E75" opacity="0.85"/>
+        <circle cx="636.5" cy="105.0" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="636.5" cy="105.0" r="1.5" fill="#61756D" opacity="0.85"/>
+        <circle cx="663.2" cy="58.7" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="663.2" cy="58.7" r="1.5" fill="#3E8E75" opacity="0.85"/>
+        <circle cx="716.8" cy="58.7" r="4.2" fill="#050807" stroke="#3A5248" stroke-width="0.9"/><circle cx="716.8" cy="58.7" r="1.5" fill="#61756D" opacity="0.85"/>
+      </g>
+
+      <!-- Inner Counter-Rotating Escapement Gear -->
+      <g class="mech-ccw">
+        <path d="M 726.50,105.00 L 726.39,107.85 L 732.71,109.98 L 731.36,116.75 L 724.71,116.30 L 723.72,118.97 L 722.53,121.55 L 727.55,125.94 L 723.72,131.68 L 717.74,128.72 L 715.81,130.81 L 713.72,132.74 L 716.68,138.72 L 710.94,142.55 L 706.55,137.53 L 703.97,138.72 L 701.30,139.71 L 701.75,146.36 L 694.98,147.71 L 692.85,141.39 L 690.00,141.50 L 687.15,141.39 L 685.02,147.71 L 678.25,146.36 L 678.70,139.71 L 676.03,138.72 L 673.45,137.53 L 669.06,142.55 L 663.32,138.72 L 666.28,132.74 L 664.19,130.81 L 662.26,128.72 L 656.28,131.68 L 652.45,125.94 L 657.47,121.55 L 656.28,118.97 L 655.29,116.30 L 648.64,116.75 L 647.29,109.98 L 653.61,107.85 L 653.50,105.00 L 653.61,102.15 L 647.29,100.02 L 648.64,93.25 L 655.29,93.70 L 656.28,91.03 L 657.47,88.45 L 652.45,84.06 L 656.28,78.32 L 662.26,81.28 L 664.19,79.19 L 666.28,77.26 L 663.32,71.28 L 669.06,67.45 L 673.45,72.47 L 676.03,71.28 L 678.70,70.29 L 678.25,63.64 L 685.02,62.29 L 687.15,68.61 L 690.00,68.50 L 692.85,68.61 L 694.98,62.29 L 701.75,63.64 L 701.30,70.29 L 703.97,71.28 L 706.55,72.47 L 710.94,67.45 L 716.68,71.28 L 713.72,77.26 L 715.81,79.19 L 717.74,81.28 L 723.72,78.32 L 727.55,84.06 L 722.53,88.45 L 723.72,91.03 L 724.71,93.70 L 731.36,93.25 L 732.71,100.02 L 726.39,102.15 Z" fill="url(#h-d-d-a-igear)" stroke="#83968E" stroke-width="1.15"/>
+        <circle cx="690" cy="105" r="33.5" fill="none" stroke="#1B2E27" stroke-width="0.9"/>
+        <circle cx="690" cy="105" r="27" fill="#050807" fill-opacity="0.68" stroke="#2A473D" stroke-width="0.95"/>
+        <path d="M 701.0,116.0 L 714.4,129.4 M 679.0,116.0 L 665.6,129.4 M 679.0,94.0 L 665.6,80.6 M 701.0,94.0 L 714.4,80.6" stroke="#566D64" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M 702.3,115.9 L 714.6,127.7 M 679.1,117.3 L 667.3,129.6 M 677.7,94.1 L 665.4,82.3 M 700.9,92.7 L 712.7,80.4" stroke="#83968E" stroke-width="0.85" opacity="0.7"/>
+        <polygon points="690,81.5 694.2,88 685.8,88" fill="#78B8A2" opacity="0.88"/>
+        <polygon points="690,128.5 694.2,122 685.8,122" fill="#8FA39B" opacity="0.72"/>
+      </g>
+
+      <!-- Multi-Step Central Arbor Hub & Quiet Breathing Core -->
+      <circle cx="690" cy="105" r="15.5" fill="url(#h-d-d-a-plate)" stroke="#83968E" stroke-width="1.2"/>
+      <circle cx="690" cy="105" r="11.5" fill="#050807" stroke="#2A473D" stroke-width="0.9"/>
+      <circle cx="690" cy="105" r="7.2" fill="#060A09" stroke="#3E8E75" stroke-width="1.1"/>
+      <polygon class="core-idle" points="690,100.8 694.2,105 690,109.2 685.8,105" fill="#78B8A2"/>
+    </g>
+
+    <!-- Primary Identity Typography -->
+    <text x="64" y="96" fill="url(#h-d-d-a-title)" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="8.5">MANPREET SINGH</text>
+
+    <!-- Restrained Emerald Datum Rule -->
+    <line x1="64" y1="116" x2="510" y2="116" stroke="#2A473D" stroke-width="1"/>
+    <line x1="64" y1="116" x2="144" y2="116" stroke="#3E8E75" stroke-width="2"/>
+    <polygon points="154,113 157,116 154,119 151,116" fill="#78B8A2"/>
+
+    <!-- Factual Domain Descriptor -->
+    <text x="64" y="143" fill="#8FA39B" font-family="ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="500" letter-spacing="3.2">SOFTWARE SYSTEMS  ·  AI  ·  QUANTITATIVE RESEARCH</text>
+  </g>
+
+  <!-- Outer Chamfered Chassis Frame & Brow Accent -->
+  <polygon points="24,10 816,10 830,24 830,186 816,200 24,200 10,186 10,24" fill="none" stroke="url(#h-d-d-a-bevel)" stroke-width="1.4"/>
+  <polygon points="28,15 812,15 825,28 825,182 812,195 28,195 15,182 15,28" fill="none" stroke="#1B2E27" stroke-width="0.8"/>
+
+  <!-- Subtle Faceted Brow Crown Detail -->
+  <polygon points="310,10 530,10 516,21 324,21" fill="url(#h-d-d-a-plate)" stroke="#2A473D" stroke-width="0.9"/>
+  <line x1="348" y1="15.5" x2="492" y2="15.5" stroke="#3E8E75" stroke-width="1.3"/>
+
+  <!-- Corner Flush Fasteners -->
+  <circle cx="24" cy="24" r="2.2" fill="#101614" stroke="#83968E" stroke-width="0.7"/>
+  <circle cx="816" cy="24" r="2.2" fill="#101614" stroke="#83968E" stroke-width="0.7"/>
+  <circle cx="24" cy="186" r="2.2" fill="#101614" stroke="#83968E" stroke-width="0.7"/>
+  <circle cx="816" cy="186" r="2.2" fill="#101614" stroke="#83968E" stroke-width="0.7"/>
+</svg>
