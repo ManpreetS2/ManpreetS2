@@ -30,7 +30,7 @@
 
 <!-- Row 2: Balanced 1:1 Bento -->
 <div align="center">
-  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="405"></picture></a><!--
+  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="03 R.E.A.C.T. — Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="405"></picture></a><!--
   --><a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/05-system-down-simulator-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/05-system-down-simulator-light.webp"><img alt="05 System Down Simulator — Interactive browser strategy game for diagnosing server outages" src="./assets/bento/05-system-down-simulator-light.webp" width="405"></picture></a>
 </div>
 
