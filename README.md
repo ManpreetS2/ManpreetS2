@@ -30,7 +30,7 @@
 
 <!-- Row 2: Balanced 1:1 Bento -->
 <p align="center">
-  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="03 R.E.A.C.T. — Research prototype built to compare in-context AI controller revisions with and without numerical reward feedback in a simulator." src="./assets/bento/03-react-light.webp" width="417"></picture></a><!--
+  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="417"></picture></a><!--
   --><a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/05-system-down-simulator-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/05-system-down-simulator-light.webp"><img alt="05 System Down Simulator — Interactive browser strategy game for diagnosing server outages" src="./assets/bento/05-system-down-simulator-light.webp" width="417"></picture></a>
 </p>
 
@@ -47,7 +47,7 @@
 
 - **[CareerPilot](https://github.com/ManpreetS2/CareerPilot)** ([Earlier Hackathon Prototype (Devpost)](https://devpost.com/software/careerpilot-vco4nf)) — Local/self-hostable resume-to-job matching with explainable fit and application drafts for human review; it never submits applications. [Demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4).
 - **[EquityTrace](https://github.com/ManpreetS2/EquityTrace)** — Point-in-time SEC filing research, transparent fundamentals, and reproducible backtests; an experimental research tool, not personalized investment advice.
-- **[R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)** — Research prototype built to compare in-context AI controller revisions with and without numerical reward feedback in a simulator; no real-model results are published yet.
+- **[R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)** — Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed.
 - **[System Down Simulator](https://github.com/ManpreetS2/System-Down-Simulator)** ([Live Demo](https://manpreets2.github.io/System-Down-Simulator/)) — Interactive browser strategy game where you diagnose server outages and review your incident response.
 - **[StrikeCaller](https://github.com/ManpreetS2/StrikeCaller)** ([Live demo](https://manpreets2.github.io/StrikeCaller/)) — Spoken martial arts training coach that calls out realistic striking combinations across timed workout rounds.
 - **[PagePulse](https://github.com/ManpreetS2/PagePulse)** — Monitors public webpages for meaningful updates and delivers clear, evidence-backed alerts.
