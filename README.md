@@ -61,19 +61,11 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tray-original-dark.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tray-original-light.jpg">
-    <img alt="Original brushed titanium technology tray" src="./assets/tech/tray-original-light.jpg" width="810">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-index-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-index-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-index-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-index-desktop-light.svg">
-    <img alt="Technology stack: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite" src="./assets/tech/tech-index-desktop-light.svg" width="810">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-tray-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-tray-desktop-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-desktop-light.svg">
+    <img alt="Brushed titanium tray with Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite represented on its ten tiles" src="./assets/tech/tech-tray-desktop-light.svg" width="810">
   </picture>
 </p>
 

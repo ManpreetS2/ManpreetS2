@@ -2,7 +2,6 @@
 """Check the Quiet Sovereign Archive README and local profile assets offline."""
 from __future__ import annotations
 
-import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -87,44 +86,36 @@ def main() -> int:
                 errors.append(f"Bento row {idx} measures {actual:.1f}px, expected 810px")
 
     expected_tech = {"Python", "TypeScript", "React", "FastAPI", "Node.js", "SQL", "DuckDB", "SQLite", "Polars", "Vite"}
-    expected_boxes = {
-        "tech-index-desktop-dark.svg": "0 0 810 96",
-        "tech-index-desktop-light.svg": "0 0 810 96",
-        "tech-index-mobile-dark.svg": "0 0 390 276",
-        "tech-index-mobile-light.svg": "0 0 390 276",
-    }
-    for filename, expected_box in expected_boxes.items():
+    expected_trays = {f"tech-tray-{variant}-{theme}.svg" for variant in ("desktop", "mobile") for theme in ("dark", "light")}
+    if "tech-index-" in md or "tray-original-" in md:
+        errors.append("README still references superseded tray or separate-index assets")
+    for filename in expected_trays:
         path = ROOT / "assets" / "tech" / filename
         if not path.is_file():
-            errors.append(f"Missing technology index: {filename}")
+            errors.append(f"Missing technology tray: {filename}")
             continue
         try:
             root = ET.parse(path).getroot()
         except ET.ParseError as exc:
-            errors.append(f"Invalid technology index {filename}: {exc}")
+            errors.append(f"Invalid technology tray {filename}: {exc}")
             continue
         labels = {node.text for node in root.iter() if node.tag.endswith("text") and node.text}
         if labels != expected_tech:
-            errors.append(f"Technology index labels differ from expected list: {filename}")
-        if root.attrib.get("viewBox") != expected_box:
-            errors.append(f"Technology index viewBox differs from expected: {filename}")
-        if any(node.tag.endswith("rect") for node in root.iter()):
-            errors.append(f"Technology index contains boxed controls: {filename}")
-        if sum(1 for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "g") != 10:
-            errors.append(f"Technology index must include one mark group per label: {filename}")
-        if "technology stack" not in " ".join(node.text or "" for node in root.iter()).lower():
-            errors.append(f"Technology index lacks accessible title: {filename}")
-
-    original_tray_sha256 = {
-        "tray-original-dark.jpg": "4fb1b70bf241fa0ab9f6a4fb8cc7035984ce5b7f4a8e8e2d965832ca284baac4",
-        "tray-original-light.jpg": "6b8354e5fdccfd05ef7024563bf5950dc475bb4776dfa562075b8fda494e5da9",
-    }
-    for filename, expected_sha in original_tray_sha256.items():
-        path = ROOT / "assets" / "tech" / filename
-        if not path.is_file():
-            errors.append(f"Missing preserved original tray artwork: {filename}")
-        elif hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha:
-            errors.append(f"Original tray artwork bytes changed: {filename}")
+            errors.append(f"Technology tray labels differ from expected list: {filename}")
+        if root.attrib.get("viewBox") != "0 0 1858 846":
+            errors.append(f"Technology tray viewBox differs from display artwork: {filename}")
+        if len([node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"]) != 1:
+            errors.append(f"Technology tray must contain exactly one display derivative: {filename}")
+        if any(node.tag.rsplit("}", 1)[-1] in {"rect", "circle"} for node in root.iter()):
+            errors.append(f"Technology tray contains added background geometry: {filename}")
+        technology_groups = [node for node in root.iter() if node.attrib.get("id", "").startswith("technology-")]
+        if len(technology_groups) != 10:
+            errors.append(f"Technology tray must have ten transparent icon/name groups: {filename}")
+        if "technology tray" not in " ".join(node.text or "" for node in root.iter()).lower():
+            errors.append(f"Technology tray lacks accessible title: {filename}")
+        href = next((node.attrib.get("href", "") for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"), "")
+        if not href.startswith("data:image/webp;base64,"):
+            errors.append(f"Technology tray display base is not embedded WebP: {filename}")
 
     footer = md[md.lower().rfind("<p align=\"center\"><strong>manpreet singh"):] if "<strong>Manpreet Singh" in md else ""
     if not footer or footer.count("Manpreet Singh") != 1 or footer.count("De Anza College → SJSU · Spring 2027") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
@@ -183,7 +174,7 @@ def main() -> int:
 
     print(f"PASS: {len(local_refs)} README assets resolve; 28 dark/light responsive WebP cards are <=100 KB")
     print("PASS: 7 project links, 5 restored links, responsive dark/light/mobile/reduced-motion sources")
-    print("PASS: original tray artwork is preserved; ten-item index is unboxed and footer has four unique lines")
+    print("PASS: tray labels overlay ten tiles transparently; display WebPs are embedded and footer has four unique lines")
     print("PASS: animated SVGs loop continuously; static fallbacks contain no animation")
     print("PASS: no script, data URI, inline styles, or public PNG master references")
     return 0

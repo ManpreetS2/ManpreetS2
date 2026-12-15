@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Build a quiet technology index and project cards from editable sources.
+"""Build technology-tray overlays and project cards from editable sources.
 
-The technology tray itself is preserved source artwork, extracted without
-modification from the previous profile revision. This script only builds its
-separate typographic index and the responsive project-card WebPs.
+The tray bases are low-resolution, route-retouched display derivatives. The
+full-resolution archive masters are intentionally kept outside this repository.
+This script embeds each display base in an SVG and overlays transparent marks.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -23,13 +24,13 @@ TECH = [
     ("Vite", "vite"),
 ]
 
-TECH_PALETTE = {"dark": "#D8DDE1", "light": "#3A4248"}
+TECH_PALETTE = {"dark": "#F2F5F8", "light": "#1F2328"}
 
 
-def tech_icon_markup(slug: str, x: int, y: int, color: str) -> str:
+def tech_icon_markup(slug: str, x: int, y: int, color: str, scale: float = 1.65) -> str:
     """Draw monochrome brand marks from the checked-in Simple Icons sources."""
     if slug == "sql":
-        return f'''<g transform="translate({x} {y})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round">
+        return f'''<g transform="translate({x} {y}) scale({scale})" fill="none" stroke="{color}" stroke-width="1.25" stroke-linecap="round">
           <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
           <path d="M4 10c0 1.7 3.6 3 8 3s8-1.3 8-3M4 15c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
         </g>'''
@@ -39,35 +40,35 @@ def tech_icon_markup(slug: str, x: int, y: int, color: str) -> str:
                      if node.tag.endswith("path") and node.attrib.get("d"))
     if not paths:
         raise ValueError(f"No path data found in technology icon: {source}")
-    return f'<g transform="translate({x} {y}) scale(.75)" fill="{color}">{paths}</g>'
+    return f'<g transform="translate({x} {y}) scale({scale})" fill="{color}">{paths}</g>'
 
 
-def render_tech_index(theme: str, mobile: bool) -> str:
-    """Render a borderless typographic index; the source hardware stays a photo."""
+TRAY_CENTERS = (
+    (348, 284), (638, 284), (930, 284), (1223, 284), (1513, 284),
+    (348, 577), (638, 577), (930, 577), (1223, 577), (1513, 577),
+)
+
+
+def render_tech_tray(theme: str, mobile: bool) -> str:
+    """Embed the retouched tray derivative and label its ten existing tiles."""
     color = TECH_PALETTE[theme]
-    labels: list[str] = []
-    if mobile:
-        width, height = 390, 276
-        col_width, row_height = 195, 54
-        for index, (label, slug) in enumerate(TECH):
-            col, row = index % 2, index // 2
-            x = col * col_width + 28
-            baseline = row * row_height + 32
-            labels.append(tech_icon_markup(slug, x, baseline - 14, color))
-            labels.append(f'<text x="{x + 28}" y="{baseline}" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="14">{label}</text>')
-    else:
-        width, height = 810, 96
-        col_width = width / 5
-        for index, (label, slug) in enumerate(TECH):
-            row, col = divmod(index, 5)
-            x = round(col * col_width + 24)
-            baseline = 30 + row * 46
-            labels.append(tech_icon_markup(slug, x, baseline - 14, color))
-            labels.append(f'<text x="{x + 28}" y="{baseline}" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="14">{label}</text>')
-        labels.append(f'<path d="M0 48 H{width}" fill="none" stroke="{color}" stroke-opacity=".15" stroke-width="1"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
-  <title>Technology stack</title>
-  {"".join(labels)}
+    width, height = 1858, 846
+    font_size = 39 if mobile else 27
+    icon_scale = 1.75 if mobile else 1.45
+    base_path = ASSETS / "tech" / f"tray-overlay-base-{theme}.webp"
+    encoded_base = base64.b64encode(base_path.read_bytes()).decode("ascii")
+    groups: list[str] = []
+    for (label, slug), (cx, cy) in zip(TECH, TRAY_CENTERS):
+        # 24-unit source icons are centered over a lower-opacity circular
+        # impression. The transparent type sits just below the mark.
+        groups.append(f'''<g id="technology-{slug}" role="group" aria-label="{label}">
+    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - round(33 * icon_scale / 1.45), color, icon_scale)}
+    <text x="{cx}" y="{cy + (51 if mobile else 42)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
+  </g>''')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology tray: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
+  <title>Technology tray and stack</title>
+  <image x="0" y="0" width="{width}" height="{height}" href="data:image/webp;base64,{encoded_base}"/>
+  {"".join(groups)}
 </svg>'''
 
 
@@ -207,7 +208,7 @@ def make_card(meta: dict[str, str], theme: str, mobile: bool = False) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate responsive profile assets")
-    parser.add_argument("--index-only", action="store_true", help="Generate only the technology index SVGs")
+    parser.add_argument("--tech-only", action="store_true", help="Generate only the technology tray SVGs")
     args = parser.parse_args()
 
     tech_dir = ASSETS / "tech"
@@ -215,14 +216,14 @@ def main() -> None:
     for theme in THEMES:
         for mobile in (False, True):
             variant = "mobile" if mobile else "desktop"
-            path = tech_dir / f"tech-index-{variant}-{theme}.svg"
-            path.write_text(render_tech_index(theme, mobile) + "\n", encoding="utf-8")
-    if not args.index_only:
+            path = tech_dir / f"tech-tray-{variant}-{theme}.svg"
+            path.write_text(render_tech_tray(theme, mobile) + "\n", encoding="utf-8")
+    if not args.tech_only:
         for meta in CARDS:
             for theme in THEMES:
                 make_card(meta, theme)
                 make_card(meta, theme, mobile=True)
-    print("Generated 4 borderless technology index SVGs" + ("" if args.index_only else " and 28 project-card WebPs"))
+    print("Generated 4 transparent technology-tray SVGs" + ("" if args.tech_only else " and 28 project-card WebPs"))
 
 
 if __name__ == "__main__":
