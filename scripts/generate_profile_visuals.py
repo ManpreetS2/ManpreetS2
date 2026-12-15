@@ -44,30 +44,30 @@ def tech_icon_markup(slug: str, x: int, y: int, color: str, scale: float = 1.65)
 
 
 TRAY_CENTERS = (
-    (348, 284), (638, 284), (930, 284), (1223, 284), (1513, 284),
-    (348, 577), (638, 577), (930, 577), (1223, 577), (1513, 577),
+    (210, 171), (385, 171), (561, 171), (737, 171), (912, 171),
+    (210, 348), (385, 348), (561, 348), (737, 348), (912, 348),
 )
 
 
 def render_tech_tray(theme: str, mobile: bool) -> str:
     """Embed the retouched tray derivative and label its ten existing tiles."""
     color = TECH_PALETTE[theme]
-    width, height = 1858, 846
-    font_size = 54 if mobile else 27
-    icon_scale = 2.05 if mobile else 1.45
-    base_path = ASSETS / "tech" / f"tray-overlay-base-{theme}.webp"
+    width, height = 1120, 510
+    font_size = 33 if mobile else 16
+    icon_scale = 1.24 if mobile else 0.88
+    base_path = ASSETS / "tech" / f"tray-overlay-base-{theme}.jpg"
     encoded_base = base64.b64encode(base_path.read_bytes()).decode("ascii")
     groups: list[str] = []
     for (label, slug), (cx, cy) in zip(TECH, TRAY_CENTERS):
         # 24-unit source icons are centered over the tile's existing circular
         # impression. The transparent type sits just below the mark.
         groups.append(f'''<g id="technology-{slug}" role="group" aria-label="{label}">
-    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - round(33 * icon_scale / 1.45), color, icon_scale)}
-    <text x="{cx}" y="{cy + (51 if mobile else 42)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
+    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - (28 if mobile else 20), color, icon_scale)}
+    <text x="{cx}" y="{cy + (31 if mobile else 25)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
   </g>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology tray: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
   <title>Technology tray and stack</title>
-  <image x="0" y="0" width="{width}" height="{height}" href="data:image/webp;base64,{encoded_base}"/>
+  <image x="0" y="0" width="{width}" height="{height}" href="data:image/jpeg;base64,{encoded_base}"/>
   {"".join(groups)}
 </svg>'''
 

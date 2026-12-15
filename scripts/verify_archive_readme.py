@@ -102,7 +102,7 @@ def main() -> int:
         labels = {node.text for node in root.iter() if node.tag.endswith("text") and node.text}
         if labels != expected_tech:
             errors.append(f"Technology tray labels differ from expected list: {filename}")
-        if root.attrib.get("viewBox") != "0 0 1858 846":
+        if root.attrib.get("viewBox") != "0 0 1120 510":
             errors.append(f"Technology tray viewBox differs from display artwork: {filename}")
         if len([node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"]) != 1:
             errors.append(f"Technology tray must contain exactly one display derivative: {filename}")
@@ -114,8 +114,8 @@ def main() -> int:
         if "technology tray" not in " ".join(node.text or "" for node in root.iter()).lower():
             errors.append(f"Technology tray lacks accessible title: {filename}")
         href = next((node.attrib.get("href", "") for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"), "")
-        if not href.startswith("data:image/webp;base64,"):
-            errors.append(f"Technology tray display base is not embedded WebP: {filename}")
+        if not href.startswith("data:image/jpeg;base64,"):
+            errors.append(f"Technology tray display base is not embedded JPEG: {filename}")
 
     footer = md[md.lower().rfind("<p align=\"center\"><strong>manpreet singh"):] if "<strong>Manpreet Singh" in md else ""
     if not footer or footer.count("Manpreet Singh") != 1 or footer.count("De Anza College → SJSU · Spring 2027") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
