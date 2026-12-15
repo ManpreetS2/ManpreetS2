@@ -2,6 +2,8 @@
 """Check the Quiet Sovereign Archive README and local profile assets offline."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -34,6 +36,10 @@ REQUIRED_LINKS = (
     "https://manpreets2.github.io/StrikeCaller/",
     "https://manpreets2.github.io/System-Down-Simulator/",
 )
+ORIGINAL_TRAY_SHA256 = {
+    "dark": "4fb1b70bf241fa0ab9f6a4fb8cc7035984ce5b7f4a8e8e2d965832ca284baac4",
+    "light": "6b8354e5fdccfd05ef7024563bf5950dc475bb4776dfa562075b8fda494e5da9",
+}
 
 
 def main() -> int:
@@ -115,11 +121,25 @@ def main() -> int:
             errors.append(f"Technology tray lacks accessible title: {filename}")
         href = next((node.attrib.get("href", "") for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"), "")
         if not href.startswith("data:image/jpeg;base64,"):
-            errors.append(f"Technology tray display base is not embedded JPEG: {filename}")
+            errors.append(f"Technology tray base is not embedded original JPEG: {filename}")
+        else:
+            embedded = base64.b64decode(href.split(",", 1)[1])
+            theme = "dark" if filename.endswith("-dark.svg") else "light"
+            expected_sha = ORIGINAL_TRAY_SHA256[theme]
+            if hashlib.sha256(embedded).hexdigest() != expected_sha:
+                errors.append(f"Embedded {theme} tray artwork changed: {filename}")
 
-    footer = md[md.lower().rfind("<p align=\"center\"><strong>manpreet singh"):] if "<strong>Manpreet Singh" in md else ""
-    if not footer or footer.count("Manpreet Singh") != 1 or footer.count("De Anza College → SJSU · Spring 2027") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
-        errors.append("Footer must contain one identity, education, and expertise line")
+    for theme, expected_sha in ORIGINAL_TRAY_SHA256.items():
+        original = ROOT / "assets" / "tech" / f"tray-original-{theme}.jpg"
+        if not original.is_file() or hashlib.sha256(original.read_bytes()).hexdigest() != expected_sha:
+            errors.append(f"Original {theme} tray artwork bytes changed or missing")
+
+    footer = md[md.rfind("<p align=\"center\">"):]
+    if (not footer or footer.count("<p align=\"center\">") != 1
+            or footer.count("De Anza College → San José State University · 2027") != 1
+            or footer.count("Software Systems · AI · Quantitative Research") != 1
+            or "Manpreet Singh" in footer):
+        errors.append("Footer must contain one education line and one expertise line, without a repeated identity")
     footer_links = ("GitHub</a>", "Repositories</a>", "LinkedIn</a>", "Email</a>")
     if not footer or any(footer.count(label) != 1 for label in footer_links):
         errors.append("Footer must contain one clean row with four destination links")
@@ -174,7 +194,7 @@ def main() -> int:
 
     print(f"PASS: {len(local_refs)} README assets resolve; 28 dark/light responsive WebP cards are <=100 KB")
     print("PASS: 7 project links, 5 restored links, responsive dark/light/mobile/reduced-motion sources")
-    print("PASS: tray labels overlay ten tiles transparently; display WebPs are embedded and footer has four unique lines")
+    print("PASS: ten transparent labels overlay byte-identical original tray JPEGs; footer has education, expertise, and one link row")
     print("PASS: animated SVGs loop continuously; static fallbacks contain no animation")
     print("PASS: no script, data URI, inline styles, or public PNG master references")
     return 0

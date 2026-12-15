@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build technology-tray overlays and project cards from editable sources.
+"""Build transparent technology-tray overlays and project cards.
 
-The tray bases are low-resolution, route-retouched display derivatives. The
-full-resolution archive masters are intentionally kept outside this repository.
-This script embeds each display base in an SVG and overlays transparent marks.
+The tray JPEGs are preserved source artwork. This script embeds them unchanged
+as the SVG base and overlays only transparent icon and text groups.
 """
 
 from __future__ import annotations
@@ -24,7 +23,7 @@ TECH = [
     ("Vite", "vite"),
 ]
 
-TECH_PALETTE = {"dark": "#F2F5F8", "light": "#1F2328"}
+TECH_PALETTE = {"dark": "#1F2328", "light": "#1F2328"}
 
 
 def tech_icon_markup(slug: str, x: int, y: int, color: str, scale: float = 1.65) -> str:
@@ -55,7 +54,7 @@ def render_tech_tray(theme: str, mobile: bool) -> str:
     width, height = 1120, 510
     font_size = 33 if mobile else 16
     icon_scale = 1.24 if mobile else 0.88
-    base_path = ASSETS / "tech" / f"tray-overlay-base-{theme}.jpg"
+    base_path = ASSETS / "tech" / f"tray-original-{theme}.jpg"
     encoded_base = base64.b64encode(base_path.read_bytes()).decode("ascii")
     groups: list[str] = []
     for (label, slug), (cx, cy) in zip(TECH, TRAY_CENTERS):

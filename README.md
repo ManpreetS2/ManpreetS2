@@ -65,12 +65,12 @@
     <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-tray-desktop-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-desktop-light.svg">
-    <img alt="Brushed titanium tray with Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite represented on its ten tiles" src="./assets/tech/tech-tray-desktop-light.svg" width="810">
+    <img alt="Brushed titanium tray labeled with Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite" src="./assets/tech/tech-tray-desktop-dark.svg" width="810">
   </picture>
 </p>
 
-<p align="center"><strong>Manpreet Singh</strong><br>De Anza College → SJSU · Spring 2027<br><sub>Software Systems · AI · Quantitative Research</sub></p>
-
 <p align="center">
+  De Anza College → San José State University · 2027<br>
+  Software Systems · AI · Quantitative Research<br>
   <a href="https://github.com/ManpreetS2">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>
 </p>
