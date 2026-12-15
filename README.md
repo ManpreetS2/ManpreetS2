@@ -77,7 +77,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>Manpreet Singh</strong><br>De Anza College → San José State University · Spring 2027<br><sub>Software Systems · AI · Quantitative Research</sub></p>
+<p align="center"><strong>Manpreet Singh</strong><br>De Anza College → SJSU · Spring 2027<br><sub>Software Systems · AI · Quantitative Research</sub></p>
 
 <p align="center">
   <a href="https://github.com/ManpreetS2">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>

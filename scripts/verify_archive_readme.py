@@ -127,7 +127,7 @@ def main() -> int:
             errors.append(f"Original tray artwork bytes changed: {filename}")
 
     footer = md[md.lower().rfind("<p align=\"center\"><strong>manpreet singh"):] if "<strong>Manpreet Singh" in md else ""
-    if not footer or footer.count("Manpreet Singh") != 1 or footer.count("San José State University") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
+    if not footer or footer.count("Manpreet Singh") != 1 or footer.count("De Anza College → SJSU · Spring 2027") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
         errors.append("Footer must contain one identity, education, and expertise line")
     footer_links = ("GitHub</a>", "Repositories</a>", "LinkedIn</a>", "Email</a>")
     if not footer or any(footer.count(label) != 1 for label in footer_links):
