@@ -53,13 +53,13 @@ def render_tech_tray(theme: str, mobile: bool) -> str:
     """Embed the retouched tray derivative and label its ten existing tiles."""
     color = TECH_PALETTE[theme]
     width, height = 1858, 846
-    font_size = 39 if mobile else 27
-    icon_scale = 1.75 if mobile else 1.45
+    font_size = 54 if mobile else 27
+    icon_scale = 2.05 if mobile else 1.45
     base_path = ASSETS / "tech" / f"tray-overlay-base-{theme}.webp"
     encoded_base = base64.b64encode(base_path.read_bytes()).decode("ascii")
     groups: list[str] = []
     for (label, slug), (cx, cy) in zip(TECH, TRAY_CENTERS):
-        # 24-unit source icons are centered over a lower-opacity circular
+        # 24-unit source icons are centered over the tile's existing circular
         # impression. The transparent type sits just below the mark.
         groups.append(f'''<g id="technology-{slug}" role="group" aria-label="{label}">
     {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - round(33 * icon_scale / 1.45), color, icon_scale)}
