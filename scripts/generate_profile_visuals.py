@@ -60,9 +60,12 @@ def render_tech_tray(theme: str, mobile: bool) -> str:
     for (label, slug), (cx, cy) in zip(TECH, TRAY_CENTERS):
         # 24-unit source icons are centered over the tile's existing circular
         # impression. The transparent type sits just below the mark.
+        # Keep each pair optically centered on the tile while leaving the
+        # source artwork's baked trace visible in the open gap between mark
+        # and label.
         groups.append(f'''<g id="technology-{slug}" role="group" aria-label="{label}">
-    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - (28 if mobile else 20), color, icon_scale)}
-    <text x="{cx}" y="{cy + (31 if mobile else 25)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
+    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - (39 if mobile else 32), color, icon_scale)}
+    <text x="{cx}" y="{cy + (38 if mobile else 29)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
   </g>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology tray: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
   <title>Technology tray and stack</title>
