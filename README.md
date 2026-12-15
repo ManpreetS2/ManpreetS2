@@ -23,23 +23,19 @@
 </p>
 
 <!-- Row 1: Asymmetric 2:1 Flagship Bento (Borderless Inline Rows, Auto-Stacks on Mobile) -->
-<p align="center">
-  <a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/01-careerpilot-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/01-careerpilot-light.webp"><img alt="01 CareerPilot — Matches your resume to job listings and prepares clear, human-approved application materials" src="./assets/bento/01-careerpilot-light.webp" width="540"></picture></a><!--
-  --><a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/02-equitytrace-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/02-equitytrace-light.webp"><img alt="02 EquityTrace — Point-in-time SEC filing normalization and reproducible financial backtests" src="./assets/bento/02-equitytrace-light.webp" width="270"></picture></a>
-</p>
+<div align="center">
+  <a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/01-careerpilot-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/01-careerpilot-light.webp"><img alt="01 CareerPilot — Matches your resume to job listings and prepares clear, human-approved application materials" src="./assets/bento/01-careerpilot-light.webp" width="533"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/02-equitytrace-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/02-equitytrace-light.webp"><img alt="02 EquityTrace — Point-in-time SEC filing normalization and reproducible financial backtests" src="./assets/bento/02-equitytrace-light.webp" width="266"></picture></a>
+</div>
 
 <!-- Row 2: Balanced 1:1 Bento -->
-<p align="center">
-  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="405"></picture></a><!--
-  --><a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/05-system-down-simulator-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/05-system-down-simulator-light.webp"><img alt="05 System Down Simulator — Interactive browser strategy game for diagnosing server outages" src="./assets/bento/05-system-down-simulator-light.webp" width="405"></picture></a>
-</p>
+<div align="center">
+  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="03 R.E.A.C.T. — Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="400"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/05-system-down-simulator-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/05-system-down-simulator-light.webp"><img alt="05 System Down Simulator — Interactive browser strategy game for diagnosing server outages" src="./assets/bento/05-system-down-simulator-light.webp" width="400"></picture></a>
+</div>
 
 <!-- Row 3: 3-Up Studio Row -->
-<p align="center">
-  <a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/04-strikecaller-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/04-strikecaller-light.webp"><img alt="04 StrikeCaller — Spoken martial arts coach calling realistic striking combinations" src="./assets/bento/04-strikecaller-light.webp" width="270"></picture></a><!--
-  --><a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/06-pagepulse-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/06-pagepulse-light.webp"><img alt="06 PagePulse — Evidence-backed public webpage change monitoring and alerts" src="./assets/bento/06-pagepulse-light.webp" width="270"></picture></a><!--
-  --><a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/07-integrationlab-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/07-integrationlab-light.webp"><img alt="07 IntegrationLab — Self-hosted OAuth, webhook, and API failure diagnostic workspace" src="./assets/bento/07-integrationlab-light.webp" width="270"></picture></a>
-</p>
+<div align="center">
+  <a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/04-strikecaller-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/04-strikecaller-light.webp"><img alt="04 StrikeCaller — Spoken martial arts coach calling realistic striking combinations" src="./assets/bento/04-strikecaller-light.webp" width="265"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/06-pagepulse-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/06-pagepulse-light.webp"><img alt="06 PagePulse — Evidence-backed public webpage change monitoring and alerts" src="./assets/bento/06-pagepulse-light.webp" width="265"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/07-integrationlab-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/07-integrationlab-light.webp"><img alt="07 IntegrationLab — Self-hosted OAuth, webhook, and API failure diagnostic workspace" src="./assets/bento/07-integrationlab-light.webp" width="265"></picture></a>
+</div>
 
 <details>
   <summary>Project Index &amp; Live Demos</summary>
@@ -94,5 +90,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ManpreetS2">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> · <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> · <a href="mailto:manpreetsm2@gmail.com">Email</a>
+  <a href="https://github.com/ManpreetS2">GitHub profile</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">All repositories</a><br>
+  <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>
 </p>
