@@ -94,5 +94,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ManpreetS2">GitHub</a> &middot; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &middot; <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &middot; <a href="mailto:manpreetsm2@gmail.com">Email</a>
+  <a href="https://github.com/ManpreetS2">GitHub profile</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">All repositories</a><br>
+  <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>
 </p>
