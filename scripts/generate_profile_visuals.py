@@ -52,8 +52,11 @@ def render_tech_tray(theme: str, mobile: bool) -> str:
     """Embed the retouched tray derivative and label its ten existing tiles."""
     color = TECH_PALETTE[theme]
     width, height = 1120, 510
-    font_size = 33 if mobile else 16
-    icon_scale = 1.24 if mobile else 0.88
+    # At GitHub's narrow mobile rendering width the viewBox is scaled to about
+    # 0.28 CSS px per source unit. Increase the transparent marks enough to
+    # remain legible, while keeping the long TypeScript label within its tile.
+    font_size = 42 if mobile else 20
+    icon_scale = 1.6 if mobile else 1.1
     base_path = ASSETS / "tech" / f"tray-original-{theme}.jpg"
     encoded_base = base64.b64encode(base_path.read_bytes()).decode("ascii")
     groups: list[str] = []
@@ -63,9 +66,12 @@ def render_tech_tray(theme: str, mobile: bool) -> str:
         # Keep each pair optically centered on the tile while leaving the
         # source artwork's baked trace visible in the open gap between mark
         # and label.
+        text_fit = ' textLength="168" lengthAdjust="spacingAndGlyphs"' if mobile and slug == "typescript" else ""
+        icon_top = 64 if mobile else 42
+        text_baseline = 65 if mobile else 42
         groups.append(f'''<g id="technology-{slug}" role="group" aria-label="{label}">
-    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - (39 if mobile else 32), color, icon_scale)}
-    <text x="{cx}" y="{cy + (38 if mobile else 29)}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600">{label}</text>
+    {tech_icon_markup(slug, round(cx - 12 * icon_scale), cy - icon_top, color, icon_scale)}
+    <text x="{cx}" y="{cy + text_baseline}" text-anchor="middle" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="{font_size}" font-weight="600"{text_fit}>{label}</text>
   </g>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology tray: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
   <title>Technology tray and stack</title>
