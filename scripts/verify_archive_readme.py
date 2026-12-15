@@ -2,6 +2,7 @@
 """Check the Quiet Sovereign Archive README and local profile assets offline."""
 from __future__ import annotations
 
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -86,25 +87,51 @@ def main() -> int:
                 errors.append(f"Bento row {idx} measures {actual:.1f}px, expected 810px")
 
     expected_tech = {"Python", "TypeScript", "React", "FastAPI", "Node.js", "SQL", "DuckDB", "SQLite", "Polars", "Vite"}
-    for path in sorted((ROOT / "assets" / "tech").glob("tech-*.svg")):
+    expected_boxes = {
+        "tech-index-desktop-dark.svg": "0 0 810 96",
+        "tech-index-desktop-light.svg": "0 0 810 96",
+        "tech-index-mobile-dark.svg": "0 0 390 276",
+        "tech-index-mobile-light.svg": "0 0 390 276",
+    }
+    for filename, expected_box in expected_boxes.items():
+        path = ROOT / "assets" / "tech" / filename
+        if not path.is_file():
+            errors.append(f"Missing technology index: {filename}")
+            continue
         try:
             root = ET.parse(path).getroot()
         except ET.ParseError as exc:
-            errors.append(f"Invalid tech SVG {path.name}: {exc}")
+            errors.append(f"Invalid technology index {filename}: {exc}")
             continue
-        controls = [node for node in root.iter() if node.attrib.get("class") == "control"]
         labels = {node.text for node in root.iter() if node.tag.endswith("text") and node.text}
-        circuits = [node for node in root.iter() if node.attrib.get("class") == "circuit"]
-        if len(controls) != 10 or labels != expected_tech:
-            errors.append(f"Tech SVG has inconsistent physical controls/labels: {path.name}")
-        if len(circuits) != 1 or circuits[0].attrib.get("d", "").count("M") != 1:
-            errors.append(f"Tech SVG circuit is not one continuous route: {path.name}")
-        if any(node.tag.endswith("image") for node in root.iter()):
-            errors.append(f"Tech SVG still layers labels on a photo image: {path.name}")
-        view_box = root.attrib.get("viewBox", "")
-        expected_box = "0 0 390 424" if "mobile" in path.name else "0 0 836 304"
-        if view_box != expected_box:
-            errors.append(f"Tech SVG dimensions differ from the shared grid: {path.name}")
+        if labels != expected_tech:
+            errors.append(f"Technology index labels differ from expected list: {filename}")
+        if root.attrib.get("viewBox") != expected_box:
+            errors.append(f"Technology index viewBox differs from expected: {filename}")
+        if any(node.tag.endswith("rect") for node in root.iter()):
+            errors.append(f"Technology index contains boxed controls: {filename}")
+        if sum(1 for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "g") != 10:
+            errors.append(f"Technology index must include one mark group per label: {filename}")
+        if "technology stack" not in " ".join(node.text or "" for node in root.iter()).lower():
+            errors.append(f"Technology index lacks accessible title: {filename}")
+
+    original_tray_sha256 = {
+        "tray-original-dark.jpg": "4fb1b70bf241fa0ab9f6a4fb8cc7035984ce5b7f4a8e8e2d965832ca284baac4",
+        "tray-original-light.jpg": "6b8354e5fdccfd05ef7024563bf5950dc475bb4776dfa562075b8fda494e5da9",
+    }
+    for filename, expected_sha in original_tray_sha256.items():
+        path = ROOT / "assets" / "tech" / filename
+        if not path.is_file():
+            errors.append(f"Missing preserved original tray artwork: {filename}")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha:
+            errors.append(f"Original tray artwork bytes changed: {filename}")
+
+    footer = md[md.lower().rfind("<p align=\"center\"><strong>manpreet singh"):] if "<strong>Manpreet Singh" in md else ""
+    if not footer or footer.count("Manpreet Singh") != 1 or footer.count("San José State University") != 1 or footer.count("Software Systems · AI · Quantitative Research") != 1:
+        errors.append("Footer must contain one identity, education, and expertise line")
+    footer_links = ("GitHub</a>", "Repositories</a>", "LinkedIn</a>", "Email</a>")
+    if not footer or any(footer.count(label) != 1 for label in footer_links):
+        errors.append("Footer must contain one clean row with four destination links")
 
     for project, slug in zip(PROJECTS, PROJECT_ASSETS):
         for theme in ("dark", "light"):
@@ -135,9 +162,6 @@ def main() -> int:
         "hero-mobile-dark.svg", "hero-mobile-light.svg",
         "divider-systems-dark.svg", "divider-systems-light.svg",
         "divider-craft-dark.svg", "divider-craft-light.svg",
-        "tech-desktop-dark.svg", "tech-desktop-light.svg",
-        "tech-mobile-dark.svg", "tech-mobile-light.svg",
-        "footer-dark.svg", "footer-light.svg",
     ):
         candidates = list((ROOT / "assets").rglob(name))
         if not candidates:
@@ -159,6 +183,7 @@ def main() -> int:
 
     print(f"PASS: {len(local_refs)} README assets resolve; 28 dark/light responsive WebP cards are <=100 KB")
     print("PASS: 7 project links, 5 restored links, responsive dark/light/mobile/reduced-motion sources")
+    print("PASS: original tray artwork is preserved; ten-item index is unboxed and footer has four unique lines")
     print("PASS: animated SVGs loop continuously; static fallbacks contain no animation")
     print("PASS: no script, data URI, inline styles, or public PNG master references")
     return 0

@@ -1,116 +1,73 @@
 #!/usr/bin/env python3
-"""Build the profile's technology tray and project cards from editable sources.
+"""Build a quiet technology index and project cards from editable sources.
 
-The tray is authored as SVG so every theme/device/motion variant shares one
-physical layout. Card WebPs are composed from the preserved illustrations in
-assets/illustrations; artwork is contained, never cropped.
+The technology tray itself is preserved source artwork, extracted without
+modification from the previous profile revision. This script only builds its
+separate typographic index and the responsive project-card WebPs.
 """
 
 from __future__ import annotations
 
-import html
+import argparse
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
-ACCENT = "#FF5A1F"
-
 TECH = [
-    ("Python", "python"), ("TypeScript", "ts"), ("React", "react"),
-    ("FastAPI", "fastapi"), ("Node.js", "node"), ("SQL", "sql"),
+    ("Python", "python"), ("TypeScript", "typescript"), ("React", "react"),
+    ("FastAPI", "fastapi"), ("Node.js", "nodedotjs"), ("SQL", "sql"),
     ("DuckDB", "duckdb"), ("SQLite", "sqlite"), ("Polars", "polars"),
     ("Vite", "vite"),
 ]
 
-PALETTE = {
-    "dark": {"ground": "#11161B", "chassis": "#252C32", "chassis2": "#394149",
-             "face1": "#C3C9CC", "face2": "#929BA1", "ink": "#1A2024",
-             "etch": "#38434A", "edge": "#E0E4E6", "shadow": "#080B0E"},
-    "light": {"ground": "#E9ECEE", "chassis": "#AAB2B7", "chassis2": "#D2D7DA",
-              "face1": "#F8F9FA", "face2": "#B8C0C5", "ink": "#20262A",
-              "etch": "#505B61", "edge": "#FFFFFF", "shadow": "#687177"},
-}
+TECH_PALETTE = {"dark": "#D8DDE1", "light": "#3A4248"}
 
 
-def icon_svg(name: str, x: float, y: float, ink: str) -> str:
-    """Simple, consistent engraved marks; none has a backing card or badge."""
-    g = f'<g transform="translate({x} {y})" fill="none" stroke="{ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-    marks = {
-        "python": '<path d="M12 3c-4.8 0-4.5 2-4.5 2v4h8v2H5.8S3 10.8 3 15s3 4 3 4h2v-3s0-3 3-3h5s3 0 3-3V6s.3-3-7-3Z"/><circle cx="9" cy="6" r=".7" fill="'+ink+'"/><path d="M12 21c4.8 0 4.5-2 4.5-2v-4h-8v-2h9.7s2.8.2 2.8-4-3-4-3-4h-2v3s0 3-3 3h-5s-3 0-3 3v4s-.3 3 7 3Z"/>',
-        "ts": '<rect x="2.5" y="2.5" width="19" height="19" rx="2.5"/><path d="M6 9h11M11.5 9v9M16.5 13v5"/>',
-        "react": '<ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.3" fill="'+ink+'"/>',
-        "fastapi": '<circle cx="12" cy="12" r="9.4"/><path d="m13.5 4.5-6 8h4l-1 7 6-9h-4Z"/>',
-        "node": '<path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4Z"/><path d="M9 15V9l6 6V9"/>',
-        "sql": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 10c0 1.7 3.6 3 8 3s8-1.3 8-3M4 15c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-        "duckdb": '<circle cx="12" cy="12" r="9.2"/><circle cx="10" cy="12" r="2.8"/><circle cx="16.5" cy="9" r=".8" fill="'+ink+'"/>',
-        "sqlite": '<path d="M5 4h13l-2 4 3 3-4 9H6l2-7-3-3Z"/><path d="m11 7-2 5h3l-1 4 4-6h-3l2-3Z"/>',
-        "polars": '<path d="M4 19V11M9 19V5M14 19V8M19 19V13"/><path d="M3 21h18"/>',
-        "vite": '<path d="m12 2 9 3-9 17L3 5Z"/><path d="m14 4-5 8h4l-1 5 5-8h-4Z"/>',
-    }
-    return g + marks[name] + "</g>"
+def tech_icon_markup(slug: str, x: int, y: int, color: str) -> str:
+    """Draw monochrome brand marks from the checked-in Simple Icons sources."""
+    if slug == "sql":
+        return f'''<g transform="translate({x} {y})" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+          <path d="M4 10c0 1.7 3.6 3 8 3s8-1.3 8-3M4 15c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+        </g>'''
+    source = ASSETS / "tech" / "icons" / f"{slug}.svg"
+    root = ET.parse(source).getroot()
+    paths = "".join(f'<path d="{node.attrib["d"]}"/>' for node in root.iter()
+                     if node.tag.endswith("path") and node.attrib.get("d"))
+    if not paths:
+        raise ValueError(f"No path data found in technology icon: {source}")
+    return f'<g transform="translate({x} {y}) scale(.75)" fill="{color}">{paths}</g>'
 
 
-def render_button(label: str, icon: str, x: float, y: float, w: float, h: float,
-                  p: dict[str, str], mobile: bool) -> str:
-    # The bevel, brushed face, engraved symbol and label are one button assembly.
+def render_tech_index(theme: str, mobile: bool) -> str:
+    """Render a borderless typographic index; the source hardware stays a photo."""
+    color = TECH_PALETTE[theme]
+    labels: list[str] = []
     if mobile:
-        ix, iy = x + 15, y + (h - 24) / 2
-        tx, ty, anchor = x + 49, y + h / 2 + 5.5, "start"
-        fs = 16
+        width, height = 390, 276
+        col_width, row_height = 195, 54
+        for index, (label, slug) in enumerate(TECH):
+            col, row = index % 2, index // 2
+            x = col * col_width + 28
+            baseline = row * row_height + 32
+            labels.append(tech_icon_markup(slug, x, baseline - 14, color))
+            labels.append(f'<text x="{x + 28}" y="{baseline}" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="14">{label}</text>')
     else:
-        ix, iy = x + 17, y + (h - 25) / 2
-        tx, ty, anchor = x + 52, y + h / 2 + 5.5, "start"
-        fs = 16
-    safe = html.escape(label)
-    return f'''<g class="control">
-      <rect x="{x:.2f}" y="{y+3:.2f}" width="{w}" height="{h}" rx="10" fill="{p['shadow']}" opacity=".8"/>
-      <rect x="{x:.2f}" y="{y:.2f}" width="{w}" height="{h}" rx="10" fill="url(#bevel)" stroke="{p['edge']}" stroke-opacity=".55" stroke-width="1"/>
-      <rect x="{x+3:.2f}" y="{y+3:.2f}" width="{w-6}" height="{h-6}" rx="8" fill="url(#face)" stroke="{p['etch']}" stroke-opacity=".6" stroke-width=".7"/>
-      <rect x="{x+4:.2f}" y="{y+4:.2f}" width="{w-8}" height="{h-8}" rx="7" fill="url(#brush)" opacity=".2"/>
-      <path d="M{x+11:.2f} {y+7:.2f} H{x+w-11:.2f}" stroke="{p['edge']}" stroke-opacity=".68" stroke-width=".8"/>
-      <path d="M{x+11:.2f} {y+h-7:.2f} H{x+w-11:.2f}" stroke="{p['etch']}" stroke-opacity=".55" stroke-width=".8"/>
-      <circle cx="{x+9:.2f}" cy="{y+9:.2f}" r="1.5" fill="{p['etch']}" opacity=".65"/><circle cx="{x+w-9:.2f}" cy="{y+9:.2f}" r="1.5" fill="{p['etch']}" opacity=".65"/>
-      {icon_svg(icon, ix, iy, p['ink'])}
-      <text x="{tx:.2f}" y="{ty:.2f}" text-anchor="{anchor}" font-family="Menlo, ui-monospace, monospace" font-size="{fs}" font-weight="700" letter-spacing="-.4" fill="{p['ink']}" stroke="{p['edge']}" stroke-opacity=".35" stroke-width=".25" paint-order="stroke">{safe}</text>
-    </g>'''
-
-
-def render_tech(theme: str, mobile: bool, animated: bool) -> str:
-    p = PALETTE[theme]
-    if mobile:
-        width, height, x0, y0, bw, bh, gx, gy = 390, 424, 16, 14, 176, 68, 6, 14
-        positions = [(x0 + col * (bw + gx), y0 + row * (bh + gy))
-                     for row in range(5) for col in range(2)]
-        route = "M195 8 V87 H374 V169 H16 V251 H374 V333 H16 V416 H195"
-    else:
-        width, height, x0, y0, bw, bh, gx, gy = 836, 304, 19, 32, 150, 104, 12, 32
-        positions = [(x0 + col * (bw + gx), y) for y in (y0, y0 + bh + gy) for col in range(5)]
-        route = "M6 152 H175 V20 H337 V152 H499 V20 H661 V152 H830"
-    buttons = "\n".join(render_button(label, ico, x, y, bw, bh, p, mobile)
-                         for (label, ico), (x, y) in zip(TECH, positions))
-    motion_style = '''<style>.signal{stroke-dasharray:9 22;animation:signal 12s linear infinite}@keyframes signal{to{stroke-dashoffset:-310}}</style>''' if animated else ""
-    # Rails sit only in the mechanically open channels; all rails form one route.
-    rail = f'<path class="circuit" d="{route}" fill="none" stroke="{ACCENT}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>'
-    pulse = f'<path class="signal" d="{route}" fill="none" stroke="#FF9A6B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>' if animated else ""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Verified technologies: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
-  <defs>
-    <linearGradient id="chassis" x2="0" y2="1"><stop stop-color="{p['chassis2']}"/><stop offset=".45" stop-color="{p['chassis']}"/><stop offset="1" stop-color="{p['ground']}"/></linearGradient>
-    <linearGradient id="bevel" x2="0" y2="1"><stop stop-color="{p['edge']}"/><stop offset=".18" stop-color="{p['etch']}"/><stop offset=".5" stop-color="{p['chassis2']}"/><stop offset="1" stop-color="{p['shadow']}"/></linearGradient>
-    <linearGradient id="face" x2="0" y2="1"><stop stop-color="{p['face1']}"/><stop offset=".28" stop-color="{p['face2']}"/><stop offset=".56" stop-color="{p['face1']}"/><stop offset="1" stop-color="{p['face2']}"/></linearGradient>
-    <pattern id="brush" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 .5 H8 M2 3 H7" stroke="{p['edge']}" stroke-opacity=".55" stroke-width=".35"/></pattern>
-    <clipPath id="tray"><rect x="0.5" y="5" width="{width-1}" height="{height-10}" rx="18"/></clipPath>
-  </defs>
-  {motion_style}
-  <g clip-path="url(#tray)">
-    <rect x="0.5" y="5" width="{width-1}" height="{height-10}" rx="18" fill="url(#chassis)" stroke="{p['edge']}" stroke-opacity=".55" stroke-width="1.4"/>
-    <path d="M14 26 H{width-14} M14 {height-26} H{width-14}" stroke="{p['edge']}" stroke-opacity=".16" stroke-width="1"/>
-    <path d="{route}" fill="none" stroke="{p['shadow']}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-    {rail}{pulse}
-    {buttons}
-    <rect x="1.2" y="5.7" width="{width-2.4}" height="{height-11.4}" rx="17.3" fill="none" stroke="{p['edge']}" stroke-opacity=".55" stroke-width=".8"/>
-  </g>
+        width, height = 810, 96
+        col_width = width / 5
+        for index, (label, slug) in enumerate(TECH):
+            row, col = divmod(index, 5)
+            x = round(col * col_width + 24)
+            baseline = 30 + row * 46
+            labels.append(tech_icon_markup(slug, x, baseline - 14, color))
+            labels.append(f'<text x="{x + 28}" y="{baseline}" fill="{color}" font-family="Arial, Helvetica, sans-serif" font-size="14">{label}</text>')
+        labels.append(f'<path d="M0 48 H{width}" fill="none" stroke="{color}" stroke-opacity=".15" stroke-width="1"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-label="Technology stack: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite">
+  <title>Technology stack</title>
+  {"".join(labels)}
 </svg>'''
 
 
@@ -249,20 +206,23 @@ def make_card(meta: dict[str, str], theme: str, mobile: bool = False) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate responsive profile assets")
+    parser.add_argument("--index-only", action="store_true", help="Generate only the technology index SVGs")
+    args = parser.parse_args()
+
     tech_dir = ASSETS / "tech"
     tech_dir.mkdir(exist_ok=True)
     for theme in THEMES:
         for mobile in (False, True):
-            for animated in (False, True):
-                variant = "mobile" if mobile else "desktop"
-                motion = "" if animated else "-static"
-                path = tech_dir / f"tech-{variant}{motion}-{theme}.svg"
-                path.write_text(render_tech(theme, mobile, animated) + "\n", encoding="utf-8")
-    for meta in CARDS:
-        for theme in THEMES:
-            make_card(meta, theme)
-            make_card(meta, theme, mobile=True)
-    print("Generated 8 technology SVGs and 28 project-card WebPs from preserved originals")
+            variant = "mobile" if mobile else "desktop"
+            path = tech_dir / f"tech-index-{variant}-{theme}.svg"
+            path.write_text(render_tech_index(theme, mobile) + "\n", encoding="utf-8")
+    if not args.index_only:
+        for meta in CARDS:
+            for theme in THEMES:
+                make_card(meta, theme)
+                make_card(meta, theme, mobile=True)
+    print("Generated 4 borderless technology index SVGs" + ("" if args.index_only else " and 28 project-card WebPs"))
 
 
 if __name__ == "__main__":

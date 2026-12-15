@@ -61,29 +61,23 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-mobile-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-mobile-static-light.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-desktop-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-desktop-static-light.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-desktop-light.svg">
-    <img alt="Verified Technologies: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars, Vite" src="./assets/tech/tech-desktop-static-light.svg" width="810">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tray-original-dark.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tray-original-light.jpg">
+    <img alt="Original brushed titanium technology tray" src="./assets/tech/tray-original-light.jpg" width="810">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/chrome/footer-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/chrome/footer-static-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chrome/footer-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chrome/footer-light.svg">
-    <img alt="Portfolio footer marker" src="./assets/chrome/footer-static-light.svg" width="810">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-index-mobile-dark.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-index-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-index-desktop-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-index-desktop-light.svg">
+    <img alt="Technology stack: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite" src="./assets/tech/tech-index-desktop-light.svg" width="810">
   </picture>
 </p>
 
-<p align="center"><strong>De Anza College → San José State University</strong><br><sub>Software Systems · AI · Quantitative Research · Spring 2027</sub></p>
+<p align="center"><strong>Manpreet Singh</strong><br>De Anza College → San José State University · Spring 2027<br><sub>Software Systems · AI · Quantitative Research</sub></p>
 
 <p align="center">
   <a href="https://github.com/ManpreetS2">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>
