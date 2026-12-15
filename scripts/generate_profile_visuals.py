@@ -73,7 +73,6 @@ def render_button(label: str, icon: str, x: float, y: float, w: float, h: float,
       <path d="M{x+11:.2f} {y+h-7:.2f} H{x+w-11:.2f}" stroke="{p['etch']}" stroke-opacity=".55" stroke-width=".8"/>
       <circle cx="{x+9:.2f}" cy="{y+9:.2f}" r="1.5" fill="{p['etch']}" opacity=".65"/><circle cx="{x+w-9:.2f}" cy="{y+9:.2f}" r="1.5" fill="{p['etch']}" opacity=".65"/>
       {icon_svg(icon, ix, iy, p['ink'])}
-      <path d="M{ix+17:.2f} {iy+4:.2f} l4 -4" stroke="{ACCENT}" stroke-width="1.8" stroke-linecap="round"/>
       <text x="{tx:.2f}" y="{ty:.2f}" text-anchor="{anchor}" font-family="Menlo, ui-monospace, monospace" font-size="{fs}" font-weight="700" letter-spacing="-.4" fill="{p['ink']}" stroke="{p['edge']}" stroke-opacity=".35" stroke-width=".25" paint-order="stroke">{safe}</text>
     </g>'''
 
