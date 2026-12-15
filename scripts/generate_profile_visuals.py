@@ -232,7 +232,10 @@ def make_card(meta: dict[str, str], theme: str, mobile: bool = False) -> None:
     d.text((pad, bottom + 16), label, font=number_font, fill=p["accent"])
     title_y = bottom + 42
     d.text((pad, title_y), meta["name"], font=title_font, fill=p["ink"])
-    desc_y = title_y + 44
+    # Keep a real text-to-text gutter after the larger mobile display title.
+    # At the GitHub profile's narrow rendered column, the shorter desktop
+    # offset let CareerPilot's long title visually collide with its copy.
+    desc_y = title_y + (62 if mobile else 44)
     line_h = round(body_size * 1.3)
     max_w = w - 2 * pad
     lines = wrap_text(d, meta["desc"], body_font, max_w)
