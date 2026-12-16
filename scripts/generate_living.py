@@ -44,14 +44,36 @@ PROJECTS=[('01','CareerPilot','Human-reviewed application research'),('02','Equi
 def card(i,theme,frame=0):
     num,title,desc=PROJECTS[i]; w,h=800,610; bg='#15191b' if theme=='dark' else '#eeeae3'; ink='#f2f1ec' if theme=='dark' else '#202628'; muted='#aab1af' if theme=='dark' else '#596261'
     im=Image.new('RGB',(w,h),bg); art=Image.open(next((ROOT/'assets/illustrations').glob(num+'-*'))).convert('RGB').resize((760,428),Image.Resampling.LANCZOS); im.paste(art,(20,20)); d=ImageDraw.Draw(im)
-    if i == 0:
-        x=80+int(640*frame/23); d.line((x,32,x,432),fill='#eaa166',width=2)
-    if i == 2:
-        a=2*math.pi*frame/24; x=400+135*math.cos(a); y=230+90*math.sin(a)
-        d.ellipse((x-7,y-7,x+7,y+7),fill='#eaa166'); d.arc((265,140,535,320),0,360,fill='#92715c',width=2)
-    if i not in (0,2):
-        x=52+int(690*frame/23); d.line((x,35,x,430),fill='#88b59c',width=2)
-    text(d,(24,484),title,35,ink,True); text(d,(24,546),desc,21,muted)
+    # Each accent expresses the project's action; all motion repeats continuously.
+    t=frame/24; a=math.tau*t; accent='#9ed9b4'; warm='#e6a46d'
+    if i == 0:  # document lines resolve in sequence
+        for j in range(4):
+            if (frame//4+j)%6<4: d.line((555,155+j*12,625-(j%2)*20,155+j*12),fill=warm,width=3)
+    elif i == 1:  # measured data points join a financial series
+        pts=[(510+j*25,300-int((.5+.5*math.sin(a-j*.6))*24)-j*10) for j in range(6)]
+        d.line(pts,fill=accent,width=3)
+        for x,y in pts:d.ellipse((x-3,y-3,x+3,y+3),fill=accent)
+    elif i == 2:  # orbit and phase ring around the research instrument
+        d.arc((270,140,530,320),0,360,fill='#648f79',width=2)
+        for k in range(3):
+            angle=a+k*math.tau/3;x=400+130*math.cos(angle);y=230+90*math.sin(angle)
+            d.ellipse((x-5,y-5,x+5,y+5),fill=accent)
+    elif i == 3:  # moving audio envelope for spoken combinations
+        pts=[(85+j*5,345+int(math.sin(j*.36-a)*math.sin(j*math.pi/90)*23)) for j in range(91)]
+        d.line(pts,fill=accent,width=3)
+    elif i == 4:  # server indicators change state as an incident is diagnosed
+        for j in range(5):
+            col=warm if (frame//4+j)%7<2 else '#67b589';x=290+j*14
+            d.rounded_rectangle((x,232,x+8,241),radius=2,fill=col)
+    elif i == 5:  # change-detection corners advance between regions
+        x=245+int(50*(.5+.5*math.sin(a)));y=165+int(18*math.cos(a))
+        for dx,dy,sx,sy in [(0,0,1,1),(150,0,-1,1),(0,90,1,-1),(150,90,-1,-1)]:
+            d.line((x+dx,y+dy,x+dx+sx*18,y+dy),fill=accent,width=3);d.line((x+dx,y+dy,x+dx,y+dy+sy*18),fill=accent,width=3)
+    else:  # packets advance through separate integration channels
+        for j in range(3):
+            x=125+int(290*((t+j/3)%1));y=278-j*25
+            d.rounded_rectangle((x-8,y-5,x+8,y+5),radius=3,fill=accent)
+    text(d,(24,480),title,44,ink,True); text(d,(24,546),desc,26,muted)
     return im
 TECH=['Python','TypeScript','React','FastAPI','Node.js','SQL','DuckDB','SQLite','Polars','Vite']
 ICONS=['python','typescript','react','fastapi','nodedotjs',None,'duckdb','sqlite','polars','vite']
@@ -68,11 +90,20 @@ MARKS={(name,theme):icon(name,theme) for name in ICONS for theme in ('dark','lig
 def stack(theme,mobile,frame):
     w,h=(600,420) if mobile else (1200,250); bg='#15191b' if theme=='dark' else '#eeeae3'; ink='#eeeae3' if theme=='dark' else '#202628'; muted='#aab1af' if theme=='dark' else '#596261'
     im=Image.new('RGB',(w,h),bg);d=ImageDraw.Draw(im)
+    panel='#202928' if theme=='dark' else '#dedbd2'; rim='#52615c' if theme=='dark' else '#a2aba4'
+    d.rounded_rectangle((8,12,w-9,h-12),radius=12,fill=panel,outline=rim,width=2)
+    d.line((20,25,w-20,25),fill='#75877c' if theme=='dark' else '#f6f3ed',width=2)
+    text(d,(30,39),'SIGNAL BUS  /  TEN MODULES',14,muted,True)
+    for x in (20,w-20):
+        for y in (25,h-25):d.ellipse((x-3,y-3,x+3,y+3),fill=rim)
     cols=2 if mobile else 5; rows=5 if mobile else 2
     for i,name in enumerate(TECH):
         col=i%cols; row=i//cols; x=30+col*((w-60)//cols); y=92+row*(60 if mobile else 65)
-        d.line((x,y+35,x+min(180,(w-60)//cols-12),y+35),fill='#665349',width=2)
-        if i==int(frame*10/24): d.ellipse((x-4,y+31,x+4,y+39),fill='#e5a06c')
+        right=x+min(180,(w-60)//cols-12)
+        d.line((x,y+35,right,y+35),fill='#67564b',width=3)
+        if i==int(frame*10/24):
+            d.line((x,y+35,right,y+35),fill='#dba071',width=3);d.ellipse((right-4,y+31,right+4,y+39),fill='#ffe0b4')
+        if col<cols-1:d.line((right,y+35,30+(col+1)*((w-60)//cols),y+35),fill='#67564b',width=2)
         im.paste(MARKS[(ICONS[i],theme)],(x,y-3),MARKS[(ICONS[i],theme)]);text(d,(x+36,y-2),name,23,ink,True)
     return im
 for theme in ('dark','light'):

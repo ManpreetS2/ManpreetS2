@@ -39,6 +39,13 @@ extract()
 P={name:Image.open(SPR/(name+'.png')).convert('RGBA') for name in BOXES}
 def scaled(name,height):
  im=P[name];return im.resize((round(im.width*height/im.height),height),Image.Resampling.LANCZOS)
+def sprite_transition(name1,name2,height,amount):
+ """Crossfade poses in a fixed box so changes do not jump with crop size."""
+ width=int(height*1.45)
+ def layer(name):
+  sprite=scaled(name,height); canvas=Image.new('RGBA',(width,height))
+  canvas.alpha_composite(sprite,((width-sprite.width)//2,0));return canvas
+ return Image.blend(layer(name1),layer(name2),amount)
 def ease(x):
  x=max(0,min(1,x));return x*x*(3-2*x)
 def render(theme,mobile,i,still=False):
@@ -64,15 +71,15 @@ def render(theme,mobile,i,still=False):
    phase=j%2 if t>=.94 else (i//4+j)%2; name=('botfly1','botfly2')[phase] if t<.20 or t>=.82 else ('push1','push2')[phase]
    bot=scaled(name,62 if mobile else 90); bx=int(x-bot.width*.86-j*(6 if mobile else 9)-(1-appear)*(42+j*14)); by=int(y-8+j*(58 if mobile else 76)+3*math.sin(t*math.tau*2+j)); im.alpha_composite(bot,(bx,by))
  # Sorcerer enters and changes between flight, idle, command, cast, and hold.
- if still: pose='hold2'
- elif t>=.92: pose='idle'
- elif t<.15: pose=('idle','hover')[(i//4)%2]
- elif t<.27: pose=('idle','hover','glow')[(i//4)%3]
- elif t<.73: pose='gesture'
- else: pose=('hold','hold2')[(i//9)%2]
- hero=scaled(pose,165 if mobile else 230).transpose(Image.Transpose.FLIP_LEFT_RIGHT); hx=int(w-hero.width-18); hy=int(32+5*math.sin(t*math.tau));im.alpha_composite(hero,(hx,hy))
+ if still: current,nxt,mix='hold2','hold2',0
+ else:
+  keys=[(0,'idle'),(.13,'hover'),(.24,'gesture'),(.72,'gesture'),(.80,'hold2'),(.94,'idle'),(1,'idle')]
+  for (a,current),(b,nxt) in zip(keys,keys[1:]):
+   if a<=t<b:
+    mix=ease((t-(b-.055))/.055);break
+ hero=sprite_transition(current,nxt,165 if mobile else 230,mix).transpose(Image.Transpose.FLIP_LEFT_RIGHT); hx=int(w-hero.width-18); hy=int(32+5*math.sin(t*math.tau));im.alpha_composite(hero,(hx,hy))
  if not still and .25<t<.73:
-  d=ImageDraw.Draw(im); start=(hx+int(hero.width*.14),hy+int(hero.height*.07)); name_right=d.textbbox((x,y),'Manpreet',font=title)[2]; end=(name_right+3,y+fs//2); mid=((start[0]+end[0])//2,(start[1]+end[1])//2+int(10*math.sin(i*.6)))
+  d=ImageDraw.Draw(im); start=(hx+int(hero.width*.25),hy+int(hero.height*.07)); name_right=d.textbbox((x,y),'Manpreet',font=title)[2]; end=(name_right+3,y+fs//2); mid=((start[0]+end[0])//2,(start[1]+end[1])//2+int(10*math.sin(i*.6)))
   d.line((start,mid,end),fill=(94,225,131,205),width=2 if mobile else 3);d.ellipse((end[0]-4,end[1]-4,end[0]+4,end[1]+4),fill=(200,255,210,230))
  result=im.convert('RGB')
  return result
