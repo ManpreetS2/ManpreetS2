@@ -49,7 +49,7 @@ def render(theme,mobile,i,still=False):
  for x in range(0,w,50):d.line((x,0,x,h),fill=grid,width=1)
  for y in range(0,h,50):d.line((0,y,w,y),fill=grid,width=1)
  art=Image.open(R/'assets/illustrations/01-careerpilot.webp').convert('RGBA'); art.thumbnail((int(w*.58),int(h*.8)),Image.Resampling.LANCZOS); art.putalpha(35 if light else 52); im.alpha_composite(art,(w-art.width-10,h-art.height-25)); d=ImageDraw.Draw(im)
- t=i/(N-1); motion=1 if still else ease((t-.19)/.43); entrance=1 if still else ease(t/.18)
+ t=i/N; motion=1 if still else ease((t-.16)/.38)*(1-ease((t-.78)/.22))
  # Move and then settle a single rigid two-line typographic group.
  x=int((105 if mobile else 210)+(55 if mobile else 140)*motion); y=225 if mobile else 175
  fs=53 if mobile else 75; title=ImageFont.truetype(FONT,fs)
@@ -59,25 +59,22 @@ def render(theme,mobile,i,still=False):
  d.text((25,h-31),'SOFTWARE SYSTEMS  /  AI  /  RESEARCH',font=ImageFont.truetype(REG,12 if mobile else 15),fill=muted)
  # Separate robot layers: entrance, three pushers, then a readable hold.
  if not still:
-  appear=ease((t-.10)/.14)
+  appear=ease((t-.08)/.16)*(1-ease((t-.78)/.22))
   for j in range(3):
-   phase=(i//4+j)%2; name=('botfly1','botfly2')[phase] if t<.22 else ('push1','push2')[phase]
-   bot=scaled(name,60 if mobile else 84); bx=int(x-(bot.width*.90)-(1-appear)*(70+j*20)); by=int(y-4+j*(37 if mobile else 53)+3*math.sin(i*.4+j)); im.alpha_composite(bot,(bx,by))
+   phase=j%2 if t>=.94 else (i//4+j)%2; name=('botfly1','botfly2')[phase] if t<.20 or t>=.82 else ('push1','push2')[phase]
+   bot=scaled(name,62 if mobile else 90); bx=int(x-bot.width*.86-j*(6 if mobile else 9)-(1-appear)*(42+j*14)); by=int(y-8+j*(58 if mobile else 76)+3*math.sin(t*math.tau*2+j)); im.alpha_composite(bot,(bx,by))
  # Sorcerer enters and changes between flight, idle, command, cast, and hold.
  if still: pose='hold2'
- elif t<.15: pose=('flight1','flight2')[(i//4)%2]
+ elif t>=.92: pose='idle'
+ elif t<.15: pose=('idle','hover')[(i//4)%2]
  elif t<.27: pose=('idle','hover','glow')[(i//4)%3]
- elif t<.65: pose=('command','gesture','cast','cast2')[(i//5)%4]
+ elif t<.73: pose='gesture'
  else: pose=('hold','hold2')[(i//9)%2]
- hero=scaled(pose,147 if mobile else 205); hx=int(w-hero.width-25+(1-entrance)*hero.width); hy=int(40+5*math.sin(i*.2));im.alpha_composite(hero,(hx,hy))
+ hero=scaled(pose,165 if mobile else 230).transpose(Image.Transpose.FLIP_LEFT_RIGHT); hx=int(w-hero.width-18); hy=int(32+5*math.sin(t*math.tau));im.alpha_composite(hero,(hx,hy))
  if not still and .25<t<.73:
-  d=ImageDraw.Draw(im); start=(hx+hero.width//4,hy+hero.height//2); end=(x+int(fs*2.9),y+fs//2); mid=((start[0]+end[0])//2,(start[1]+end[1])//2+int(10*math.sin(i*.6)))
+  d=ImageDraw.Draw(im); start=(hx+int(hero.width*.14),hy+int(hero.height*.07)); name_right=d.textbbox((x,y),'Manpreet',font=title)[2]; end=(name_right+3,y+fs//2); mid=((start[0]+end[0])//2,(start[1]+end[1])//2+int(10*math.sin(i*.6)))
   d.line((start,mid,end),fill=(94,225,131,205),width=2 if mobile else 3);d.ellipse((end[0]-4,end[1]-4,end[0]+4,end[1]+4),fill=(200,255,210,230))
  result=im.convert('RGB')
- if not still:
-  # Fade the complete scene at the loop boundary, avoiding a jump back to entry.
-  opacity=min(1.0,t/.08,(1-t)/.08)
-  result=Image.blend(Image.new('RGB',(w,h),bg),result,max(0.0,opacity))
  return result
 for theme in ('dark','light'):
  for mobile in (False,True):
