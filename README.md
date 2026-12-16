@@ -1,14 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-mobile-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-mobile-static-light.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-desktop-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-desktop-static-light.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/hero-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero/hero-desktop-light.svg">
-    <img alt="Manpreet Singh — Software Systems, AI, and Quantitative Research" src="./assets/hero/hero-desktop-static-light.svg" width="810">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/motion-proof/hero-still.png">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/motion-proof/hero.gif">
+    <img alt="Manpreet Singh — Living Engineering Archive, motion study" src="./assets/motion-proof/hero-still.png" width="810">
   </picture>
 </p>
 
