@@ -56,7 +56,7 @@ def render(theme,mobile,i,still=False):
  for x in range(0,w,50):d.line((x,0,x,h),fill=grid,width=1)
  for y in range(0,h,50):d.line((0,y,w,y),fill=grid,width=1)
  art=Image.open(R/'assets/illustrations/01-careerpilot.webp').convert('RGBA'); art.thumbnail((int(w*.58),int(h*.8)),Image.Resampling.LANCZOS); art.putalpha(35 if light else 52); im.alpha_composite(art,(w-art.width-10,h-art.height-25)); d=ImageDraw.Draw(im)
- t=i/N; motion=1 if still else ease((t-.16)/.38)*(1-ease((t-.78)/.22))
+ t=i/(N-1); motion=1 if still else ease((t-.16)/.38)*(1-ease((t-.78)/.22))
  # Move and then settle a single rigid two-line typographic group.
  x=int((105 if mobile else 210)+(55 if mobile else 140)*motion); y=225 if mobile else 175
  fs=53 if mobile else 75; title=ImageFont.truetype(FONT,fs)
@@ -72,6 +72,7 @@ def render(theme,mobile,i,still=False):
    bot=scaled(name,62 if mobile else 90); bx=int(x-bot.width*.86-j*(6 if mobile else 9)-(1-appear)*(42+j*14)); by=int(y-8+j*(58 if mobile else 76)+3*math.sin(t*math.tau*2+j)); im.alpha_composite(bot,(bx,by))
  # Sorcerer enters and changes between flight, idle, command, cast, and hold.
  if still: current,nxt,mix='hold2','hold2',0
+ elif t>=1: current,nxt,mix='idle','idle',0
  else:
   keys=[(0,'idle'),(.13,'hover'),(.24,'gesture'),(.72,'gesture'),(.80,'hold2'),(.94,'idle'),(1,'idle')]
   for (a,current),(b,nxt) in zip(keys,keys[1:]):
