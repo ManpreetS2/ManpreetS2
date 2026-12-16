@@ -2,6 +2,8 @@
 """Check the Quiet Sovereign Archive README and local profile assets offline."""
 from __future__ import annotations
 
+import base64
+import hashlib
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -34,6 +36,10 @@ REQUIRED_LINKS = (
     "https://manpreets2.github.io/StrikeCaller/",
     "https://manpreets2.github.io/System-Down-Simulator/",
 )
+ORIGINAL_TRAY_SHA256 = {
+    "dark": "4fb1b70bf241fa0ab9f6a4fb8cc7035984ce5b7f4a8e8e2d965832ca284baac4",
+    "light": "6b8354e5fdccfd05ef7024563bf5950dc475bb4776dfa562075b8fda494e5da9",
+}
 
 
 def main() -> int:
@@ -86,25 +92,57 @@ def main() -> int:
                 errors.append(f"Bento row {idx} measures {actual:.1f}px, expected 810px")
 
     expected_tech = {"Python", "TypeScript", "React", "FastAPI", "Node.js", "SQL", "DuckDB", "SQLite", "Polars", "Vite"}
-    for path in sorted((ROOT / "assets" / "tech").glob("tech-*.svg")):
+    expected_trays = {f"tech-tray-{variant}-{theme}.svg" for variant in ("desktop", "mobile") for theme in ("dark", "light")}
+    if "tech-index-" in md or "tray-original-" in md:
+        errors.append("README still references superseded tray or separate-index assets")
+    for filename in expected_trays:
+        path = ROOT / "assets" / "tech" / filename
+        if not path.is_file():
+            errors.append(f"Missing technology tray: {filename}")
+            continue
         try:
             root = ET.parse(path).getroot()
         except ET.ParseError as exc:
-            errors.append(f"Invalid tech SVG {path.name}: {exc}")
+            errors.append(f"Invalid technology tray {filename}: {exc}")
             continue
-        controls = [node for node in root.iter() if node.attrib.get("class") == "control"]
         labels = {node.text for node in root.iter() if node.tag.endswith("text") and node.text}
-        circuits = [node for node in root.iter() if node.attrib.get("class") == "circuit"]
-        if len(controls) != 10 or labels != expected_tech:
-            errors.append(f"Tech SVG has inconsistent physical controls/labels: {path.name}")
-        if len(circuits) != 1 or circuits[0].attrib.get("d", "").count("M") != 1:
-            errors.append(f"Tech SVG circuit is not one continuous route: {path.name}")
-        if any(node.tag.endswith("image") for node in root.iter()):
-            errors.append(f"Tech SVG still layers labels on a photo image: {path.name}")
-        view_box = root.attrib.get("viewBox", "")
-        expected_box = "0 0 390 424" if "mobile" in path.name else "0 0 836 304"
-        if view_box != expected_box:
-            errors.append(f"Tech SVG dimensions differ from the shared grid: {path.name}")
+        if labels != expected_tech:
+            errors.append(f"Technology tray labels differ from expected list: {filename}")
+        if root.attrib.get("viewBox") != "0 0 1120 510":
+            errors.append(f"Technology tray viewBox differs from display artwork: {filename}")
+        if len([node for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"]) != 1:
+            errors.append(f"Technology tray must contain exactly one display derivative: {filename}")
+        if any(node.tag.rsplit("}", 1)[-1] in {"rect", "circle"} for node in root.iter()):
+            errors.append(f"Technology tray contains added background geometry: {filename}")
+        technology_groups = [node for node in root.iter() if node.attrib.get("id", "").startswith("technology-")]
+        if len(technology_groups) != 10:
+            errors.append(f"Technology tray must have ten transparent icon/name groups: {filename}")
+        if "technology tray" not in " ".join(node.text or "" for node in root.iter()).lower():
+            errors.append(f"Technology tray lacks accessible title: {filename}")
+        href = next((node.attrib.get("href", "") for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "image"), "")
+        if not href.startswith("data:image/jpeg;base64,"):
+            errors.append(f"Technology tray base is not embedded original JPEG: {filename}")
+        else:
+            embedded = base64.b64decode(href.split(",", 1)[1])
+            theme = "dark" if filename.endswith("-dark.svg") else "light"
+            expected_sha = ORIGINAL_TRAY_SHA256[theme]
+            if hashlib.sha256(embedded).hexdigest() != expected_sha:
+                errors.append(f"Embedded {theme} tray artwork changed: {filename}")
+
+    for theme, expected_sha in ORIGINAL_TRAY_SHA256.items():
+        original = ROOT / "assets" / "tech" / f"tray-original-{theme}.jpg"
+        if not original.is_file() or hashlib.sha256(original.read_bytes()).hexdigest() != expected_sha:
+            errors.append(f"Original {theme} tray artwork bytes changed or missing")
+
+    footer = md[md.rfind("<p align=\"center\">"):]
+    if (not footer or footer.count("<p align=\"center\">") != 1
+            or footer.count("De Anza College → San José State University · 2027") != 1
+            or footer.count("Software Systems · AI · Quantitative Research") != 1
+            or "Manpreet Singh" in footer):
+        errors.append("Footer must contain one education line and one expertise line, without a repeated identity")
+    footer_links = ("GitHub</a>", "Repositories</a>", "LinkedIn</a>", "Email</a>")
+    if not footer or any(footer.count(label) != 1 for label in footer_links):
+        errors.append("Footer must contain one clean row with four destination links")
 
     for project, slug in zip(PROJECTS, PROJECT_ASSETS):
         for theme in ("dark", "light"):
@@ -135,9 +173,6 @@ def main() -> int:
         "hero-mobile-dark.svg", "hero-mobile-light.svg",
         "divider-systems-dark.svg", "divider-systems-light.svg",
         "divider-craft-dark.svg", "divider-craft-light.svg",
-        "tech-desktop-dark.svg", "tech-desktop-light.svg",
-        "tech-mobile-dark.svg", "tech-mobile-light.svg",
-        "footer-dark.svg", "footer-light.svg",
     ):
         candidates = list((ROOT / "assets").rglob(name))
         if not candidates:
@@ -159,6 +194,7 @@ def main() -> int:
 
     print(f"PASS: {len(local_refs)} README assets resolve; 28 dark/light responsive WebP cards are <=100 KB")
     print("PASS: 7 project links, 5 restored links, responsive dark/light/mobile/reduced-motion sources")
+    print("PASS: ten transparent labels overlay byte-identical original tray JPEGs; footer has education, expertise, and one link row")
     print("PASS: animated SVGs loop continuously; static fallbacks contain no animation")
     print("PASS: no script, data URI, inline styles, or public PNG master references")
     return 0
