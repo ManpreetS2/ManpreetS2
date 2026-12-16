@@ -17,10 +17,10 @@ def gif(frames, name):
     indexed[0].save(OUT / name, save_all=True, append_images=indexed[1:], duration=140, loop=0, optimize=True, disposal=1)
 def text(d, xy, value, size, color, bold=False, anchor=None): d.text(xy, value, fill=color, font=font(size,bold), anchor=anchor)
 def hero(theme, mobile, frame):
-    w,h=(600,620) if mobile else (1200,453)
-    src=Image.open(OUT/'hero-source.webp').convert('RGB')
+    w,h=(600,724) if mobile else (1200,675)
+    src=Image.open(OUT/'hero-schematic-source.webp').convert('RGB')
     if mobile:
-        im=Image.new('RGB',(w,h),(14,15,17)); im.paste(src.resize((860,325),Image.Resampling.LANCZOS),(-210,295))
+        im=Image.new('RGB',(w,h),(11,16,16)); im.paste(src.resize((780,439),Image.Resampling.LANCZOS),(-175,285))
     else: im=src.copy()
     if theme=='light':
         veil=Image.new('RGB',im.size,(237,235,229)); mask=Image.new('L',im.size); m=ImageDraw.Draw(mask)
@@ -28,17 +28,17 @@ def hero(theme, mobile, frame):
             strength = .94 if mobile else max(.04, min(.94, (w*.58-x)/(w*.22)))
             if mobile and x >= 0: strength = .10
             m.line((x,0,x,h),fill=int(255*strength))
-        if mobile: m.rectangle((0,0,w,295),fill=240)
+        if mobile: m.rectangle((0,0,w,285),fill=240)
         im=Image.composite(veil,im,mask)
     overlay=Image.new('RGBA',im.size); od=ImageDraw.Draw(overlay)
-    # A moving refracted highlight is confined to the optical assembly.
-    t=2*math.pi*frame/24; cx,cy=((285,425) if mobile else (685,210)); x=cx+45*math.cos(t); y=cy+35*math.sin(t)
-    od.ellipse((x-26,y-26,x+26,y+26),fill=(255,180,80,150)); od.line((x-22,y+18,x+16,y-20),fill=(255,228,167,190),width=5); overlay=overlay.filter(ImageFilter.GaussianBlur(8)); im=Image.alpha_composite(im.convert('RGBA'),overlay)
+    # A signal travels from the operator toward the machinery.
+    u=frame/23; x,y=((238+210*u,544-64*u) if mobile else (630+510*u,400-70*u))
+    od.line((x-22,y+4,x+10,y-2),fill=(174,232,192,200),width=4); od.ellipse((x-8,y-8,x+8,y+8),fill=(214,255,226,230)); overlay=overlay.filter(ImageFilter.GaussianBlur(4)); im=Image.alpha_composite(im.convert('RGBA'),overlay)
     d=ImageDraw.Draw(im); ink='#f5f3ed' if theme=='dark' else '#222629'; muted='#b7b9b6' if theme=='dark' else '#535b5c'
     text(d,(44,40),'LIVING ENGINEERING ARCHIVE',17,muted,True)
-    text(d,(42,100),'Manpreet',65 if mobile else 72,ink,True)
-    text(d,(42,174),'Singh',65 if mobile else 72,ink,True)
-    text(d,(46,271),'SOFTWARE SYSTEMS  /  AI  /  RESEARCH',16,muted)
+    text(d,(42,88),'Manpreet',65 if mobile else 72,ink,True)
+    text(d,(42,160),'Singh',65 if mobile else 72,ink,True)
+    text(d,(46,238),'SOFTWARE SYSTEMS  /  AI  /  RESEARCH',16,muted)
     return im.convert('RGB')
 PROJECTS=[('01','CareerPilot','Human-reviewed application research'),('02','EquityTrace','Transparent financial research'),('03','R.E.A.C.T.','Exploratory controller research'),('04','StrikeCaller','Spoken martial arts training'),('05','System Down Simulator','Practice incident response'),('06','PagePulse','Evidence-backed webpage monitoring'),('07','IntegrationLab','OAuth, webhook and API diagnostics')]
 def card(i,theme,frame=0):
@@ -49,7 +49,9 @@ def card(i,theme,frame=0):
     if i == 2:
         a=2*math.pi*frame/24; x=400+135*math.cos(a); y=230+90*math.sin(a)
         d.ellipse((x-7,y-7,x+7,y+7),fill='#eaa166'); d.arc((265,140,535,320),0,360,fill='#92715c',width=2)
-    text(d,(24,466),'SELECTED SYSTEM',15,muted,True); text(d,(24,496),title,35,ink,True); text(d,(24,556),desc,21,muted)
+    if i not in (0,2):
+        x=52+int(690*frame/23); d.line((x,35,x,430),fill='#88b59c',width=2)
+    text(d,(24,484),title,35,ink,True); text(d,(24,546),desc,21,muted)
     return im
 TECH=['Python','TypeScript','React','FastAPI','Node.js','SQL','DuckDB','SQLite','Polars','Vite']
 ICONS=['python','typescript','react','fastapi','nodedotjs',None,'duckdb','sqlite','polars','vite']
@@ -80,4 +82,4 @@ for theme in ('dark','light'):
         frames=[stack(theme,mobile,i) for i in range(24)]; save(frames[0],f'stack-{key}-static.webp'); gif(frames,f'stack-{key}.gif')
     for i in range(7):
         im=card(i,theme); save(im,f'{PROJECTS[i][0]}-{theme}-static.webp')
-        if i in (0,2): gif([card(i,theme,j) for j in range(24)],f'{PROJECTS[i][0]}-{theme}.gif')
+        gif([card(i,theme,j) for j in range(24)],f'{PROJECTS[i][0]}-{theme}.gif')
