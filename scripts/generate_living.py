@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Living Engineering Archive display assets from archived sources."""
+"""Generate the Living Engineering Archive cards and stack panel from archived sources.
+
+The hero is rendered separately by scripts/generate_burnout_hero.py.
+"""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import math, os, shutil, subprocess, tempfile
@@ -16,30 +19,6 @@ def gif(frames, name):
     indexed=[frame.quantize(palette=palette, dither=Image.Dither.NONE) for frame in frames]
     indexed[0].save(OUT / name, save_all=True, append_images=indexed[1:], duration=140, loop=0, optimize=True, disposal=1)
 def text(d, xy, value, size, color, bold=False, anchor=None): d.text(xy, value, fill=color, font=font(size,bold), anchor=anchor)
-def hero(theme, mobile, frame):
-    w,h=(600,724) if mobile else (1200,675)
-    src=Image.open(OUT/'hero-schematic-source.webp').convert('RGB')
-    if mobile:
-        im=Image.new('RGB',(w,h),(11,16,16)); im.paste(src.resize((780,439),Image.Resampling.LANCZOS),(-175,285))
-    else: im=src.copy()
-    if theme=='light':
-        veil=Image.new('RGB',im.size,(237,235,229)); mask=Image.new('L',im.size); m=ImageDraw.Draw(mask)
-        for x in range(w):
-            strength = .94 if mobile else max(.04, min(.94, (w*.58-x)/(w*.22)))
-            if mobile and x >= 0: strength = .10
-            m.line((x,0,x,h),fill=int(255*strength))
-        if mobile: m.rectangle((0,0,w,285),fill=240)
-        im=Image.composite(veil,im,mask)
-    overlay=Image.new('RGBA',im.size); od=ImageDraw.Draw(overlay)
-    # A signal travels from the operator toward the machinery.
-    u=frame/23; x,y=((238+210*u,544-64*u) if mobile else (630+510*u,400-70*u))
-    od.line((x-22,y+4,x+10,y-2),fill=(174,232,192,200),width=4); od.ellipse((x-8,y-8,x+8,y+8),fill=(214,255,226,230)); overlay=overlay.filter(ImageFilter.GaussianBlur(4)); im=Image.alpha_composite(im.convert('RGBA'),overlay)
-    d=ImageDraw.Draw(im); ink='#f5f3ed' if theme=='dark' else '#222629'; muted='#b7b9b6' if theme=='dark' else '#535b5c'
-    text(d,(44,40),'LIVING ENGINEERING ARCHIVE',17,muted,True)
-    text(d,(42,88),'Manpreet',65 if mobile else 72,ink,True)
-    text(d,(42,160),'Singh',65 if mobile else 72,ink,True)
-    text(d,(46,238),'SOFTWARE SYSTEMS  /  AI  /  RESEARCH',16,muted)
-    return im.convert('RGB')
 PROJECTS=[('01','CareerPilot','Human-reviewed application research'),('02','EquityTrace','Transparent financial research'),('03','R.E.A.C.T.','Exploratory controller research'),('04','StrikeCaller','Spoken martial arts training'),('05','System Down Simulator','Practice incident response'),('06','PagePulse','Evidence-backed webpage monitoring'),('07','IntegrationLab','OAuth, webhook and API diagnostics')]
 def card(i,theme,frame=0):
     num,title,desc=PROJECTS[i]; w,h=800,610; bg='#15191b' if theme=='dark' else '#eeeae3'; ink='#f2f1ec' if theme=='dark' else '#202628'; muted='#aab1af' if theme=='dark' else '#596261'
@@ -109,7 +88,6 @@ def stack(theme,mobile,frame):
 for theme in ('dark','light'):
     for mobile in (False,True):
         key=('mobile' if mobile else 'desktop')+'-'+theme
-        frames=[hero(theme,mobile,i) for i in range(24)]; save(frames[0],f'hero-{key}-static.webp'); gif(frames,f'hero-{key}.gif')
         frames=[stack(theme,mobile,i) for i in range(24)]; save(frames[0],f'stack-{key}-static.webp'); gif(frames,f'stack-{key}.gif')
     for i in range(7):
         im=card(i,theme); save(im,f'{PROJECTS[i][0]}-{theme}-static.webp')

@@ -10,8 +10,9 @@ refs = re.findall(r'(?:src|srcset)="\./([^"]+)"', readme)
 assert refs and all((root / p).is_file() for p in refs), 'missing local image'
 assert readme.count('prefers-reduced-motion: reduce') >= 4, 'missing static fallbacks'
 for picture in re.findall(r'<picture>(.*?)</picture>', readme, re.S):
-    if '.gif' in picture:
-        assert picture.index('prefers-reduced-motion: reduce') < picture.index('.gif'), 'fallback order'
+    moving = re.search(r'\.gif"|hero-[a-z]+-[a-z]+\.webp"', picture)
+    if moving:
+        assert picture.index('prefers-reduced-motion: reduce') < moving.start(), 'fallback order'
         assert re.search(r'<img[^>]+-static\.webp', picture), 'missing static img fallback'
 for name in ('CareerPilot', 'EquityTrace', 'R.E.A.C.T', 'StrikeCaller', 'System-Down-Simulator', 'PagePulse', 'IntegrationLab'):
     assert f'github.com/ManpreetS2/{name}' in readme, name
@@ -24,7 +25,24 @@ for f in (root / 'assets/living').glob('*.gif'):
     assert im.n_frames > 1, f
     first = im.convert('RGB'); im.seek(im.n_frames // 2)
     assert ImageChops.difference(first, im.convert('RGB')).getbbox(), f
-    # The 10.88 s cinematic hero uses a larger budget than the short card loops.
-    limit = 2_000_000 if f.name.startswith('hero-') else 600_000
-    assert f.stat().st_size < limit, f
-print(f'PASS: {len(refs)} image references; seven project destinations; {len(list((root / "assets/living").glob("*.gif")))} animated files with distinct frames within their budgets')
+    assert f.stat().st_size < 600_000, f
+heroes = sorted((root / 'assets/living').glob('hero-*-*.webp'))
+heroes = [f for f in heroes if not f.name.endswith('-static.webp')]
+assert len(heroes) == 4, heroes
+for f in heroes:
+    im = Image.open(f)
+    assert getattr(im, 'is_animated', False) and im.n_frames > 30, f
+    first = im.convert('RGB'); im.seek(im.n_frames // 2)
+    assert ImageChops.difference(first, im.convert('RGB')).getbbox(), f
+    im.seek(im.n_frames - 1)
+    # Seamless loop: the closing frame returns to the opening close-up.
+    diff = ImageChops.difference(first, im.convert('RGB')).convert('L')
+    assert sum(1 for v in diff.getdata() if v > 40) < 0.01 * first.width * first.height, f'{f} loop seam'
+    assert f.stat().st_size < 800_000, f
+    total = 0
+    for k in range(im.n_frames):
+        im.seek(k); im.load(); total += im.info['duration']
+    assert 11_000 <= total <= 13_000, f'{f} loop length {total} ms'
+    still = Image.open(f.with_name(f.stem + '-static.webp'))
+    assert still.size == first.size, f
+print(f'PASS: {len(refs)} image references; seven project destinations; {len(list((root / "assets/living").glob("*.gif")))} animated GIFs and {len(heroes)} animated hero WebPs with distinct frames within their budgets')
