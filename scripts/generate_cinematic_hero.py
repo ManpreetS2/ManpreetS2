@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 import math, os
 R=Path(__file__).resolve().parents[1]; OUT=R/'assets/living'; SPR=OUT/'cinematic-sprites'; SPR.mkdir(exist_ok=True)
-SHEET=os.environ.get('SPRITE_SHEET'); N=64; DELAY=170
+SHEET=os.environ.get('SPRITE_SHEET'); N=90; DELAY=170
 FONT=os.environ.get('ARCHIVE_FONT_BOLD','/System/Library/Fonts/Supplemental/Arial Bold.ttf')
 REG=os.environ.get('ARCHIVE_FONT','/System/Library/Fonts/Supplemental/Arial.ttf')
 # The robots in the right-hand cells push crates; crop before the crate boundary.
@@ -56,32 +56,41 @@ def render(theme,mobile,i,still=False):
  for x in range(0,w,50):d.line((x,0,x,h),fill=grid,width=1)
  for y in range(0,h,50):d.line((0,y,w,y),fill=grid,width=1)
  art=Image.open(R/'assets/illustrations/01-careerpilot.webp').convert('RGBA'); art.thumbnail((int(w*.58),int(h*.8)),Image.Resampling.LANCZOS); art.putalpha(35 if light else 52); im.alpha_composite(art,(w-art.width-10,h-art.height-25)); d=ImageDraw.Draw(im)
- t=i/(N-1); motion=1 if still else ease((t-.16)/.38)*(1-ease((t-.78)/.22))
- # Move and then settle a single rigid two-line typographic group.
- x=int((105 if mobile else 210)+(55 if mobile else 140)*motion); y=225 if mobile else 175
+ t=i/(N-1)
+ # Identity is fixed throughout the loop and in the reduced-motion still.
+ x=38 if mobile else 80; y=175 if mobile else 160
  fs=53 if mobile else 75; title=ImageFont.truetype(FONT,fs)
  for line,dy in [('Manpreet',0),('Singh',fs+8)]:
   d.text((x+2,y+dy+3),line,font=title,fill=(0,0,0,100));d.text((x,y+dy),line,font=title,fill=ink)
  d.text((25,22),'LIVING ENGINEERING ARCHIVE',font=ImageFont.truetype(FONT,14 if mobile else 17),fill=muted)
  d.text((25,h-31),'SOFTWARE SYSTEMS  /  AI  /  RESEARCH',font=ImageFont.truetype(REG,12 if mobile else 15),fill=muted)
- # Separate robot layers: entrance, three pushers, then a readable hold.
+ # One curious helper rises from below while the sorcerer is away.
  if not still:
-  appear=ease((t-.08)/.16)*(1-ease((t-.78)/.22))
-  for j in range(3):
-   phase=j%2 if t>=.94 else (i//4+j)%2; name=('botfly1','botfly2')[phase] if t<.20 or t>=.82 else ('push1','push2')[phase]
-   bot=scaled(name,62 if mobile else 90); bx=int(x-bot.width*.86-j*(6 if mobile else 9)-(1-appear)*(42+j*14)); by=int(y-8+j*(58 if mobile else 76)+3*math.sin(t*math.tau*2+j)); im.alpha_composite(bot,(bx,by))
- # Sorcerer enters and changes between flight, idle, command, cast, and hold.
- if still: current,nxt,mix='hold2','hold2',0
+  peek=ease((t-.35)/.10)*(1-ease((t-.61)/.09))
+  if peek>0:
+   bot=scaled('botfly1',95 if mobile else 125)
+   bx=w-bot.width-30; by=round(h-peek*(bot.height*.82))
+   im.alpha_composite(bot,(bx,by)); d=ImageDraw.Draw(im)
+   if .48<t<.56:
+    d.ellipse((bx+bot.width-20,by-12,bx+bot.width-16,by-8),fill=muted)
+ # The sprite leaves to the right and returns; idle at both loop boundaries.
+ if still: current,nxt,mix='idle','idle',0
  elif t>=1: current,nxt,mix='idle','idle',0
  else:
-  keys=[(0,'idle'),(.13,'hover'),(.24,'gesture'),(.72,'gesture'),(.80,'hold2'),(.94,'idle'),(1,'idle')]
+  keys=[(0,'idle'),(.13,'hover'),(.23,'glow'),(.30,'flight1'),(.40,'flight2'),(.58,'flight2'),(.67,'flight1'),(.77,'hover'),(.88,'idle'),(1,'idle')]
   for (a,current),(b,nxt) in zip(keys,keys[1:]):
    if a<=t<b:
-    mix=ease((t-(b-.055))/.055);break
- hero=sprite_transition(current,nxt,165 if mobile else 230,mix).transpose(Image.Transpose.FLIP_LEFT_RIGHT); hx=int(w-hero.width-18); hy=int(32+5*math.sin(t*math.tau));im.alpha_composite(hero,(hx,hy))
- if not still and .25<t<.73:
-  d=ImageDraw.Draw(im); start=(hx+int(hero.width*.25),hy+int(hero.height*.07)); name_right=d.textbbox((x,y),'Manpreet',font=title)[2]; end=(name_right+3,y+fs//2); mid=((start[0]+end[0])//2,(start[1]+end[1])//2+int(10*math.sin(i*.6)))
-  d.line((start,mid,end),fill=(94,225,131,205),width=2 if mobile else 3);d.ellipse((end[0]-4,end[1]-4,end[0]+4,end[1]+4),fill=(200,255,210,230))
+    mix=ease((t-(b-.045))/.045);break
+ hero=sprite_transition(current,nxt,165 if mobile else 230,mix).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+ away=0 if still else ease((t-.24)/.13)*(1-ease((t-.62)/.15))
+ hx=round(w-hero.width-18+away*(hero.width+45)); hy=round(32+5*math.sin(t*math.tau*2)-away*55)
+ if not still and (.20<t<.38 or .59<t<.80):
+  # Small particles trail the flight arc; the title is never covered.
+  d=ImageDraw.Draw(im)
+  for j in range(4):
+   px=hx+hero.width//3-j*13; py=hy+hero.height//2+j*5+round(3*math.sin(t*math.tau*3+j))
+   if px>w*.60:d.ellipse((px-2,py-2,px+2,py+2),fill=(100,195,130,180))
+ im.alpha_composite(hero,(hx,hy))
  result=im.convert('RGB')
  return result
 for theme in ('dark','light'):
