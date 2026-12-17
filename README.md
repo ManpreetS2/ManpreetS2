@@ -1,41 +1,9 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-mobile-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-mobile-static-light.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-desktop-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-desktop-static-light.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero/hero-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero/hero-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero/hero-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero/hero-desktop-light.svg">
-    <img alt="Manpreet Singh — Software Systems, AI, and Quantitative Research" src="./assets/hero/hero-desktop-static-light.svg" width="810">
-  </picture>
-</p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/living/hero-mobile-dark-static.webp"><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/living/hero-mobile-light-static.webp"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/hero-desktop-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/hero-desktop-light-static.webp"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/living/hero-mobile-dark.webp"><source media="(max-width: 600px)" srcset="./assets/living/hero-mobile-light.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/hero-desktop-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/living/hero-desktop-light.webp"><img src="./assets/living/hero-desktop-light-static.webp" alt="Manpreet Singh — software systems, AI and quantitative research" width="810"></picture></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/chrome/divider-systems-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/chrome/divider-systems-static-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chrome/divider-systems-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chrome/divider-systems-light.svg">
-    <img alt="01 — Selected Systems" src="./assets/chrome/divider-systems-static-light.svg" width="810">
-  </picture>
-</p>
-
-<!-- Row 1: Asymmetric 2:1 Flagship Bento (Borderless Inline Rows, Auto-Stacks on Mobile) -->
-<div align="center">
-  <a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/01-careerpilot-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/01-careerpilot-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/01-careerpilot-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/01-careerpilot-light.webp"><img alt="01 CareerPilot — Matches your resume to job listings and prepares clear, human-approved application materials" src="./assets/bento/01-careerpilot-light.webp" width="537"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/02-equitytrace-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/02-equitytrace-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/02-equitytrace-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/02-equitytrace-light.webp"><img alt="02 EquityTrace — Point-in-time SEC filing normalization and reproducible financial backtests" src="./assets/bento/02-equitytrace-light.webp" width="269"></picture></a>
-</div>
-
-<!-- Row 2: Balanced 1:1 Bento -->
-<div align="center">
-  <a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/03-react-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/03-react-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/03-react-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/03-react-light.webp"><img alt="03 R.E.A.C.T. — Research prototype comparing in-context AI controller revisions with and without numerical reward feedback in a simulator; small exploratory pilots are not validated, and no model ranking is claimed." src="./assets/bento/03-react-light.webp" width="403"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/05-system-down-simulator-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/05-system-down-simulator-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/05-system-down-simulator-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/05-system-down-simulator-light.webp"><img alt="05 System Down Simulator — Interactive browser strategy game for diagnosing server outages" src="./assets/bento/05-system-down-simulator-light.webp" width="403"></picture></a>
-</div>
-
-<!-- Row 3: 3-Up Studio Row -->
-<div align="center">
-  <a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/04-strikecaller-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/04-strikecaller-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/04-strikecaller-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/04-strikecaller-light.webp"><img alt="04 StrikeCaller — Spoken martial arts coach calling realistic striking combinations" src="./assets/bento/04-strikecaller-light.webp" width="267"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/06-pagepulse-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/06-pagepulse-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/06-pagepulse-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/06-pagepulse-light.webp"><img alt="06 PagePulse — Evidence-backed public webpage change monitoring and alerts" src="./assets/bento/06-pagepulse-light.webp" width="267"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/bento/mobile/07-integrationlab-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/bento/07-integrationlab-dark.webp"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/bento/mobile/07-integrationlab-light.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bento/07-integrationlab-light.webp"><img alt="07 IntegrationLab — Self-hosted OAuth, webhook, and API failure diagnostic workspace" src="./assets/bento/07-integrationlab-light.webp" width="268"></picture></a>
-</div>
+<h2>Selected systems</h2>
+<div align="center"><a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/01-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/01-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/01-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/01-light.gif"><img src="./assets/living/01-light-static.webp" alt="CareerPilot — selected project" width="403"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/03-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/03-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/03-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/03-light.gif"><img src="./assets/living/03-light-static.webp" alt="R.E.A.C.T. — selected project" width="403"></picture></a></div>
+<div align="center"><a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/02-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/02-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/02-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/02-light.gif"><img src="./assets/living/02-light-static.webp" alt="EquityTrace — selected project" width="403"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/05-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/05-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/05-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/05-light.gif"><img src="./assets/living/05-light-static.webp" alt="System Down Simulator — selected project" width="403"></picture></a></div>
+<div align="center"><a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/04-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/04-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/04-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/04-light.gif"><img src="./assets/living/04-light-static.webp" alt="StrikeCaller — selected project" width="267"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/06-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/06-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/06-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/06-light.gif"><img src="./assets/living/06-light-static.webp" alt="PagePulse — selected project" width="267"></picture></a>&nbsp;<a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/07-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/07-light-static.webp"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/07-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/07-light.gif"><img src="./assets/living/07-light-static.webp" alt="IntegrationLab — selected project" width="267"></picture></a></div>
 
 <details>
   <summary>Project Index &amp; Live Demos</summary>
@@ -49,28 +17,8 @@
 
 </details>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/chrome/divider-craft-static-dark.svg">
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/chrome/divider-craft-static-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chrome/divider-craft-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chrome/divider-craft-light.svg">
-    <img alt="02 — Craft and Stack" src="./assets/chrome/divider-craft-static-light.svg" width="810">
-  </picture>
-</p>
+<h2>Craft &amp; stack</h2>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/living/stack-mobile-dark-static.webp"><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/living/stack-mobile-light-static.webp"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/living/stack-desktop-dark-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/living/stack-desktop-light-static.webp"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/living/stack-mobile-dark.gif"><source media="(max-width: 600px)" srcset="./assets/living/stack-mobile-light.gif"><source media="(prefers-color-scheme: dark)" srcset="./assets/living/stack-desktop-dark.gif"><source media="(prefers-color-scheme: light)" srcset="./assets/living/stack-desktop-light.gif"><img src="./assets/living/stack-desktop-light-static.webp" alt="Technology stack: Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite" width="810"></picture></p>
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tech/tech-tray-mobile-dark.svg">
-    <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/tech/tech-tray-desktop-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/tech/tech-tray-desktop-light.svg">
-    <img alt="Brushed titanium tray labeled with Python, TypeScript, React, FastAPI, Node.js, SQL, DuckDB, SQLite, Polars and Vite" src="./assets/tech/tech-tray-desktop-dark.svg" width="810">
-  </picture>
-</p>
-
-<p align="center">
-  De Anza College → San José State University · 2027<br>
-  Software Systems · AI · Quantitative Research<br>
-  <a href="https://github.com/ManpreetS2">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:manpreetsm2@gmail.com">Email</a>
-</p>
+<p align="center">De Anza College → San José State University · Spring 2027 transfer<br>Software Systems · AI · Quantitative Research</p>
+<p align="center"><a href="https://github.com/ManpreetS2">GitHub</a> · <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> · <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> · <a href="mailto:manpreetsm2@gmail.com">Email</a></p>
