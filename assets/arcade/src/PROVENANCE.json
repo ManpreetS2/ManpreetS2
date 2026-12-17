@@ -1,47 +1,47 @@
 {
   "equitytrace.webp": {
-    "source": "equitytrace/workstation-background.jpg",
-    "sha256": "6c3502ac98132124d3e0b1d778b758fe4a2bf75c999f568205c74885f5c1d218",
+    "source": "equitytrace/workstation-background.webp",
+    "sha256": "09c25ad76f35aba239632175c8699cd77f89c0f0f58f395e1cae8e031e44840f",
     "size": [
-      2880,
-      1440
+      2048,
+      1024
     ]
   },
   "react.webp": {
-    "source": "react/lunar-environment.jpg",
-    "sha256": "8bb8518e614487253deeb7ac8f9cdda631c690dd5716417c5b98a1942f5e8aea",
+    "source": "react/lunar-environment.webp",
+    "sha256": "6422bf9c5507ed560e880c11936ff6a096693f117d84d80702f2d3485bce05b3",
     "size": [
-      2880,
-      1440
+      2048,
+      1024
     ]
   },
   "integrationlab.webp": {
-    "source": "integrationlab/network-control-center.jpg",
-    "sha256": "3429fafbf3c02ad2ca2be25e44bc3a6a13af3d16401cdf38b8389743b05af662",
+    "source": "integrationlab/network-control-center.webp",
+    "sha256": "cb65b8064c05009c29d457b3fa736eb9c14c16acc91693b6eca3d6e6359b03c1",
     "size": [
-      2880,
-      1440
+      2048,
+      1024
     ]
   },
   "careerpilot.webp": {
     "source": "careerpilot/conveyor-background-clean.webp",
-    "sha256": "78db1f3f5384e7e87e8a7902ccbf50e46074166e2024f90930f9d241d6ad1e84",
+    "sha256": "7c2c946f5f1bee0904b617b8096f04e570b8d806e81d64b85425c0b11a3f387d",
     "size": [
       2048,
       1024
     ]
   },
   "pagepulse.webp": {
-    "source": "pagepulse/crt-monitoring-wall.jpg",
-    "sha256": "0b1d8fe81f926a3d04403c39b5ed83d230d96e9cf4c486ce898ddb0f9dfc1c7e",
+    "source": "pagepulse/crt-monitoring-wall.webp",
+    "sha256": "28ba7eb503e6542e28ade9f315e92c6611b7a7e22916ab31ca06098d27041059",
     "size": [
-      2880,
-      1440
+      2048,
+      1024
     ]
   },
   "strikecaller.webp": {
     "source": "strikecaller/training-bay-empty.webp",
-    "sha256": "e317dc3fef49be3f38f7508475928ec1a3bb60b1a0a98125277be1b358ac5c2a",
+    "sha256": "95bd24c109aca93681ca515ca53f681b9e2c72ad397b4360c1e65efbb8e6be41",
     "size": [
       2048,
       1024
@@ -49,7 +49,7 @@
   },
   "systemdown.webp": {
     "source": "system-down-simulator/server-room-background.webp",
-    "sha256": "19951846aae2c6b6ad26fd12563c603679c10b277dad2ac8c714ed5c55c49cf4",
+    "sha256": "aa77eb7623dc24c1fae35725311796e65ea0f84d9a7bb25a37e676d1dccee42f",
     "size": [
       2048,
       1024
@@ -65,11 +65,12 @@
       1856,
       1792
     ],
-    "scale": 0.11719
+    "scale": 0.11719,
+    "stray_pixels_removed": 0
   },
   "documents01.webp": {
     "source": "careerpilot/document-spritesheet-2x2.webp",
-    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "sha256": "98dc811d97f2881d4d10197afc69a5932b5b573b59564527fc180024b2c15c9c",
     "cell": 1,
     "alpha_bounds_source": [
       104,
@@ -77,11 +78,12 @@
       920,
       832
     ],
-    "scale": 0.11719
+    "scale": 0.11719,
+    "stray_pixels_removed": 0
   },
   "documents02.webp": {
     "source": "careerpilot/document-spritesheet-2x2.webp",
-    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "sha256": "98dc811d97f2881d4d10197afc69a5932b5b573b59564527fc180024b2c15c9c",
     "cell": 2,
     "alpha_bounds_source": [
       120,
@@ -89,11 +91,12 @@
       896,
       848
     ],
-    "scale": 0.11719
+    "scale": 0.11719,
+    "stray_pixels_removed": 5
   },
   "documents03.webp": {
     "source": "careerpilot/document-spritesheet-2x2.webp",
-    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "sha256": "98dc811d97f2881d4d10197afc69a5932b5b573b59564527fc180024b2c15c9c",
     "cell": 3,
     "alpha_bounds_source": [
       104,
@@ -101,11 +104,12 @@
       920,
       832
     ],
-    "scale": 0.11719
+    "scale": 0.11719,
+    "stray_pixels_removed": 0
   },
   "documents04.webp": {
     "source": "careerpilot/document-spritesheet-2x2.webp",
-    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "sha256": "98dc811d97f2881d4d10197afc69a5932b5b573b59564527fc180024b2c15c9c",
     "cell": 4,
     "alpha_bounds_source": [
       120,
@@ -113,7 +117,8 @@
       896,
       856
     ],
-    "scale": 0.11719
+    "scale": 0.11719,
+    "stray_pixels_removed": 0
   },
   "fighter01.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -125,7 +130,8 @@
       443,
       563
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "fighter02.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -137,7 +143,8 @@
       448,
       556
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 3
   },
   "fighter03.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -149,7 +156,8 @@
       509,
       563
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "fighter04.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -161,7 +169,8 @@
       445,
       563
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "fighter05.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -173,7 +182,8 @@
       505,
       556
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "fighter06.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -185,7 +195,8 @@
       444,
       561
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 0
   },
   "fighter07.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -197,7 +208,8 @@
       505,
       556
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 2
   },
   "fighter08.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -209,7 +221,8 @@
       444,
       561
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 3
   },
   "fighter09.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -221,7 +234,8 @@
       425,
       561
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 0
   },
   "fighter10.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -233,7 +247,8 @@
       542,
       561
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "fighter11.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -245,7 +260,8 @@
       472,
       561
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 5
   },
   "fighter12.webp": {
     "source": "strikecaller/fighter-spritesheet-4x3.png",
@@ -257,11 +273,12 @@
       444,
       562
     ],
-    "scale": 0.41096
+    "scale": 0.41096,
+    "stray_pixels_removed": 1
   },
   "bag01.webp": {
     "source": "strikecaller/punching-bag-sprite.webp",
-    "sha256": "718e897be1cff2eefa22bf5c1d4fd3a874f835c5608d56a320cbe7b851668fd7",
+    "sha256": "6db0d9b2d9ff6cd151c60d7ef1172c77b2a6407a8f5af7ac74e3755d60eedb07",
     "cell": 1,
     "alpha_bounds_source": [
       552,
@@ -269,11 +286,12 @@
       984,
       1956
     ],
-    "scale": 0.15625
+    "scale": 0.15625,
+    "stray_pixels_removed": 0
   },
   "fan01.webp": {
     "source": "system-down-simulator/cooling-fan-spritesheet-2x2.webp",
-    "sha256": "52d4db42af64c93f662c7acae40fc9d66ebf9c3fb0299c59f60efe8ce67756d4",
+    "sha256": "54089094efb5eebe52f4d4bf063cec0a3bcf0764ca443182530ee67d8e31e63a",
     "cell": 1,
     "alpha_bounds_source": [
       96,
@@ -281,6 +299,7 @@
       928,
       936
     ],
-    "scale": 0.15625
+    "scale": 0.15625,
+    "stray_pixels_removed": 11
   }
 }

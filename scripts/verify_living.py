@@ -64,15 +64,17 @@ for link in ('https://www.linkedin.com/in/manpreet-singh-1018b3299/', 'mailto:ma
 for pattern in (r'<script\b', r'\sstyle\s*=', r'data:image', r'<details'):
     assert not re.search(pattern, readme, re.I), pattern
 # Technical content lives in selectable text, not only in images: every project has a
-# numbered block with its repository link, a description and at least one evidence/demo link.
+# numbered heading with its repository link, then the same five labelled bullets.
 for phrase in ('available_at <= as_of', 'never submits', 'not investment advice', 'no model results published'):
     assert phrase in readme, phrase
-blocks = re.findall(r'^\*\*0([1-7]) · \[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\*\* — .+?(?=\n\n)',
-                    readme, re.M | re.S)
-assert [n for n, _ in blocks] == list('1234567'), blocks
-for n, _ in blocks:
-    body = re.search(rf'^\*\*0{n} · .+?(?=\n\n)', readme, re.M | re.S).group(0)
-    assert body.count('<br>') == 2 and body.count('](') >= 3, f'project 0{n} block incomplete'
+blocks = re.findall(r'^\*\*0([1-7]) · \[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\*\* — [^\n]+\n((?:- [^\n]+\n?)+)',
+                    readme, re.M)
+assert [n for n, _, _ in blocks] == list('1234567'), [b[0] for b in blocks]
+LABELS = ('Purpose', 'Engineering', 'Stack', 'Status', 'Explore')
+for n, _, items in blocks:
+    lines = items.strip().split('\n')
+    assert [re.match(r'- \*\*(\w+):\*\* \S', ln).group(1) for ln in lines] == list(LABELS), f'project 0{n} bullets'
+    assert lines[4].count('](') >= 2, f'project 0{n} needs at least two linked docs or demos'
 # Bento rows: three paragraphs of two 404-pixel cards (808 px plus a space fits the 831-px column).
 rows = [p for p in re.findall(r'<p align="center">(.*?)</p>', readme, re.S) if p.count('<picture>') == 2]
 assert len(rows) == 3 and all(r.count('width="404"') == 2 for r in rows), 'paired rows'

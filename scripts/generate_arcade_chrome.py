@@ -24,8 +24,8 @@ from PIL import Image, ImageChops, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arcade_kit import (  # noqa: E402
-    BIG, GRAPHITE, INK, OUT, PEWTER, PHOS_DIM, RED, RED_DARK, ROOT, SILVER, STEEL, WHITE, clamp,
-    draw_text, enlarge, harden, mix, smooth, text_width,
+    BIG, GRAPHITE, INK, OUT, PEWTER, PHOS_DIM, RED, RED_DARK, ROOT, SILVER, STEEL, THEMES, WHITE, clamp,
+    build_palette, draw_text, enlarge, harden, mix, smooth, text_width,
 )
 
 TICK_MS = 80
@@ -35,6 +35,9 @@ HERO = ROOT / 'assets/living/burnout'
 
 PROJECTS = ['EQUITYTRACE', 'R.E.A.C.T.', 'INTEGRATIONLAB', 'CAREERPILOT', 'PAGEPULSE', 'STRIKECALLER',
             'SYSTEM DOWN']
+# Each lit plate takes its project card's signature colour, in card order.
+PLATE = [THEMES[s].accent for s in ('equitytrace', 'react', 'integrationlab', 'careerpilot', 'pagepulse',
+                                    'strikecaller', 'system-down')]
 
 # Role -> items: (label, Simple Icons slug, Simple Icons hex, what it does here, project numbers).
 # Project numbers match the card plates (01 EquityTrace ... 07 System Down) and were
@@ -108,12 +111,14 @@ def stamp(big, slug, colour, box, px):
 
 
 def plates(im, x, y, lit, reveal):
-    """Seven project plates numbered like the cards; lit ones turn red in sequence."""
+    """Seven project plates numbered like the cards; lit ones take their card's colour in sequence."""
     d = ImageDraw.Draw(im)
     for n in range(1, 8):
         px = x + (n - 1) * 15
         on = n in lit and lit.index(n) < reveal
-        d.rectangle((px, y, px + 12, y + 8), fill=RED if on else (30, 33, 38), outline=RED if on else (46, 50, 57))
+        col = PLATE[n - 1]
+        d.rectangle((px, y, px + 12, y + 8), fill=col if on else (30, 33, 38),
+                    outline=mix(col, WHITE, 0.35) if on else (46, 50, 57))
         draw_text(im, (px + 7, y + 2), f'{n:02d}', WHITE if on else PEWTER, anchor='c')
 
 
@@ -192,10 +197,12 @@ def inventory(mobile):
             plates(im, tx, y0 + 23, list(used), sub + 1)
         else:
             draw_text(im, (tx, y0 + 24), 'USED IN', RED)
-            plates(im, tx, y0 + 32, list(used), sub + 1)
-            names = wrap([PROJECTS[n - 1] for n in used], x1 - tx - 2)
-            for n, line in enumerate(names[:3]):
-                draw_text(im, (tx, y0 + 45 + n * 7), line, SILVER)
+            plates(im, tx, y0 + 31, list(used), sub + 1)
+            # Below the mark the names can use the panel's full width; every one must fit.
+            names = wrap([PROJECTS[n - 1] for n in used], x1 - x0 - 6)
+            assert len(names) <= 4 and y0 + 42 + 3 * 7 + 5 < y1, (label, names)
+            for n, line in enumerate(names):
+                draw_text(im, (x0 + 4, y0 + 42 + n * 7), line, SILVER)
         big = enlarge(im, k)
         # Marks at display resolution.
         for box, item, on in slots:
@@ -216,8 +223,13 @@ def inventory(mobile):
             ImageDraw.Draw(big).line((b[0], yy, b[2], yy), fill=WHITE, width=k)
         frames.append(big)
     name = 'loadout-mobile' if mobile else 'loadout-desktop'
-    write_frames(frames, UI / f'{name}.webp', colors=200, still_index=PER * 9 + 3,
-                 still_path=UI / f'{name}-static.webp')
+    # The reduced-motion still shows React fully equipped: the last tick of its
+    # selection, when every project plate that uses it (03-07) has lit.
+    react = [item[1] for item in ITEMS].index('REACT')
+    still = PER * react + PER - 1
+    assert len(ITEMS[react][5]) <= PER, 'every plate must be lit by the still frame'
+    write_frames(frames, UI / f'{name}.webp', colors=200, still_index=still,
+                 still_path=UI / f'{name}-static.webp', reserve=[RED, WHITE] + PLATE)
 
 
 # --------------------------------------------------------------- closing scene
@@ -385,14 +397,9 @@ def divider():
                                                              quality=100, method=6)
 
 
-def write_frames(frames, path, colors, still_index, still_path):
+def write_frames(frames, path, colors, still_index, still_path, reserve=()):
     """Frames are already at display size: one shared palette, merged repeats, lossless."""
-    sample = frames[::max(1, len(frames) // 24)]
-    w, h = sample[0].size
-    strip = Image.new('RGB', (w, h * len(sample)))
-    for n, f in enumerate(sample):
-        strip.paste(f, (0, n * h))
-    pal = strip.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = build_palette(frames, colors, reserve)
     out, durations, prev = [], [], None
     for f in frames:
         q = f.quantize(palette=pal, dither=Image.Dither.NONE).convert('RGB')
