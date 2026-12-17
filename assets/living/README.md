@@ -1,6 +1,6 @@
 # Living Engineering Archive assets
 
-This folder now holds only the Midnight Burnout hero. The project cards, technical loadout, divider and footer moved to `assets/arcade/` (see its README) when the profile became Midnight Arcade.
+This folder now holds only the Midnight Burnout hero. The project cards, equipment inventory, divider and closing scene live in `assets/arcade/` (see its README). The closing scene reads `burnout/car.webp` and `burnout/garage.webp` from here so the profile ends on the same car and garage it opens with; those sources are never modified.
 
 ## Hero: Midnight Burnout
 
