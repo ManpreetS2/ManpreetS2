@@ -2,147 +2,60 @@
 
 <p align="center"><b>Software systems · AI · Quantitative research</b><br>De Anza College → San José State University · Spring 2027 transfer</p>
 
-## Engineering profile
-
-I build software that keeps its evidence: data that is correct as of a point in time, experiments scored by a simulator instead of a model, and tools that never present a guess as an observation. The same habits run through the projects below.
-
-- **Time-correct data:** EquityTrace filters every SEC fact by `available_at <= as_of`, so a backtest never sees a filing before it was public.
-- **Controlled evaluation:** R.E.A.C.T. freezes a controller before sealed held-out runs, keeps held-out scores out of prompts, and replays flights deterministically.
-- **Evidence with provenance:** IntegrationLab keeps provider calls, webhook deliveries, simulations and SDK reports apart. PagePulse alerts only with verbatim old and new evidence.
-- **People stay in control:** CareerPilot scores fit deterministically and drafts materials, but never submits an application.
+<p align="center">I build systems that keep their evidence: data that is correct as of a point in time,<br>experiments scored by a simulator instead of a model, and tools that never pass off a guess as an observation.</p>
 
 <p align="center"><img src="./assets/arcade/ui/divider.webp" width="810" alt=""></p>
 
-## Flagship systems
+<p align="center"><a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/equitytrace-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/equitytrace-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/equitytrace-mobile.webp"><img src="./assets/arcade/equitytrace.webp" width="810" alt="EquityTrace: a retro workstation reads SEC filings; a red as-of line reveals only facts that were already public, factor bars and a ranking update, then a sample backtest draws gains and losses. The architecture rail below lights SEC, DuckDB, as-of filter and backtest in turn. Illustrative data."></picture></a></p>
 
-### [EquityTrace](https://github.com/ManpreetS2/EquityTrace): point-in-time SEC fundamentals research
+**01 · [EquityTrace](https://github.com/ManpreetS2/EquityTrace)** — point-in-time SEC fundamentals research<br>
+Turns official SEC filings into point-in-time statements, transparent factors and reproducible research backtests. Every fact keeps its SEC acceptance time as `available_at`, and every query filters on `available_at <= as_of`. A missing acceptance time falls back to the end of the filing day, never the start, so no backtest sees a number before it was public.<br>
+Python 3.12 · DuckDB · Polars · Pydantic · Typer · pytest · mypy (strict) &nbsp;·&nbsp; [Architecture](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/architecture.md) · [Data model](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/data-model.md) · [Factors](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/metrics.md) · [v0.3.2](https://github.com/ManpreetS2/EquityTrace/releases) · research tool, not investment advice
 
-<p align="center"><a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/equitytrace-static.webp"><img src="./assets/arcade/equitytrace.webp" alt="EquityTrace card: a retro workstation reads SEC filings, a red as-of line reveals only facts that were already public, factor bars and a ranking update, then a sample backtest curve draws gains and losses. Illustrative data." width="810"></picture></a></p>
+<p align="center"><a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/react-static.webp"><img src="./assets/arcade/react.webp" width="404" alt="R.E.A.C.T.: a lunar lander descends, tilts, fires corrective thrusters and touches down, then the flight rewinds for a replay. The rail lights LLM, simulator, SQLite and replay in turn. Illustrative telemetry."></picture></a>
+<a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/integrationlab-static.webp"><img src="./assets/arcade/integrationlab.webp" width="404" alt="IntegrationLab: packets cross a map of GitHub, Stripe, the API, the database and an SDK; a simulated Stripe failure is scanned node by node and pinned to a support case. The rail lights Stripe, signature check, database and case."></picture></a></p>
 
-Turns official SEC filings into point-in-time financial statements, transparent fundamental factors and reproducible research backtests. Every normalized value traces back to its SEC concept, filing accession, reporting period and public availability time.
+**02 · [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)** — does reward feedback change how a model revises a controller?<br>
+A language model revises a constrained lunar-lander controller in context, and a physics simulator assigns every score. The last valid controller is frozen before sealed held-out starts, held-out scores never re-enter prompts, and paired runs share seeds so feedback is the only variable.<br>
+Python · Gymnasium (Box2D) · ApolloLander on Node.js · SQLite · NumPy/SciPy &nbsp;·&nbsp; [Interfaces](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/INTERFACES.md) · [Evaluation protocol](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/FINAL_EVALUATION_PROTOCOL.md) · [Limitations](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/LIMITATIONS.md) · research prototype, pipeline shown with scripted controllers, no model results published
 
-```text
-ticker → SEC CIK → submissions + XBRL company facts
-  → normalize: Issuer · Security · Filing · Fact
-  → DuckDB, every fact stamped with available_at
-  → as-of snapshot: available_at <= as_of
-  → fundamental factors → company ranking
-  → weight-return research backtest with costs
-```
+**03 · [IntegrationLab](https://github.com/ManpreetS2/IntegrationLab)** — investigating integration failures with stored evidence<br>
+Connects a GitHub OAuth App (PKCE), verifies signed Stripe test-mode webhooks on the raw body, runs labeled failure simulations and records what SDKs report. Evidence keeps its source: a simulation never counts toward provider health, and a window with no data reads as unknown, not healthy.<br>
+FastAPI · SQLAlchemy + Alembic · PostgreSQL · React + TypeScript · Docker Compose &nbsp;·&nbsp; [Architecture](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/architecture.md) · [Stripe webhooks](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/stripe-webhooks.md) · [Failure Lab](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/failure-lab.md) · [External acceptance](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/external-acceptance.md) · local app, not a hosted service
 
-**Engineering decision:** A backtest that treats a period-end date as the day a number became known quietly cheats. EquityTrace stores the SEC acceptance time as `available_at` and filters on it everywhere. When the acceptance time is missing, it falls back to the end of the filing day in Eastern time, never the start. Derived values such as free cash flow are computed only when every input exists.<br>
-**Stack:** Python 3.12 · DuckDB · Polars · Pydantic · Typer + Rich · HTTPX · pytest · Ruff · mypy (strict)<br>
-**Status:** Latest release v0.3.2. v1.0 is in development and not yet released. This is an experimental research tool, not investment advice.<br>
-**Evidence:** [Architecture](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/architecture.md) · [Data model](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/data-model.md) · [Factor definitions](https://github.com/ManpreetS2/EquityTrace/blob/main/docs/metrics.md) · [Releases](https://github.com/ManpreetS2/EquityTrace/releases)
+<p align="center"><a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/careerpilot-static.webp"><img src="./assets/arcade/careerpilot.webp" width="404" alt="CareerPilot: résumés ride a conveyor through a red scanner; the monitor lists matched evidence and a fit bar, then asks for approval. The rail lights résumé, match, fit and you."></picture></a>
+<a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/pagepulse-static.webp"><img src="./assets/arcade/pagepulse.webp" width="404" alt="PagePulse: six monitors are scanned; cosmetic and off-intent changes are ignored, while the main screen catches a minimum GPA change from 3.20 to 3.40 and raises an alert. The rail lights fetch, facts, diff and alert. Illustrative values."></picture></a></p>
 
-### [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T): reward-feedback controller experiments
+**04 · [CareerPilot](https://github.com/ManpreetS2/CareerPilot)** — a local job-search copilot that never submits for you<br>
+Turns a résumé into a grounded profile, ranks jobs with a deterministic, explainable Fit score and drafts materials that stay drafts until approved. A skill counts only if it appears in stored résumé or posting text, and a changed résumé invalidates its scores and reviewed packages instead of reusing them.<br>
+FastAPI · SQLAlchemy + SQLite · React + TypeScript · Tailwind · Chromium extension &nbsp;·&nbsp; [Demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture.md) · [Hackathon prototype (Devpost)](https://devpost.com/software/careerpilot-vco4nf) · v1.0.0, source-visible
 
-<p align="center"><a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/react-static.webp"><img src="./assets/arcade/react.webp" alt="R.E.A.C.T. card: a lunar lander descends toward a pad, tilts, fires corrective side thrusters, steadies and touches down, then the flight rewinds for a deterministic replay. Illustrative telemetry." width="810"></picture></a></p>
+**05 · [PagePulse](https://github.com/ManpreetS2/PagePulse)** — alerts only when a fact you care about changes<br>
+Saves a baseline of the section you confirm and compares extracted facts, not raw text, so rewording and boilerplate never alert. Server-side fetches resolve DNS once, reject private addresses and pin the connection to the validated address so DNS cannot rebind mid-request.<br>
+React + TypeScript + Vite · Tailwind · Express on Node.js · SQLite &nbsp;·&nbsp; [Evaluation Lab](https://github.com/ManpreetS2/PagePulse#evaluation-lab) · [Guided demo](https://github.com/ManpreetS2/PagePulse#guided-demo-v11) · runs locally, local comparator rather than a hosted LLM
 
-A research prototype that asks whether seeing numerical rewards changes how a language model revises a constrained controller, compared with an otherwise identical no-feedback condition. Adaptation happens in context with fixed model weights, and a physics simulator assigns every score.
+<p align="center"><a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/strikecaller-static.webp"><img src="./assets/arcade/strikecaller.webp" width="404" alt="StrikeCaller: a fighter steps in as the coach calls jab, cross and kick; each strike lands on a heavy bag that swings and settles while the round clock runs. The rail lights combo, rules, pace and voice."></picture></a>
+<a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/system-down-static.webp"><img src="./assets/arcade/system-down.webp" width="404" alt="System Down: a cooling fan stops, the console raises SEV1, the operator checks logs and metrics, fails over and the fan spins back up. The rail lights event, reducer and state. An illustration of the game, not real telemetry."></picture></a></p>
 
-```text
-YAML config → preflight → ModelClient.propose
-  → schema validation → simulator
-    (Gymnasium LunarLander · ApolloLander)
-  → SQLite: revisions and episodes kept apart
-  → freeze last valid controller
-  → sealed held-out starts, no model calls
-  → reports · deterministic .flight.json replay
-```
+**06 · [StrikeCaller](https://github.com/ManpreetS2/StrikeCaller)** — a spoken combo coach for Boxing, Muay Thai and MMA<br>
+Calls curated combinations during timed rounds. A rule-based generator may add new ones only under explicit stance, side, weight-transfer, range and recovery rules, and each technique carries its own timing so kicks get more time than jabs.<br>
+React · TypeScript · Vite · Web Speech + Web Audio · IndexedDB · offline app shell &nbsp;·&nbsp; [Live demo](https://manpreets2.github.io/StrikeCaller/) · [Architecture](https://github.com/ManpreetS2/StrikeCaller#architecture) · no account or backend
 
-**Engineering decision:** Development and evaluation are separate stages. The last valid controller is frozen before sealed held-out starts run, and held-out scores never re-enter prompts. Paired configs share simulator settings and seed lists, so the feedback condition is the only thing that differs.<br>
-**Stack:** Python · Gymnasium (Box2D) · ApolloLander physics on Node.js · SQLite · PyYAML · NumPy, SciPy and Matplotlib for analysis · pytest<br>
-**Status:** Research prototype. The offline pipeline is demonstrated with scripted, non-LLM controllers. No real model adaptation results and no model rankings have been published.<br>
-**Evidence:** [Interfaces](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/INTERFACES.md) · [Final evaluation protocol](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/FINAL_EVALUATION_PROTOCOL.md) · [Limitations](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/LIMITATIONS.md)
-
-### [IntegrationLab](https://github.com/ManpreetS2/IntegrationLab): investigating integration failures with stored evidence
-
-<p align="center"><a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/integrationlab-static.webp"><img src="./assets/arcade/integrationlab.webp" alt="IntegrationLab card: packets travel a network map between GitHub, Stripe, the API, the database and an SDK; a simulated Stripe link fails, beacons flash, a diagnostic scan checks each node, and the evidence is pinned to a support case." width="810"></picture></a></p>
-
-A self-hosted console for investigating integration failures. It connects a GitHub OAuth App, receives signed Stripe test-mode webhooks, runs labeled failure simulations, and records HTTP outcomes that other applications report through Python and Node SDKs.
-
-```text
-Stripe webhook → verify signature on the raw body
-  → store delivery (a repeat counts as duplicate)
-  → process later, as a separate recorded attempt
-GitHub OAuth (PKCE) · SDK reports · Failure Lab
-  → PostgreSQL → evidence → support case + audit trail
-```
-
-**Engineering decision:** Evidence keeps its source. Provider calls, webhook deliveries, simulations and SDK-reported observations are stored and shown separately. A simulation never counts toward provider health, an SDK report is never presented as an independent probe, and a window with no data reads as unknown rather than healthy.<br>
-**Stack:** FastAPI · Pydantic · SQLAlchemy · Alembic · PostgreSQL 18 · React 19 + TypeScript + Vite · Docker Compose · GitHub Actions<br>
-**Status:** Local portfolio application, not a hosted service. The SDKs are not published. Terraform is validated in CI but has never been applied. Webhook processing is triggered by an operator, with no always-on worker.<br>
-**Evidence:** [Architecture](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/architecture.md) · [Stripe webhooks](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/stripe-webhooks.md) · [Failure Lab](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/failure-lab.md) · [External acceptance](https://github.com/ManpreetS2/IntegrationLab/blob/main/docs/external-acceptance.md)
+**07 · [System Down](https://github.com/ManpreetS2/System-Down-Simulator)** — an on-call incident strategy game<br>
+You triage incidents against a countdown while balancing health, revenue, trust and budget, then read a postmortem. One reducer owns timers, metric drains and delayed consequences; incidents live in data files, and Senior-mode answers are graded in the browser by a deterministic rubric grader.<br>
+React 18 · TypeScript (strict) · Vite · Web Audio · GitHub Actions + Pages &nbsp;·&nbsp; [Live demo](https://manpreets2.github.io/System-Down-Simulator/) · [Architecture](https://github.com/ManpreetS2/System-Down-Simulator#architecture) · [Design decisions](https://github.com/ManpreetS2/System-Down-Simulator#design-decisions) · no server, database or LLM
 
 <p align="center"><img src="./assets/arcade/ui/divider.webp" width="810" alt=""></p>
 
-## Applications and experiments
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/ui/loadout-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/ui/loadout-desktop-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/ui/loadout-mobile.webp"><img src="./assets/arcade/ui/loadout-desktop.webp" width="810" alt="Loadout, grouped by role. Language: Python, TypeScript. Services: FastAPI, Pydantic, Node.js. Data: PostgreSQL, SQLite, DuckDB, Polars. Interface: React, Vite, Tailwind. Delivery: Docker, GitHub Actions, pytest. Selecting each one lights the numbered projects that use it."></picture></p>
 
-<a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/careerpilot-static.webp"><img src="./assets/arcade/careerpilot.webp" align="right" width="480" alt="CareerPilot card: résumés and folders ride a conveyor through a red scanner gate, the monitor lists matched evidence and a fit bar, then asks for human approval before the packet drops into a review tray."></picture></a>
+**Language** Python · TypeScript · SQL<br>
+**Services** FastAPI · Pydantic · SQLAlchemy + Alembic · Express on Node.js · OAuth (PKCE) · signed webhooks<br>
+**Data** PostgreSQL · SQLite · DuckDB · Polars<br>
+**Interface** React · Vite · Tailwind CSS · browser extensions · Web Speech + Web Audio<br>
+**Evaluation** Gymnasium · deterministic replays · sealed held-out runs<br>
+**Delivery** Docker · GitHub Actions · GitHub Pages · pytest · Ruff · mypy
 
-### [CareerPilot](https://github.com/ManpreetS2/CareerPilot)
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/ui/footer-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/ui/footer-desktop-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/ui/footer-mobile.webp"><img src="./assets/arcade/ui/footer-desktop.webp" width="810" alt="Closing scene: the BMW from the opening starts up and drives off down the garage, the lights go out, a shutter rolls down and reads: see you at the next build."></picture></p>
 
-A local, self-hostable job-search copilot. It turns a résumé into a grounded profile, ranks jobs with a deterministic, explainable Fit score, and drafts materials that stay drafts until you approve them. It never submits an application.
-
-**Engineering decision:** Fit scoring does not need an LLM, and a skill counts only if it appears in stored résumé or posting text. When the résumé changes, its Fit scores, match evidence and reviewed packages are invalidated instead of reused. LLM providers are optional, and Fit never depends on them.<br>
-**Stack:** FastAPI · SQLAlchemy + SQLite · Pydantic · React + TypeScript + Vite · Tailwind · Chromium side-panel extension<br>
-**Links:** [Demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture.md) · [Earlier hackathon prototype (Devpost)](https://devpost.com/software/careerpilot-vco4nf)<br>
-<sub>v1.0.0 release · source-visible, not open source · no hosted demo</sub>
-
-<br clear="all">
-
-<a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/pagepulse-static.webp"><img src="./assets/arcade/pagepulse.webp" align="left" width="480" alt="PagePulse card: six monitors are scanned one by one; cosmetic and off-intent changes are tagged ignored, while the main screen compares the baseline and current page, highlights a minimum GPA change from 3.20 to 3.40 and raises an alert."></picture></a>
-
-### [PagePulse](https://github.com/ManpreetS2/PagePulse)
-
-Monitors public webpages for changes that matter to you. You describe what to watch, it saves a baseline of the confirmed section, and on each re-check it alerts only when a matching fact changes, showing old and new values with verbatim evidence.
-
-**Engineering decision:** Server-side fetches resolve DNS once, reject private addresses, and pin the connection to the validated addresses so DNS cannot rebind mid-request. Changes are compared as extracted facts rather than raw text diffs, so rewording and boilerplate do not trigger alerts.<br>
-**Stack:** React + TypeScript + Vite · Tailwind · Express on Node.js · SQLite<br>
-**Links:** [Evaluation Lab](https://github.com/ManpreetS2/PagePulse#evaluation-lab) · [Guided demo](https://github.com/ManpreetS2/PagePulse#guided-demo-v11)<br>
-<sub>runs locally · local semantic comparator, not a hosted LLM · metrics come from a small controlled scenario set</sub>
-
-<br clear="all">
-
-<a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/strikecaller-static.webp"><img src="./assets/arcade/strikecaller.webp" align="right" width="480" alt="StrikeCaller card: a fighter steps into range as the coach calls jab, cross and kick; each strike lands on a heavy bag that swings on its chain and settles while the round timer runs."></picture></a>
-
-### [StrikeCaller](https://github.com/ManpreetS2/StrikeCaller)
-
-A local-first spoken combo coach for Boxing, Muay Thai and MMA striking. It calls curated combinations during timed rounds and paces them so kicks and committed strikes get more time than jabs.
-
-**Engineering decision:** Curated combinations come first. A rule-based generator may assemble new ones only under explicit compatibility rules for stance, side, weight transfer, range, recovery and exits. Each technique carries its own execution, recovery and transition timing.<br>
-**Stack:** React · TypeScript · Vite · Web Speech and Web Audio APIs · IndexedDB + localStorage · offline app shell<br>
-**Links:** [Live demo](https://manpreets2.github.io/StrikeCaller/)<br>
-<sub>no account or backend · tracks training activity, not technique quality</sub>
-
-<br clear="all">
-
-<a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/system-down-static.webp"><img src="./assets/arcade/system-down.webp" align="left" width="480" alt="System Down card: in a server room, one cooling fan slows and stops, the console raises SEV1, the operator checks logs and metrics, chooses failover, and the fan spins back up. An illustration of the game, not real telemetry."></picture></a>
-
-### [System Down](https://github.com/ManpreetS2/System-Down-Simulator)
-
-A browser strategy game in which you play the on-call engineer. You triage incidents against a countdown while balancing system health, revenue, customer trust and budget, then read a postmortem of your decisions.
-
-**Engineering decision:** One reducer owns timers, investigation, metric drains, delayed consequences and win/lose conditions. Incidents, rubrics and difficulty settings live in data files. Free-text answers in Senior mode are graded in the browser by a deterministic `LocalRubricGrader`, so no API keys are needed.<br>
-**Stack:** React 18 · TypeScript (strict) · Vite · Web Audio · localStorage · GitHub Actions + Pages<br>
-**Links:** [Live demo](https://manpreets2.github.io/System-Down-Simulator/)<br>
-<sub>runs entirely in the browser · no server, database or LLM grader</sub>
-
-<br clear="all">
-
-<p align="center"><img src="./assets/arcade/ui/divider.webp" width="810" alt=""></p>
-
-## Technical loadout
-
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/ui/loadout-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/ui/loadout-desktop-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/ui/loadout-mobile.webp"><img src="./assets/arcade/ui/loadout-desktop.webp" alt="Technical loadout: Python, TypeScript, React, FastAPI, Node.js, Pydantic, PostgreSQL, SQLite, DuckDB, Polars, Docker and Vite, each with the projects that use it" width="810"></picture></p>
-
-- **Languages:** Python, TypeScript, SQL
-- **Services and APIs:** FastAPI, Pydantic, SQLAlchemy and Alembic, Express on Node.js, OAuth (PKCE), signed webhooks
-- **Data:** DuckDB, Polars, PostgreSQL, SQLite
-- **Interfaces:** React, Vite, Tailwind CSS, browser extensions, Web Speech and Web Audio
-- **Simulation and evaluation:** Gymnasium, deterministic replays, sealed held-out evaluation
-- **Delivery and quality:** Docker Compose, GitHub Actions, GitHub Pages, pytest, Ruff, mypy
-
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/ui/footer-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/ui/footer-desktop-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/ui/footer-mobile.webp"><img src="./assets/arcade/ui/footer-desktop.webp" alt="Thanks for visiting" width="810"></picture></p>
-<p align="center"><a href="https://github.com/ManpreetS2">GitHub</a> · <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> · <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> · <a href="mailto:manpreetsm2@gmail.com">Email</a></p>
+<p align="center"><a href="https://github.com/ManpreetS2">GitHub</a> · <a href="https://github.com/ManpreetS2?tab=repositories">Repositories</a> · <a href="https://www.linkedin.com/in/manpreet-singh-1018b3299/">LinkedIn</a> · <a href="mailto:manpreetsm2@gmail.com">Email</a><br><sub>De Anza College → San José State University · Spring 2027 transfer</sub></p>

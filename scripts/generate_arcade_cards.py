@@ -4,9 +4,12 @@
     python3 scripts/generate_arcade_cards.py            # every card
     python3 scripts/generate_arcade_cards.py react      # one card
 
-Each card is drawn on its own native grid (flagships 270 x 132, applications
-240 x 120 including the 12-pixel HUD), enlarged 3x / 2x with nearest-neighbour
-sampling, and saved as a lossless animated WebP plus a lossless still. Sources
+Every scene is animated on its own native grid. The flagship (EquityTrace) keeps
+its full 270 x 120 scene and is enlarged 3x; the six paired cards crop a
+202 x 108 window from their scene and are enlarged 2x, so two sit side by side
+in GitHub's 831-pixel README column. Each card stacks the scene, a marquee bar
+and an architecture rail whose lit node follows the animation. Output is a
+lossless animated WebP plus a lossless still. Sources
 come from assets/arcade/src (see scripts/prepare_arcade_sources.py). Every
 number, chart and label shown on the screens is staged illustration, not a
 product screenshot or a measured result.
@@ -19,7 +22,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arcade_kit import (  # noqa: E402
-    BIG, INK, OUT, PHOS, PHOS_DIM, PHOS_HI, RED, RED_DARK, SILVER, STEEL,
+    BIG, INK, OUT, PHOS, PHOS_DIM, PHOS_HI, PHOS_MID, RED, RED_DARK, SILVER, STEEL,
     WHITE, clamp, clean_screen, compose, draw_text, glow, harden, lerp, load_background,
     load_sprite, mix, red_mask, red_spots, rounded_mask, smooth, text_width, to_native, write_card,
 )
@@ -27,35 +30,65 @@ from arcade_kit import (  # noqa: E402
 TICK_MS = 80
 
 
+PAIR = (202, 108)
+
+
 class Card:
     slug = ''
     number = '00'
     title = ''
     stages = ()
+    nodes = ()
+    notes = None
     size = (270, 120)
-    k = 3
+    view = (0, 0)             # top-left of the paired-card window in scene coordinates
+    formats = ('pair',)
     ticks = 100
-    chips = True
     still_tick = 0
     colors = 128
 
     def stage(self, t):
         return 0
 
+    def node(self, t, layout='pair'):
+        return self.stage(t)
+
+    def alarm(self, t):
+        return False
+
     def scene(self, i, t):
         raise NotImplementedError
 
-    def frame(self, i):
+    def since(self, t, layout):
+        """Seconds since the rail's lit node last changed (drives the packet)."""
+        n = self.node(t, layout)
+        back = 0.0
+        while back < 1.0 and self.node((t - back - TICK_MS / 1000) % (self.ticks * TICK_MS / 1000), layout) == n:
+            back += TICK_MS / 1000
+        return back
+
+    def frame(self, i, layout):
         t = i * TICK_MS / 1000
-        return compose(self.scene(i, t), self.number, self.title, self.stages,
-                       self.stage(t), tick=i, chips=self.chips)
+        sc = self.scene(i, t)
+        nodes, notes = self.nodes, self.notes
+        if layout == 'pair':
+            x0, y0 = self.view
+            sc = sc.crop((x0, y0, x0 + PAIR[0], y0 + PAIR[1]))
+            nodes, notes = getattr(self, 'pair_nodes', nodes), None
+        return compose(sc, self.number, self.title, len(self.stages), self.stage(t), nodes,
+                       self.node(t, layout), self.since(t, layout), notes, i, self.alarm(t))
 
     def render(self):
-        frames = [self.frame(i) for i in range(self.ticks)]
-        anim = OUT / f'{self.slug}.webp'
-        still = OUT / f'{self.slug}-static.webp'
-        n, total = write_card(frames, anim, self.k, TICK_MS, self.colors, self.still_tick, still)
-        return anim, n, total
+        out = []
+        for n, layout in enumerate(self.formats):
+            name = self.slug if n == 0 else f'{self.slug}-mobile'
+            frames = [self.frame(i, layout) for i in range(self.ticks)]
+            anim = OUT / f'{name}.webp'
+            k = 3 if layout == 'flag' else 2
+            count, total = write_card(frames, anim, k, TICK_MS, self.colors, self.still_tick,
+                                      OUT / f'{name}-static.webp')
+            out.append((anim, count, total))
+        return out
 
 
 # =========================================================== 01 EquityTrace
@@ -64,6 +97,11 @@ class EquityTrace(Card):
     number = '01'
     title = 'EQUITYTRACE'
     stages = ('XBRL', 'PIT', 'FACTORS', 'BACKTEST')
+    nodes = ('SEC', 'DUCKDB', 'AS-OF', 'BACKTEST')
+    notes = ('XBRL FACTS', 'AVAILABLE_AT', '<= AS_OF', 'FACTORS + COSTS')
+    pair_nodes = ('SEC', 'AS-OF', 'BACKTEST')
+    formats = ('flag', 'pair')    # desktop flagship, then the narrow-screen card
+    view = (54, 6)
     ticks = 100           # 8.0 s
     still_tick = 78
 
@@ -99,6 +137,11 @@ class EquityTrace(Card):
 
     def stage(self, t):
         return 0 if t < 1.6 else 1 if t < 3.6 else 2 if t < 4.8 else 3
+
+    def node(self, t, layout='flag'):
+        if layout == 'pair':
+            return 0 if t < 1.4 else 1 if t < 4.8 else 2
+        return 0 if t < 1.2 else 1 if t < 2.2 else 2 if t < 4.8 else 3
 
     # -- helpers -----------------------------------------------------------
     def crt_power(self, t):
@@ -210,7 +253,7 @@ class EquityTrace(Card):
                 draw_text(scr, (cx0 + 3, cy0 + 2), tag, PHOS)
         # Factor bars (bottom strip).
         fy = 53
-        draw_text(scr, (4, fy), 'FACTORS', PHOS_DIM if t < 3.6 else PHOS)
+        draw_text(scr, (4, fy), 'FACTORS', PHOS_MID if t < 3.6 else PHOS)
         draw_text(scr, (w - 4, fy), 'SAMPLE', RED_DARK if t < 3.6 else RED, anchor='r')
         for k, (name, val) in enumerate(self.factors):
             col = k % 2
@@ -298,6 +341,9 @@ class React(Card):
     number = '02'
     title = 'R.E.A.C.T.'
     stages = ('DESCENT', 'CORRECT', 'LAND', 'REPLAY')
+    nodes = ('LLM', 'SIM', 'SQLITE', 'REPLAY')
+    view = (34, 6)
+    L, T, R = 38, 10, 232     # telemetry margins inside the paired window
     ticks = 100           # 8.0 s
     still_tick = 56
     PAD = (134, 80)       # touchdown point on the pad surface (feet line)
@@ -337,6 +383,9 @@ class React(Card):
         if t < 5.5:
             return 2
         return 3
+
+    def node(self, t, layout='pair'):
+        return 0 if t < 0.6 else 1 if t < self.TOUCH + 0.6 else 2 if t < 5.5 else 3
 
     def path_time(self, t):
         if t <= self.TOUCH:
@@ -413,30 +462,31 @@ class React(Card):
                         d.point((px, py), fill=mix((214, 218, 222), (120, 124, 130), age))
         # Telemetry (illustrative).
         alt = clamp((self.PAD[1] - 90 * self.SCALE - y) / 90)
-        draw_text(img, (5, 5), 'ALT', PHOS)
-        d.rectangle((21, 6, 21 + 30, 8), outline=PHOS_DIM)
+        L, T, R = self.L, self.T, self.R
+        draw_text(img, (L, T), 'ALT', PHOS)
+        d.rectangle((L + 16, T + 1, L + 46, T + 3), outline=PHOS_DIM)
         if alt > 0:
-            d.rectangle((21, 6, 21 + round(30 * alt), 8), fill=PHOS_HI)
-        draw_text(img, (5, 12), 'VEL', PHOS)
-        d.rectangle((21, 13, 51, 15), outline=PHOS_DIM)
+            d.rectangle((L + 16, T + 1, L + 16 + round(30 * alt), T + 3), fill=PHOS_HI)
+        draw_text(img, (L, T + 7), 'VEL', PHOS)
+        d.rectangle((L + 16, T + 8, L + 46, T + 10), outline=PHOS_DIM)
         v = 0 if landed else vy / 2
         if v > 0:
-            d.rectangle((21, 13, 21 + round(30 * v), 15), fill=RED if v > 0.6 else PHOS_HI)
-        draw_text(img, (5, 19), 'ANG', PHOS)
-        cx, cy = 29, 21
+            d.rectangle((L + 16, T + 8, L + 16 + round(30 * v), T + 10), fill=RED if v > 0.6 else PHOS_HI)
+        draw_text(img, (L, T + 14), 'ANG', PHOS)
+        cx, cy = L + 24, T + 16
         a = math.radians(-ang * 3)
         d.line((round(cx - 6 * math.cos(a)), round(cy - 6 * math.sin(a)),
                 round(cx + 6 * math.cos(a)), round(cy + 6 * math.sin(a))), fill=PHOS_HI)
         d.point((cx, cy), fill=RED)
-        draw_text(img, (265, 5), 'PHYSICS SIM', PHOS_DIM, anchor='r')
+        draw_text(img, (R, T), 'PHYSICS SIM', PHOS_MID, anchor='r')
         if landed:
-            draw_text(img, (265, 12), 'LANDED', WHITE, anchor='r')
+            draw_text(img, (R, T + 7), 'LANDED', WHITE, anchor='r')
             if t > self.TOUCH + 0.6:
-                draw_text(img, (265, 19), 'LOGGED > SQLITE', PHOS, anchor='r')
+                draw_text(img, (R, T + 14), 'LOGGED > SQLITE', PHOS, anchor='r')
         if rewinding and t < 7.9:
             if (i // 3) % 2 == 0:
-                draw_text(img, (265, 12), '<< REPLAY', RED, anchor='r')
-            draw_text(img, (265, 19), '.FLIGHT.JSON', PHOS, anchor='r')
+                draw_text(img, (R, T + 7), '<< REPLAY', RED, anchor='r')
+            draw_text(img, (R, T + 14), '.FLIGHT.JSON', PHOS, anchor='r')
             # Tape-rewind tracking lines.
             for k in range(2):
                 yy = (i * 7 + k * 53) % 120
@@ -450,6 +500,8 @@ class IntegrationLab(Card):
     number = '03'
     title = 'INTEGRATIONLAB'
     stages = ('TRAFFIC', 'FAULT', 'SCAN', 'EVIDENCE')
+    nodes = ('STRIPE', 'VERIFY', 'DB', 'CASE')
+    view = (30, 8)
     ticks = 100
     still_tick = 74
     CRT = (86, 30, 161, 87)
@@ -460,7 +512,7 @@ class IntegrationLab(Card):
         clean_screen(self.bg, rounded_mask(self.size, self.CRT, 5))
         x0, y0, _, _ = self.CRT
         # Node boxes in screen coordinates: name -> (x, y, w, h).
-        self.nodes = {
+        self.map_nodes = {
             'GH': (4, 12, 15, 9), 'STRIPE': (2, 38, 27, 9), 'API': (31, 24, 15, 9),
             'DB': (57, 12, 13, 9), 'SDK': (55, 38, 17, 9),
         }
@@ -469,8 +521,16 @@ class IntegrationLab(Card):
     def stage(self, t):
         return 0 if t < 2.4 or t >= 7.6 else 1 if t < 3.7 else 2 if t < 5.3 else 3
 
+    def node(self, t, layout='pair'):
+        if t < 2.4 or t >= 7.6:
+            return int((t % 8.0) / 0.8) % 3 if t < 2.4 else 0
+        return 0 if t < 3.7 else 2 if t < 5.3 else 3
+
+    def alarm(self, t):
+        return 2.4 <= t < 3.7
+
     def centre(self, n):
-        x, y, w, h = self.nodes[n]
+        x, y, w, h = self.map_nodes[n]
         return x + w // 2, y + h // 2
 
     def route(self, a, b):
@@ -512,9 +572,9 @@ class IntegrationLab(Card):
         draw_text(scr, (3, 2), head, RED if failed and (i // 3) % 2 == 0 and t < 3.7 else PHOS)
         foot = None
         if failed:
-            foot = 'SIMULATED RUN' if t < 3.7 else 'DIAGNOSTICS' if t < 5.3 else 'PINNED >' if t > 6.3 else None
+            foot = 'SIMULATED RUN' if t < 3.7 else 'DIAGNOSTICS' if t < 5.3 else None
         if foot:
-            draw_text(scr, (3, h - 8), foot, PHOS_DIM if t < 5.3 else PHOS_HI)
+            draw_text(scr, (3, h - 8), foot, PHOS_MID if t < 5.3 else PHOS_HI)
         # Links.
         for a, b in self.links:
             pts = self.route(a, b)
@@ -548,13 +608,14 @@ class IntegrationLab(Card):
         scan_y = None
         if 3.7 <= t < 5.3:
             scan_y = round(lerp(8, h - 3, (t - 3.7) / 1.4))
-        for name, (nx, ny, nw, nh) in self.nodes.items():
+        for name, (nx, ny, nw, nh) in self.map_nodes.items():
             bad = failed and name == 'STRIPE'
-            d.rectangle((nx, ny, nx + nw, ny + nh), fill=(24, 34, 38), outline=RED if bad else PHOS)
-            draw_text(scr, (nx + nw // 2 + 1, ny + 2), name, RED if bad else PHOS_HI, anchor='c')
-            if scan_y is not None and scan_y > ny + nh or t >= 5.3 and failed:
-                mark = 'X' if bad else '+'
-                draw_text(scr, (nx + nw + 2, ny - 1), mark, RED if bad else PHOS_HI)
+            checked = failed and (scan_y is not None and scan_y > ny + nh or t >= 5.3)
+            # A scanned node is marked by its own box (no loose glyphs beside it).
+            fill = (64, 22, 24) if bad and checked else (34, 54, 58) if checked else (24, 34, 38)
+            d.rectangle((nx, ny, nx + nw, ny + nh), fill=fill, outline=RED if bad else PHOS_HI if checked else PHOS)
+            draw_text(scr, (nx + nw // 2 + 1, ny + 2), name, WHITE if bad and checked else RED if bad else PHOS_HI,
+                      anchor='c')
         if scan_y is not None:
             d.line((1, scan_y, w - 2, scan_y), fill=PHOS_HI)
             d.line((1, scan_y - 1, w - 2, scan_y - 1), fill=PHOS_DIM)
@@ -568,11 +629,13 @@ class IntegrationLab(Card):
                 d.line((cx, cy, cx - cxs * 2, cy), fill=WHITE)
                 d.line((cx, cy, cx, cy - cys * 2), fill=WHITE)
             if t > 5.8:
-                gg = smooth((t - 5.8) / 0.6)
-                bx = round(lerp(sx - 4, w - 34, gg))
-                by = round(lerp(sy - 3, h - 10, gg))
-                d.rectangle((bx, by, bx + 31, by + 8), fill=(40, 22, 24), outline=RED)
-                draw_text(scr, (bx + 2, by + 2), 'CASE #1', WHITE)
+                # The case record prints along the bottom row, clear of the map.
+                word = 'CASE #1 PINNED'
+                full = text_width(word) + 4
+                grow = round(full * smooth((t - 5.8) / 0.4))
+                d.rectangle((2, h - 9, 2 + grow, h - 2), fill=(52, 20, 22), outline=RED)
+                if grow >= full:
+                    draw_text(scr, (4, h - 7), word, WHITE)
         return scr
 
     def scene(self, i, t):
@@ -597,8 +660,6 @@ class IntegrationLab(Card):
 
 class AppCard(Card):
     size = (240, 108)
-    k = 2
-    chips = False
 
 
 def screen_layer(box):
@@ -613,6 +674,8 @@ class CareerPilot(AppCard):
     number = '04'
     title = 'CAREERPILOT'
     stages = ('INTAKE', 'EVIDENCE', 'FIT', 'REVIEW')
+    nodes = ('RESUME', 'MATCH', 'FIT', 'YOU')
+    view = (19, 0)
     ticks = 100
     still_tick = 40
     MON = (97, 12, 147, 48)
@@ -658,7 +721,7 @@ class CareerPilot(AppCard):
         for k, sk in enumerate(skills):
             on = ph > 0.14 + k * 0.1
             y = 10 + k * 6
-            draw_text(scr, (3, y), sk, PHOS_HI if on else PHOS_DIM)
+            draw_text(scr, (3, y), sk, PHOS_HI if on else PHOS_MID)
             if on:
                 draw_text(scr, (w - 4, y), '+' if k < 2 else '?', PHOS_HI if k < 2 else RED, anchor='r')
         # Deterministic fit bar.
@@ -746,6 +809,8 @@ class PagePulse(AppCard):
     number = '05'
     title = 'PAGEPULSE'
     stages = ('SCAN', 'COMPARE', 'FILTER', 'ALERT')
+    nodes = ('FETCH', 'FACTS', 'DIFF', 'ALERT')
+    view = (19, 0)
     ticks = 100
     still_tick = 78
     SCREENS = {
@@ -771,7 +836,7 @@ class PagePulse(AppCard):
             self.layouts[name] = blocks
 
     def stage(self, t):
-        if t < 3.6:
+        if t < 3.6 or t >= 7.6:
             return 0
         if t < 4.6:
             return 1
@@ -817,8 +882,8 @@ class PagePulse(AppCard):
         alert = t >= 5.2 and t < 7.6
         draw_text(scr, (w // 2, 2), 'MIN GPA', PHOS, anchor='c')
         d.line((mid, 9, mid, h - 11), fill=PHOS_DIM)
-        draw_text(scr, (mid // 2 + 1, 9), 'BASE', PHOS_DIM, anchor='c')
-        draw_text(scr, (mid + mid // 2 + 1, 9), 'NOW', PHOS_DIM, anchor='c')
+        draw_text(scr, (mid // 2 + 1, 9), 'BASE', PHOS_MID, anchor='c')
+        draw_text(scr, (mid + mid // 2 + 1, 9), 'NOW', PHOS_MID, anchor='c')
         changed = 4.2 <= t < 7.6
         lx = mid // 2 + 1
         rx = mid + mid // 2 + 1
@@ -873,6 +938,9 @@ class StrikeCaller(AppCard):
     number = '06'
     title = 'STRIKECALLER'
     stages = ('GUARD', 'JAB', 'CROSS', 'KICK')
+    nodes = ('COMBO', 'RULES', 'PACE', 'VOICE')
+    view = (19, 0)
+    L, R = 23, 217
     ticks = 90            # 7.2 s
     still_tick = 40
     FLOOR = 102
@@ -934,6 +1002,17 @@ class StrikeCaller(AppCard):
             return (2 if sub < 0.5 else 1), round(x)
         return (1 if (int(t / 0.32) % 2 == 0) else 12), X0
 
+    def node(self, t, layout='pair'):
+        # Pick a curated combo, check it against the rules, then pace and voice each call.
+        for th, _, _ in self.hits:
+            if th - 0.36 <= t < th + 0.3:
+                return 3
+        if t < 0.8 or t >= 4.6:
+            return 0
+        if t < 1.36:
+            return 1
+        return 2
+
     def stage(self, t):
         if t < 1.6 or t >= 4.2:
             return 0
@@ -990,8 +1069,8 @@ class StrikeCaller(AppCard):
                 d.arc((152 - r, 13 - r, 152 + r, 13 + r), -50, 50, fill=PHOS_HI)
         # Round clock: counts the loop down to zero, so the restart reads as a new round.
         secs = max(0, 7 - int(t))
-        draw_text(img, (8, 6), f'R1 0:{secs:02d}', RED if secs == 0 else PHOS)
-        draw_text(img, (232, 6), '1-2-KICK', PHOS_DIM, anchor='r')
+        draw_text(img, (self.L, 6), f'R1 0:{secs:02d}', RED if secs == 0 else PHOS)
+        draw_text(img, (self.R, 6), '1-2-KICK', PHOS_MID, anchor='r')
         return img
 
 
@@ -1001,10 +1080,12 @@ class SystemDown(AppCard):
     number = '07'
     title = 'SYSTEM DOWN'
     stages = ('NORMAL', 'FAULT', 'TRIAGE', 'RECOVER')
+    nodes = ('EVENT', 'REDUCER', 'STATE')
+    view = (20, 0)
     ticks = 100
     still_tick = 46
     CRT = (100, 31, 143, 65)
-    FANS = ((28, 64), (212, 64))
+    FANS = ((29, 64), (212, 64))
     RX, RY = 9, 12
 
     def __init__(self):
@@ -1077,6 +1158,13 @@ class SystemDown(AppCard):
             return 2
         return 3
 
+    def node(self, t, layout='pair'):
+        # An incident event is dispatched, the single reducer resolves it, state settles.
+        return {0: 2, 1: 0, 2: 1, 3: 2}[self.stage(t)]
+
+    def alarm(self, t):
+        return 1.6 <= t < 3.2
+
     def dashboard(self, i, t):
         scr, d = screen_layer(self.CRT)
         w, h = scr.size
@@ -1124,9 +1212,9 @@ def main(argv):
     OUT.mkdir(parents=True, exist_ok=True)
     for name in names:
         card = CARDS[name]()
-        path, n, total = card.render()
-        print(f'{path.relative_to(OUT.parent.parent)}: {n} frames, {total / 1000:.2f} s, '
-              f'{path.stat().st_size:,} B')
+        for path, n, total in card.render():
+            print(f'{path.relative_to(OUT.parent.parent)}: {n} frames, {total / 1000:.2f} s, '
+                  f'{path.stat().st_size:,} B')
 
 
 if __name__ == '__main__':

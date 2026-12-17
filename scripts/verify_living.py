@@ -63,9 +63,22 @@ for link in ('https://www.linkedin.com/in/manpreet-singh-1018b3299/', 'mailto:ma
     assert link in readme, link
 for pattern in (r'<script\b', r'\sstyle\s*=', r'data:image', r'<details'):
     assert not re.search(pattern, readme, re.I), pattern
-# Technical content lives in text, not only in images.
-for phrase in ('available_at <= as_of', 'Engineering decision', 'Stack:', 'never submits'):
+# Technical content lives in selectable text, not only in images: every project has a
+# numbered block with its repository link, a description and at least one evidence/demo link.
+for phrase in ('available_at <= as_of', 'never submits', 'not investment advice', 'no model results published'):
     assert phrase in readme, phrase
+blocks = re.findall(r'^\*\*0([1-7]) · \[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\*\* — .+?(?=\n\n)',
+                    readme, re.M | re.S)
+assert [n for n, _ in blocks] == list('1234567'), blocks
+for n, _ in blocks:
+    body = re.search(rf'^\*\*0{n} · .+?(?=\n\n)', readme, re.M | re.S).group(0)
+    assert body.count('<br>') == 2 and body.count('](') >= 3, f'project 0{n} block incomplete'
+# Bento rows: three paragraphs of two 404-pixel cards (808 px plus a space fits the 831-px column).
+rows = [p for p in re.findall(r'<p align="center">(.*?)</p>', readme, re.S) if p.count('<picture>') == 2]
+assert len(rows) == 3 and all(r.count('width="404"') == 2 for r in rows), 'paired rows'
+assert max(int(v) for v in re.findall(r'width="(\d+)"', readme)) <= 810, 'image wider than the column'
+for wide in ('equitytrace', 'loadout', 'footer'):
+    assert re.search(rf'max-width: 600px\)" srcset="\./assets/arcade/(?:ui/)?{wide}-mobile', readme), wide
 
 
 def frames(path):
@@ -94,13 +107,14 @@ for f in heroes:
     assert 11_000 <= total <= 13_000, f'{f} loop length {total} ms'
 
 # --- Arcade cards and chrome: animated, distinct, seamless, sized, with matching stills.
-CARDS = {'equitytrace': (810, 396), 'react': (810, 396), 'integrationlab': (810, 396),
-         'careerpilot': (480, 240), 'pagepulse': (480, 240), 'strikecaller': (480, 240),
-         'system-down': (480, 240)}
-UI = {'ui/loadout-desktop': (810, 300), 'ui/loadout-mobile': (360, 344), 'ui/footer-desktop': (810, 90),
-      'ui/footer-mobile': (360, 68)}
+CARDS = {'equitytrace': (810, 468), 'react': (404, 272), 'integrationlab': (404, 272),
+         'careerpilot': (404, 272), 'pagepulse': (404, 272), 'strikecaller': (404, 272),
+         'system-down': (404, 272)}
+MOBILE = {'equitytrace-mobile': (404, 272)}
+UI = {'ui/loadout-desktop': (810, 267), 'ui/loadout-mobile': (292, 252), 'ui/footer-desktop': (810, 216),
+      'ui/footer-mobile': (292, 144)}
 report = []
-for name, size in {**CARDS, **UI}.items():
+for name, size in {**CARDS, **MOBILE, **UI}.items():
     path = root / 'assets/arcade' / f'{name}.webp'
     fr, total = frames(path)
     assert fr[0].size == size, (name, fr[0].size)
@@ -118,7 +132,7 @@ for name, size in {**CARDS, **UI}.items():
     jump = seam(fr[-1], fr[0])
     worst = max(seam(fr[k], fr[k + 1]) for k in range(len(fr) - 1))
     assert jump <= max(0.04, worst * 1.05), f'{name} loop seam {jump:.3f} (largest step {worst:.3f})'
-    if name in CARDS:
+    if name in CARDS or name in MOBILE:
         assert 6_000 <= total <= 8_500, f'{name} loop length {total} ms'
         assert path.stat().st_size < 260_000, f'{name} too large'
     still = Image.open(path.with_name(path.stem + '-static.webp'))
@@ -128,7 +142,7 @@ for name, size in {**CARDS, **UI}.items():
 desktop = ['assets/living/hero-desktop-dark.webp'] + [f'assets/arcade/{n}.webp' for n in CARDS] + [
     'assets/arcade/ui/loadout-desktop.webp', 'assets/arcade/ui/footer-desktop.webp', 'assets/arcade/ui/divider.webp']
 payload = sum((root / p).stat().st_size for p in desktop)
-assert payload < 1_600_000, f'desktop payload {payload}'
+assert payload < 1_500_000, f'desktop payload {payload}'
 print(f'PASS: hero preserved ({len(HERO_SHA256)} files + markup); {len(refs)} image references; '
       f'{len(pictures)} pictures with reduced-motion stills first; seven project destinations; '
       f'{len(report)} animated arcade assets seamless and within budget; desktop payload {payload:,} B')

@@ -17,14 +17,15 @@ OUT = ROOT / 'assets/arcade'
 INK = (11, 13, 16)          # outer rim / deepest shadow
 GRAPHITE = (27, 31, 36)     # HUD panel
 STEEL = (58, 64, 72)        # panel highlight
-PEWTER = (112, 120, 130)    # inactive labels
+PEWTER = (128, 136, 146)    # inactive labels
 SILVER = (196, 202, 208)    # primary lettering
 WHITE = (238, 241, 242)     # stamps / highlights
 RED = (212, 56, 50)         # signal red (matches the artwork's LEDs)
 RED_DARK = (118, 28, 30)
 GLASS = (20, 30, 34)        # CRT interior base
 PHOS = (172, 192, 196)      # CRT phosphor
-PHOS_DIM = (76, 98, 104)
+PHOS_DIM = (76, 98, 104)     # strokes and frames only, never lettering
+PHOS_MID = (128, 152, 156)    # secondary lettering on glass
 PHOS_HI = (226, 238, 236)
 
 # ------------------------------------------------------------------- faces
@@ -276,46 +277,99 @@ def red_mask(img, excess=25):
 
 # --------------------------------------------------------------- card chrome
 HUD_H = 12
+RAIL_BG = (17, 19, 23)
+RAIL_LINE = (40, 44, 51)
 
 
-def compose(scene, number, title, stages, active, blink=True, tick=0, chips=True):
-    """Wrap a native scene in the shared cabinet bezel and HUD marquee."""
+def hud(w, number, title, n_stages, active, tick=0):
+    """Marquee bar: red number plate, display-face title, stage pips."""
+    bar = Image.new('RGB', (w, HUD_H), GRAPHITE)
+    d = ImageDraw.Draw(bar)
+    d.line((0, 0, w, 0), fill=INK)
+    d.line((0, 1, w, 1), fill=STEEL)
+    d.rectangle((2, 3, 14, 10), fill=RED)
+    draw_text(bar, (8, 4), number, WHITE, anchor='c')
+    draw_text(bar, (18, 3), title, SILVER, face=BIG, shadow=INK)
+    px0 = w - 4 - n_stages * 4 + 1
+    for i in range(n_stages):
+        fill = RED if i == active else (STEEL if i > active else PEWTER)
+        d.rectangle((px0 + i * 4, 5, px0 + i * 4 + 2, 7), fill=fill)
+    return bar
+
+
+def rail(w, nodes, active, since=1.0, notes=None, tick=0, alarm=False):
+    """Architecture rail: display-face nodes joined by chevrons.
+
+    `active` lights one node; `since` (seconds since it lit) drives a packet that
+    runs along the connector from the previous node. `notes` adds a compact-face
+    caption under each node. `alarm` blinks the active node instead of filling it.
+    """
+    h = 16 + (8 if notes else 0)
+    img = Image.new('RGB', (w, h), RAIL_BG)
+    d = ImageDraw.Draw(img)
+    d.line((0, 0, w, 0), fill=RAIL_LINE)
+    tws = [text_width(n, BIG) for n in nodes]
+    pad = 3
+    boxes = [tw + 2 * pad for tw in tws]
+    margin = 4
+    gap = (w - 2 * margin - sum(boxes)) / max(1, len(nodes) - 1)
+    if gap < 9:
+        pad = 2
+        boxes = [tw + 2 * pad for tw in tws]
+        gap = (w - 2 * margin - sum(boxes)) / max(1, len(nodes) - 1)
+    assert gap >= 7, (nodes, gap)
+    xs, x = [], float(margin)
+    for bw in boxes:
+        xs.append(round(x))
+        x += bw + gap
+    y0, y1 = 3, 13
+    cy = 8
+    # Connectors with a chevron in the middle of each gap.
+    for k in range(len(nodes) - 1):
+        a, b = xs[k] + boxes[k], xs[k + 1] - 1
+        lit = k < active
+        col = PEWTER if lit else STEEL
+        for xx in range(a + 1, b):
+            if lit or xx % 2 == 0:
+                d.point((xx, cy), fill=col)
+        mx = (a + b) // 2
+        for j in range(3):
+            d.point((mx - 1 + j, cy - 2 + j), fill=SILVER if lit else PEWTER)
+            d.point((mx - 1 + j, cy + 2 - j), fill=SILVER if lit else PEWTER)
+    # Packet travelling into the active node.
+    if active > 0 and since < 0.32:
+        a, b = xs[active - 1] + boxes[active - 1], xs[active] - 1
+        px = round(a + (b - a) * clamp(since / 0.32))
+        d.rectangle((px - 1, cy - 1, px, cy), fill=WHITE)
+    for k, (label, bx, bw) in enumerate(zip(nodes, xs, boxes)):
+        on = k == active
+        if on and not (alarm and (tick // 3) % 2):
+            d.rectangle((bx, y0, bx + bw - 1, y1), fill=RED, outline=RED)
+            draw_text(img, (bx + pad, y0 + 2), label, WHITE, face=BIG)
+        elif on:
+            d.rectangle((bx, y0, bx + bw - 1, y1), fill=(52, 20, 22), outline=RED)
+            draw_text(img, (bx + pad, y0 + 2), label, RED, face=BIG)
+        else:
+            done = k < active
+            d.rectangle((bx, y0, bx + bw - 1, y1), fill=(26, 29, 34), outline=STEEL if done else (44, 48, 55))
+            draw_text(img, (bx + pad, y0 + 2), label, SILVER if done else PEWTER, face=BIG)
+        if notes and notes[k]:
+            nw = text_width(notes[k])
+            nx = min(max(2, bx + bw // 2 - nw // 2), w - 2 - nw)
+            draw_text(img, (nx, 17), notes[k], RED if on else PEWTER)
+    return img
+
+
+def compose(scene, number, title, n_stages, active, nodes, node, since, notes=None, tick=0, alarm=False):
+    """Stack scene, marquee and architecture rail into one card, framed by an ink rim."""
     w, h = scene.size
-    card = Image.new('RGB', (w, h + HUD_H), GRAPHITE)
+    bar = hud(w, number, title, n_stages, active, tick)
+    rl = rail(w, nodes, node, since, notes, tick, alarm)
+    card = Image.new('RGB', (w, h + HUD_H + rl.height), GRAPHITE)
     card.paste(scene, (0, 0))
-    d = ImageDraw.Draw(card)
-    y0 = h
-    d.line((0, y0, w, y0), fill=INK)
-    d.line((0, y0 + 1, w, y0 + 1), fill=STEEL)
-    # Stage number plate.
-    d.rectangle((2, y0 + 3, 14, y0 + 10), fill=RED)
-    draw_text(card, (8, y0 + 4), number, WHITE, anchor='c')
-    x = 18
-    x += draw_text(card, (x, y0 + 3), title, SILVER, face=BIG, shadow=INK)
-    if chips:
-        labels = [s for s in stages]
-        widths = [text_width(s) for s in labels]
-        total = sum(widths) + 7 * (len(labels) - 1)
-        cx = w - 4 - total
-        for i, (s, sw) in enumerate(zip(labels, widths)):
-            on = i == active
-            col = WHITE if on else PEWTER
-            draw_text(card, (cx, y0 + 4), s, col)
-            if on:
-                d.line((cx, y0 + 10, cx + sw - 1, y0 + 10), fill=RED)
-            if i < len(labels) - 1:
-                d.point((cx + sw + 3, y0 + 6), fill=STEEL)
-            cx += sw + 7
-    else:
-        label = stages[active]
-        pips = len(stages)
-        px0 = w - 4 - pips * 4 + 1
-        for i in range(pips):
-            fill = RED if i == active else (STEEL if i > active else PEWTER)
-            d.rectangle((px0 + i * 4, y0 + 5, px0 + i * 4 + 2, y0 + 7), fill=fill)
-        draw_text(card, (px0 - 5, y0 + 4), label, WHITE, anchor='r')
-    # Bezel: one-pixel ink rim with a steel inner line on the scene edge.
-    d.rectangle((0, 0, w - 1, h + HUD_H - 1), outline=INK)
+    card.paste(bar, (0, h))
+    card.paste(rl, (0, h + HUD_H))
+    ImageDraw.Draw(card).rectangle((0, 0, w - 1, card.height - 1), outline=INK)
     return card
 
 
