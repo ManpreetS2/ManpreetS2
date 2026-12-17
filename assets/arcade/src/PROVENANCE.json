@@ -1,0 +1,286 @@
+{
+  "equitytrace.webp": {
+    "source": "equitytrace/workstation-background.jpg",
+    "sha256": "6c3502ac98132124d3e0b1d778b758fe4a2bf75c999f568205c74885f5c1d218",
+    "size": [
+      2880,
+      1440
+    ]
+  },
+  "react.webp": {
+    "source": "react/lunar-environment.jpg",
+    "sha256": "8bb8518e614487253deeb7ac8f9cdda631c690dd5716417c5b98a1942f5e8aea",
+    "size": [
+      2880,
+      1440
+    ]
+  },
+  "integrationlab.webp": {
+    "source": "integrationlab/network-control-center.jpg",
+    "sha256": "3429fafbf3c02ad2ca2be25e44bc3a6a13af3d16401cdf38b8389743b05af662",
+    "size": [
+      2880,
+      1440
+    ]
+  },
+  "careerpilot.webp": {
+    "source": "careerpilot/conveyor-background-clean.webp",
+    "sha256": "78db1f3f5384e7e87e8a7902ccbf50e46074166e2024f90930f9d241d6ad1e84",
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  "pagepulse.webp": {
+    "source": "pagepulse/crt-monitoring-wall.jpg",
+    "sha256": "0b1d8fe81f926a3d04403c39b5ed83d230d96e9cf4c486ce898ddb0f9dfc1c7e",
+    "size": [
+      2880,
+      1440
+    ]
+  },
+  "strikecaller.webp": {
+    "source": "strikecaller/training-bay-empty.webp",
+    "sha256": "e317dc3fef49be3f38f7508475928ec1a3bb60b1a0a98125277be1b358ac5c2a",
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  "systemdown.webp": {
+    "source": "system-down-simulator/server-room-background.webp",
+    "sha256": "19951846aae2c6b6ad26fd12563c603679c10b277dad2ac8c714ed5c55c49cf4",
+    "size": [
+      2048,
+      1024
+    ]
+  },
+  "lander01.webp": {
+    "source": "react/lunar-lander-sprite.png",
+    "sha256": "eca5dfd95585911c8d36b06e25a00a419905d33e951ab2c7563af59ad700251c",
+    "cell": 1,
+    "alpha_bounds_source": [
+      192,
+      272,
+      1856,
+      1792
+    ],
+    "scale": 0.11719
+  },
+  "documents01.webp": {
+    "source": "careerpilot/document-spritesheet-2x2.webp",
+    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "cell": 1,
+    "alpha_bounds_source": [
+      104,
+      216,
+      920,
+      832
+    ],
+    "scale": 0.11719
+  },
+  "documents02.webp": {
+    "source": "careerpilot/document-spritesheet-2x2.webp",
+    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "cell": 2,
+    "alpha_bounds_source": [
+      120,
+      240,
+      896,
+      848
+    ],
+    "scale": 0.11719
+  },
+  "documents03.webp": {
+    "source": "careerpilot/document-spritesheet-2x2.webp",
+    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "cell": 3,
+    "alpha_bounds_source": [
+      104,
+      216,
+      920,
+      832
+    ],
+    "scale": 0.11719
+  },
+  "documents04.webp": {
+    "source": "careerpilot/document-spritesheet-2x2.webp",
+    "sha256": "8005d118b3e392d64356f78e1460688da13d61ed78de095f96f48f1546cfcd2f",
+    "cell": 4,
+    "alpha_bounds_source": [
+      120,
+      192,
+      896,
+      856
+    ],
+    "scale": 0.11719
+  },
+  "fighter01.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 1,
+    "alpha_bounds_source": [
+      118,
+      46,
+      443,
+      563
+    ],
+    "scale": 0.41096
+  },
+  "fighter02.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 2,
+    "alpha_bounds_source": [
+      117,
+      61,
+      448,
+      556
+    ],
+    "scale": 0.41096
+  },
+  "fighter03.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 3,
+    "alpha_bounds_source": [
+      107,
+      47,
+      509,
+      563
+    ],
+    "scale": 0.41096
+  },
+  "fighter04.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 4,
+    "alpha_bounds_source": [
+      118,
+      46,
+      445,
+      563
+    ],
+    "scale": 0.41096
+  },
+  "fighter05.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 5,
+    "alpha_bounds_source": [
+      98,
+      56,
+      505,
+      556
+    ],
+    "scale": 0.41096
+  },
+  "fighter06.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 6,
+    "alpha_bounds_source": [
+      119,
+      47,
+      444,
+      561
+    ],
+    "scale": 0.41096
+  },
+  "fighter07.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 7,
+    "alpha_bounds_source": [
+      107,
+      56,
+      505,
+      556
+    ],
+    "scale": 0.41096
+  },
+  "fighter08.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 8,
+    "alpha_bounds_source": [
+      118,
+      46,
+      444,
+      561
+    ],
+    "scale": 0.41096
+  },
+  "fighter09.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 9,
+    "alpha_bounds_source": [
+      131,
+      42,
+      425,
+      561
+    ],
+    "scale": 0.41096
+  },
+  "fighter10.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 10,
+    "alpha_bounds_source": [
+      65,
+      56,
+      542,
+      561
+    ],
+    "scale": 0.41096
+  },
+  "fighter11.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 11,
+    "alpha_bounds_source": [
+      113,
+      47,
+      472,
+      561
+    ],
+    "scale": 0.41096
+  },
+  "fighter12.webp": {
+    "source": "strikecaller/fighter-spritesheet-4x3.png",
+    "sha256": "8bc1971c39965c93602fdb035e1b3a0ed48b2babf01c4333451ad5eea8311081",
+    "cell": 12,
+    "alpha_bounds_source": [
+      119,
+      46,
+      444,
+      562
+    ],
+    "scale": 0.41096
+  },
+  "bag01.webp": {
+    "source": "strikecaller/punching-bag-sprite.webp",
+    "sha256": "718e897be1cff2eefa22bf5c1d4fd3a874f835c5608d56a320cbe7b851668fd7",
+    "cell": 1,
+    "alpha_bounds_source": [
+      552,
+      129,
+      984,
+      1956
+    ],
+    "scale": 0.15625
+  },
+  "fan01.webp": {
+    "source": "system-down-simulator/cooling-fan-spritesheet-2x2.webp",
+    "sha256": "52d4db42af64c93f662c7acae40fc9d66ebf9c3fb0299c59f60efe8ce67756d4",
+    "cell": 1,
+    "alpha_bounds_source": [
+      96,
+      88,
+      928,
+      936
+    ],
+    "scale": 0.15625
+  }
+}
