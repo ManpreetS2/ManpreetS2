@@ -259,7 +259,7 @@ def rounded_mask(size, box, radius):
     return m
 
 
-def clean_screen(img, mask, base=GLASS, keep=0.55):
+def clean_screen(img, mask, base=GLASS, keep=0.55, red_cap='gb'):
     """Wipe baked screen graphics but keep the glass shading of the original.
 
     The screen area is median-filtered (which removes one-pixel chart strokes),
@@ -270,7 +270,14 @@ def clean_screen(img, mask, base=GLASS, keep=0.55):
     # Baked red highlight boxes are content, not glass: drop red to the glass's own level.
     from PIL import ImageChops
     r, g, b = soft.split()
-    soft = Image.merge('RGB', (ImageChops.darker(r, ImageChops.lighter(g, b)), g, b))
+    # red_cap='g' ties red to green in the glass's own ratio, which also removes the
+    # warm and magenta casts baked content leaves on cyan glass.
+    if red_cap == 'g':
+        ratio = base[0] / max(1, base[1])
+        cap = g.point(lambda v: round(v * ratio))
+    else:
+        cap = ImageChops.lighter(g, b)
+    soft = Image.merge('RGB', (ImageChops.darker(r, cap), g, b))
     tint = Image.new('RGB', img.size, base)
     glass = Image.blend(tint, soft, keep)
     lines = Image.new('L', img.size, 0)
@@ -373,6 +380,7 @@ def red_mask(img, excess=25):
 HUD_H = 12
 RAIL_BG = (17, 19, 23)
 RAIL_LINE = (40, 44, 51)
+RAIL_NEXT = (158, 165, 174)  # upcoming rail steps: readable (6.6:1), still below done silver
 
 
 def tinted(base, theme, amount=0.08):
@@ -455,12 +463,12 @@ def rail(w, nodes, active, since=1.0, notes=None, tick=0, alarm=False, theme=Non
             draw_text(img, (bx + pad, y0 + 2), label, RED, face=BIG)
         else:
             done = k < active
-            d.rectangle((bx, y0, bx + bw - 1, y1), fill=(26, 29, 34), outline=STEEL if done else (44, 48, 55))
-            draw_text(img, (bx + pad, y0 + 2), label, SILVER if done else PEWTER, face=BIG)
+            d.rectangle((bx, y0, bx + bw - 1, y1), fill=(26, 29, 34), outline=STEEL if done else (52, 57, 65))
+            draw_text(img, (bx + pad, y0 + 2), label, SILVER if done else RAIL_NEXT, face=BIG)
         if notes and notes[k]:
             nw = text_width(notes[k])
             nx = min(max(2, bx + bw // 2 - nw // 2), w - 2 - nw)
-            draw_text(img, (nx, 17), notes[k], on_text if on else PEWTER)
+            draw_text(img, (nx, 17), notes[k], on_text if on else RAIL_NEXT)
     return img
 
 
@@ -481,7 +489,7 @@ def compose(scene, number, title, n_stages, active, nodes, node, since, notes=No
 # ------------------------------------------------------------------- output
 def theme_colours(theme):
     """Exact colours a card draws with, reserved so quantisation never shifts them."""
-    fixed = [INK, WHITE, SILVER, PEWTER, STEEL, RED, RED_DARK]
+    fixed = [INK, WHITE, SILVER, PEWTER, STEEL, RED, RED_DARK, RAIL_NEXT]
     if theme is None:
         return fixed
     keys = ('accent', 'accent_hi', 'second', 'second_dark', 'glass', 'dim', 'mid', 'phos', 'hi', 'lamp')

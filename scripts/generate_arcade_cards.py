@@ -308,17 +308,33 @@ class EquityTrace(Card):
         w, h = x1 - x0 + 1, y1 - y0 + 1
         scr = Image.new('RGBA', (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(scr)
-        draw_text(scr, (3, 2), 'RANK', self.th.phos)
-        swap = smooth((t - 3.9) / 0.7)
-        for k, name in enumerate(self.ranks_after):
-            before = self.ranks_before.index(name)
-            y = round(lerp(9 + before * 5, 9 + k * 5, swap))
-            top = k < 2 and swap > 0.99
+        draw_text(scr, (3, 1), 'RANK', self.th.phos)
+        # Re-ranking clears the old list, then prints the new order top-down, so
+        # letters never slide through each other. Rows print after the CRTs boot and
+        # clear before they power down, which keeps the loop seam clean.
+        old = [0.6, 0.55, 0.5, 0.45]
+        new = [0.92, 0.81, 0.66, 0.52]
+        for k in range(4):
+            y = 7 + k * 6                      # 5-px glyphs on a 6-px pitch
+            if t < 0.1 + 0.08 * k or t >= 7.5 + 0.08 * k:
+                continue
+            if t < 4.2:
+                name = self.ranks_before[k]
+                grow = 1 - smooth((t - 3.9) / 0.3) if t >= 3.9 else 1.0
+                score, top = old[k] * grow, False
+            else:
+                start = 4.2 + 0.1 * k
+                if t < start:
+                    continue
+                name = self.ranks_after[k]
+                grow = smooth((t - start) / 0.3)
+                score, top = new[k] * grow, k < 2 and grow > 0.99
             if top:
-                d.rectangle((2, y - 1, w - 3, y + 4), fill=self.th.fill)
+                d.rectangle((2, y, w - 3, y + 4), fill=self.th.fill)
             draw_text(scr, (3, y), name, self.th.hi if top else self.th.phos)
-            score = [0.92, 0.81, 0.66, 0.52][k] if swap > 0.5 else [0.6, 0.55, 0.5, 0.45][before]
-            d.rectangle((10, y + 1, 10 + round(26 * score), y + 3), fill=self.th.accent_hi if top else self.th.dim)
+            if score > 0.02:
+                d.rectangle((10, y + 1, 10 + round(26 * score), y + 3),
+                            fill=self.th.accent_hi if top else self.th.dim)
         return scr
 
     def scene(self, i, t):
@@ -739,8 +755,9 @@ class CareerPilot(AppCard):
         # Deterministic fit bar.
         if ph > 0.72:
             blink = (i // 3) % 2 == 0
-            d.rectangle((2, 27, w - 3, 34), fill=self.th.accent if blink else self.th.second_dark)
-            draw_text(scr, (w // 2, 29), 'APPROVE?', WHITE, anchor='c')
+            # One clear row under REACT, inset from the rounded glass corners.
+            d.rectangle((3, 28, w - 4, 35), fill=self.th.accent if blink else self.th.second_dark)
+            draw_text(scr, (w // 2, 30), 'APPROVE?', WHITE, anchor='c')
         else:
             draw_text(scr, (3, 28), 'FIT', self.th.phos)
             d.rectangle((17, 29, w - 4, 31), outline=self.th.dim)
@@ -836,7 +853,7 @@ class PagePulse(AppCard):
     def __init__(self):
         self.bg = load_background('pagepulse', (0, 24, 960, 456), self.size)
         for box in self.SCREENS.values():
-            clean_screen(self.bg, rounded_mask(self.size, box, 4), self.th.glass)
+            clean_screen(self.bg, rounded_mask(self.size, box, 4), self.th.glass, keep=0.4, red_cap='g')
         rnd = random.Random(5)
         self.layouts = {}
         for name in self.SCREENS:
@@ -1085,8 +1102,9 @@ class StrikeCaller(AppCard):
             draw_text(img, (120, 8), label, SILVER, face=BIG, anchor='c')
         # Sound waves beside the call while it is spoken.
         if call:
+            # Inside the panel, clear of its outline and of the widest call (CROSS!).
             for r in (2, 4):
-                d.arc((152 - r, 13 - r, 152 + r, 13 + r), -50, 50, fill=self.th.hi)
+                d.arc((145 - r, 13 - r, 145 + r, 13 + r), -50, 50, fill=self.th.hi)
         # Round clock: counts the loop down to zero, so the restart reads as a new round.
         secs = max(0, 7 - int(t))
         draw_text(img, (self.L, 6), f'R1 0:{secs:02d}', self.th.accent_hi if secs == 0 else self.th.phos)
@@ -1253,18 +1271,19 @@ class SystemDown(AppCard):
         head = {0: 'ALL OK', 1: 'SEV1', 2: 'TRIAGE', 3: 'RECOVER'}[st]
         col = RED if st == 1 and (i // 3) % 2 == 0 else self.th.hi
         draw_text(scr, (3, 2), head, col)
-        draw_text(scr, (3, 9), 'TEMP', self.th.phos)
-        d.rectangle((23, 10, w - 4, 12), outline=self.th.dim)
-        d.rectangle((23, 10, 23 + round((w - 27) * temp), 12), fill=RED if temp > 0.6 else self.th.hi)
+        # Rows on an even 6-px pitch; the FAILOVER plate keeps a clear row above and below.
+        draw_text(scr, (3, 8), 'TEMP', self.th.phos)
+        d.rectangle((23, 9, w - 4, 11), outline=self.th.dim)
+        d.rectangle((23, 9, 23 + round((w - 27) * temp), 11), fill=RED if temp > 0.6 else self.th.hi)
         if 1.8 <= t < 7.2:
             word = 'FAN STOP' if t < 5.2 else 'RESTART' if t < 6.4 else 'FAN OK'
-            draw_text(scr, (3, 16), word, RED if t < 5.2 else self.th.hi)
+            draw_text(scr, (3, 14), word, RED if t < 5.2 else self.th.hi)
         if 3.2 <= t < 7.2:
             word = 'LOGS ?' if t < 3.7 else 'METRICS ?' if t < 4.2 else 'EVIDENCE'
-            draw_text(scr, (3, 22), word, self.th.hi if t >= 4.2 else self.th.phos)
+            draw_text(scr, (3, 20), word, self.th.hi if t >= 4.2 else self.th.phos)
             if t > 4.4:
-                d.rectangle((2, 28, w - 3, 34), fill=self.th.fill)
-                draw_text(scr, (w // 2, 29), 'FAILOVER', WHITE, anchor='c')
+                d.rectangle((2, 26, w - 3, 32), fill=self.th.fill)
+                draw_text(scr, (w // 2, 27), 'FAILOVER', WHITE, anchor='c')
         return scr
 
     def scene(self, i, t):

@@ -266,6 +266,10 @@ def tail_mask(spr):
 SHUTTER = [(74, 80, 88), (56, 61, 68), (38, 42, 48)]
 
 
+# Lighter arcade red for the save line: about 7:1 on its pad, where signal red is under 4:1.
+SAVE_RED = (255, 118, 102)
+
+
 def closing(mobile):
     W, H = (146, 72) if mobile else (270, 72)
     k = 2 if mobile else 3
@@ -372,15 +376,16 @@ def closing(mobile):
                 on = (i // 4) % 2 == 0 or t > 9.6
                 lw = text_width(line2)
                 lx = (W - lw) // 2 + 3
-                d.rectangle((lx - 9, y + 1, lx + lw + 2, y + 9), fill=(20, 22, 26))
+                d.rectangle((lx - 9, y + 1, lx + lw + 2, y + 9), fill=(12, 13, 16), outline=RED_DARK)
                 if on:
-                    draw_text(img, (lx, y + 3), line2, RED)
+                    draw_text(img, (lx, y + 3), line2, SAVE_RED)
                 # Save lamp.
                 d.rectangle((lx - 6, y + 4, lx - 4, y + 6), fill=RED if (i // 3) % 2 else RED_DARK)
         d.rectangle((0, 0, W - 1, H - 1), outline=INK)
         frames.append(enlarge(img, k))
     name = 'footer-mobile' if mobile else 'footer-desktop'
-    write_frames(frames, UI / f'{name}.webp', colors=96, still_index=128, still_path=UI / f'{name}-static.webp')
+    write_frames(frames, UI / f'{name}.webp', colors=96, still_index=128, still_path=UI / f'{name}-static.webp',
+                 reserve=[RED, RED_DARK, SAVE_RED, SILVER])
 
 
 def divider():
@@ -395,6 +400,19 @@ def divider():
     d.rectangle((w - 12, 2, w - 4, 3), fill=PHOS_DIM)
     im.resize((w * 3, h * 3), Image.Resampling.NEAREST).save(UI / 'divider.webp', 'WEBP', lossless=True,
                                                              quality=100, method=6)
+
+
+def heading_plates():
+    """Number plates for the README project headings, drawn like the cards' marquee plates.
+
+    Each is the 13x8 plate from the card's HUD, in the same project colour, at the
+    pair cards' 2x scale, so a heading and its artwork carry the same mark.
+    """
+    for n, col in enumerate(PLATE, 1):
+        im = Image.new('RGB', (13, 8), col)
+        ImageDraw.Draw(im).rectangle((0, 0, 12, 7), outline=mix(col, WHITE, 0.35))
+        draw_text(im, (6, 1), f'{n:02d}', WHITE, anchor='c')
+        enlarge(im, 2).save(UI / f'plate-{n:02d}.webp', 'WEBP', lossless=True, quality=100, method=6)
 
 
 def write_frames(frames, path, colors, still_index, still_path, reserve=()):
@@ -417,7 +435,7 @@ def write_frames(frames, path, colors, still_index, still_path, reserve=()):
 
 def main(argv):
     UI.mkdir(parents=True, exist_ok=True)
-    parts = argv or ['loadout', 'footer', 'divider']
+    parts = argv or ['loadout', 'footer', 'divider', 'plates']
     for mobile in (False, True):
         if 'loadout' in parts:
             inventory(mobile)
@@ -425,6 +443,8 @@ def main(argv):
             closing(mobile)
     if 'divider' in parts:
         divider()
+    if 'plates' in parts:
+        heading_plates()
     for p in sorted(UI.glob('*.webp')):
         print(f'{p.relative_to(ROOT)}: {p.stat().st_size:,} B')
 

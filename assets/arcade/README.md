@@ -19,7 +19,9 @@ python3 scripts/generate_arcade_chrome.py     # inventory, closing scene, divide
   - the marquee and the rail;
   - the WebP writer.
 
-  Secondary lettering on screens uses `PHOS_MID` for contrast. `PHOS_DIM` is reserved for strokes.
+  Secondary lettering on screens uses `PHOS_MID` for contrast. `PHOS_DIM` is reserved for strokes. Rows of 5-pixel lettering sit on at least a 6-pixel pitch, so no two lines touch.
+- **Rails.** The lit step is filled in the project colour with white lettering. Completed steps are silver. Upcoming steps use `RAIL_NEXT`, a lighter pewter at about 6.6:1 on the rail, so they stay readable without competing with the lit step.
+- **Heading plates.** `ui/plate-01.webp` to `plate-07.webp` are the 13 × 8 marquee plates from the cards, in each project's colour, at the pair cards' 2× scale. The README puts each plate in front of its project heading, so text and artwork carry the same mark on desktop and when the pairs stack on mobile.
 - **Colour identity.** Each project has its own environment and a matching theme in `arcade_kit.THEMES`:
 
   | Card | Environment | Theme |
@@ -47,7 +49,7 @@ python3 scripts/generate_arcade_chrome.py     # inventory, closing scene, divide
 
 | Card | Motion | Rail |
 | --- | --- | --- |
-| 01 EquityTrace | A filing feed scrolls and the tape reels turn. A bronze as-of line sweeps the emerald chart and reveals each fact only once its availability time has passed. Facts whose period has ended but that are not yet public stay hollow. Factor bars grow, the ranking reorders, and a backtest curve draws gains in pale green and losses in red. | SEC › DUCKDB › AS-OF › BACKTEST |
+| 01 EquityTrace | A filing feed scrolls and the tape reels turn. A bronze as-of line sweeps the emerald chart and reveals each fact only once its availability time has passed. Facts whose period has ended but that are not yet public stay hollow. Factor bars grow. The ranking monitor drains its old order and prints the new one top-down, so letters never cross. Then a backtest curve draws gains in pale green and losses in red. | SEC › DUCKDB › AS-OF › BACKTEST |
 | 02 R.E.A.C.T. | The lander descends under main-engine thrust, tilts, and fires side thrusters against the tilt. It lands on the pad, kicking up dust and lighting the pad beacons, and the flight is logged. The flight is then rewound as a replay. | LLM › SIM › SQLITE › REPLAY |
 | 03 IntegrationLab | Packets flow between GitHub, Stripe, the API, the database and the SDK. A Failure Lab run breaks the Stripe link and the beacons flash. A diagnostic scan shades each node as it passes (the failed one red), and brackets capture the failed link. A case record prints along the bottom row, then a refresh sweep restores the live map. | STRIPE › VERIFY › DB › CASE |
 | 04 CareerPilot | Résumés and a folder leave the feeder on the moving belt. Each passes behind the scanner upright and through its violet beam, then drops off at the trays. The monitor lists evidence, fills a fit bar and asks for human approval. | RESUME › MATCH › FIT › YOU |
@@ -63,7 +65,7 @@ Every number, chart, label and timer on these screens is a staged illustration. 
 - **Closing scene.** This reuses the hero's `burnout/car.webp` and `burnout/garage.webp` on a 270 × 72 grid (146 × 72 on mobile):
   1. The parked BMW starts and drives off to the far end of the garage, its tail-lights reflecting on the floor.
   2. The bays go dark, nearest first.
-  3. A shutter rolls down and is stamped `SEE YOU AT THE NEXT BUILD`.
+  3. A shutter rolls down and is stamped `SEE YOU AT THE NEXT BUILD`, then `PROGRESS SAVED · CONTINUE ON GITHUB` in a lighter arcade red (about 7:1 on its dark pad) inside a dark-red frame.
   4. The shutter then rolls back up on the parked car the loop starts from.
 
 ## Sources and provenance

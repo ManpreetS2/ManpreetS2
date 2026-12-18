@@ -63,18 +63,28 @@ for link in ('https://www.linkedin.com/in/manpreet-singh-1018b3299/', 'mailto:ma
     assert link in readme, link
 for pattern in (r'<script\b', r'\sstyle\s*=', r'data:image', r'<details'):
     assert not re.search(pattern, readme, re.I), pattern
-# Technical content lives in selectable text, not only in images: every project has a
-# numbered heading with its repository link, then the same five labelled bullets.
+# Technical content lives in selectable text, not only in images. Every project is a
+# heading with its card's number plate and repository link, a one-line summary, three or
+# four short "Core engineering" bullets, Stack and Status, then a links line that starts
+# with the repository.
 for phrase in ('available_at <= as_of', 'never submits', 'not investment advice', 'no model results published'):
     assert phrase in readme, phrase
-blocks = re.findall(r'^\*\*0([1-7]) · \[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\*\* — [^\n]+\n((?:- [^\n]+\n?)+)',
-                    readme, re.M)
-assert [n for n, _, _ in blocks] == list('1234567'), [b[0] for b in blocks]
-LABELS = ('Purpose', 'Engineering', 'Stack', 'Status', 'Explore')
-for n, _, items in blocks:
-    lines = items.strip().split('\n')
-    assert [re.match(r'- \*\*(\w+):\*\* \S', ln).group(1) for ln in lines] == list(LABELS), f'project 0{n} bullets'
-    assert lines[4].count('](') >= 2, f'project 0{n} needs at least two linked docs or demos'
+BLOCK = re.compile(
+    r'^### <img src="\./assets/arcade/ui/plate-0([1-7])\.webp" width="26" height="16" alt="0\1"> '
+    r'\[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\n'
+    r'([^\n#*-][^\n]+)\n\n'
+    r'\*\*Core engineering\*\*\n((?:- [^\n]+\n)+)\n'
+    r'\*\*Stack:\*\* [^\n]+<br>\n\*\*Status:\*\* [^\n]+\n\n'
+    r'(\[Repository\]\(([^)]+)\)[^\n]*)$', re.M)
+blocks = BLOCK.findall(readme)
+assert [b[0] for b in blocks] == list('1234567'), [b[0] for b in blocks]
+for n, repo, summary, items, links, repo_link in blocks:
+    bullets = items.strip().split('\n')
+    assert 3 <= len(bullets) <= 4, f'project 0{n}: {len(bullets)} bullets'
+    assert all(len(x) <= 120 for x in bullets), f'project 0{n}: bullet longer than one line'
+    assert len(summary) <= 110, f'project 0{n}: summary longer than one line'
+    assert repo_link == repo, f'project 0{n}: links line must start with its repository'
+    assert links.count('](') >= 3, f'project 0{n} needs repository plus at least two docs or demos'
 # Bento rows: three paragraphs of two 404-pixel cards (808 px plus a space fits the 831-px column).
 rows = [p for p in re.findall(r'<p align="center">(.*?)</p>', readme, re.S) if p.count('<picture>') == 2]
 assert len(rows) == 3 and all(r.count('width="404"') == 2 for r in rows), 'paired rows'
@@ -142,11 +152,12 @@ for name, size in {**CARDS, **MOBILE, **UI}.items():
     report.append((name, path.stat().st_size, total))
 
 desktop = ['assets/living/hero-desktop-dark.webp'] + [f'assets/arcade/{n}.webp' for n in CARDS] + [
-    'assets/arcade/ui/loadout-desktop.webp', 'assets/arcade/ui/footer-desktop.webp', 'assets/arcade/ui/divider.webp']
+    'assets/arcade/ui/loadout-desktop.webp', 'assets/arcade/ui/footer-desktop.webp', 'assets/arcade/ui/divider.webp'] + [
+    f'assets/arcade/ui/plate-0{n}.webp' for n in range(1, 8)]
 payload = sum((root / p).stat().st_size for p in desktop)
 assert payload < 1_500_000, f'desktop payload {payload}'
 print(f'PASS: hero preserved ({len(HERO_SHA256)} files + markup); {len(refs)} image references; '
-      f'{len(pictures)} pictures with reduced-motion stills first; seven project destinations; '
+      f'{len(pictures)} pictures with reduced-motion stills first; seven structured project blocks; '
       f'{len(report)} animated arcade assets seamless and within budget; desktop payload {payload:,} B')
 for name, size, total in report:
     print(f'  {name:<20} {size:>9,} B  {total / 1000:.2f} s')
