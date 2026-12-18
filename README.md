@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://github.com/ManpreetS2/EquityTrace"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="./assets/arcade/equitytrace-mobile-static.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/equitytrace-static.webp"><source media="(max-width: 600px)" srcset="./assets/arcade/equitytrace-mobile.webp"><img src="./assets/arcade/equitytrace.webp" width="810" alt="EquityTrace: a retro workstation reads SEC filings; a bronze as-of line on an emerald screen reveals only facts that were already public, factor bars and a ranking update, then a sample backtest draws gains and losses. The architecture rail below lights SEC, DuckDB, as-of filter and backtest in turn. Illustrative data."></picture></a></p>
 
-### <img src="./assets/arcade/ui/plate-01.webp" width="26" height="16" alt="01"> [EquityTrace](https://github.com/ManpreetS2/EquityTrace)
+### [<img src="./assets/arcade/ui/plate-01.webp" width="26" height="16" alt="01"> EquityTrace](https://github.com/ManpreetS2/EquityTrace)
 Point-in-time SEC fundamentals research: filings in, look-ahead-free factors and backtests out.
 
 **Core engineering**
@@ -25,7 +25,7 @@ Point-in-time SEC fundamentals research: filings in, look-ahead-free factors and
 <p align="center"><a href="https://github.com/ManpreetS2/R.E.A.C.T"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/react-static.webp"><img src="./assets/arcade/react.webp" width="404" alt="R.E.A.C.T.: a lunar lander descends, tilts, fires corrective thrusters and touches down, then the flight rewinds for a replay. The rail lights LLM, simulator, SQLite and replay in turn. Illustrative telemetry."></picture></a>
 <a href="https://github.com/ManpreetS2/IntegrationLab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/integrationlab-static.webp"><img src="./assets/arcade/integrationlab.webp" width="404" alt="IntegrationLab: packets cross a map of GitHub, Stripe, the API, the database and an SDK; a simulated Stripe failure is scanned node by node and pinned to a support case. The rail lights Stripe, signature check, database and case."></picture></a></p>
 
-### <img src="./assets/arcade/ui/plate-02.webp" width="26" height="16" alt="02"> [R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)
+### [<img src="./assets/arcade/ui/plate-02.webp" width="26" height="16" alt="02"> R.E.A.C.T.](https://github.com/ManpreetS2/R.E.A.C.T)
 Does reward feedback change how a language model revises a controller? A physics simulator keeps score.
 
 **Core engineering**
@@ -39,7 +39,7 @@ Does reward feedback change how a language model revises a controller? A physics
 
 [Repository](https://github.com/ManpreetS2/R.E.A.C.T) · [Interfaces](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/INTERFACES.md) · [Evaluation protocol](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/FINAL_EVALUATION_PROTOCOL.md) · [Limitations](https://github.com/ManpreetS2/R.E.A.C.T/blob/main/docs/LIMITATIONS.md)
 
-### <img src="./assets/arcade/ui/plate-03.webp" width="26" height="16" alt="03"> [IntegrationLab](https://github.com/ManpreetS2/IntegrationLab)
+### [<img src="./assets/arcade/ui/plate-03.webp" width="26" height="16" alt="03"> IntegrationLab](https://github.com/ManpreetS2/IntegrationLab)
 A self-hosted console for investigating third-party integration failures from stored evidence.
 
 **Core engineering**
@@ -58,7 +58,7 @@ A self-hosted console for investigating third-party integration failures from st
 <p align="center"><a href="https://github.com/ManpreetS2/CareerPilot"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/careerpilot-static.webp"><img src="./assets/arcade/careerpilot.webp" width="404" alt="CareerPilot: résumés ride a conveyor through a violet scanner; the monitor lists matched evidence and a fit bar, then asks for approval. The rail lights résumé, match, fit and you."></picture></a>
 <a href="https://github.com/ManpreetS2/PagePulse"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/pagepulse-static.webp"><img src="./assets/arcade/pagepulse.webp" width="404" alt="PagePulse: six monitors are scanned; cosmetic and off-intent changes are ignored, while the main screen catches a minimum GPA change from 3.20 to 3.40 and raises an alert. The rail lights fetch, facts, diff and alert. Illustrative values."></picture></a></p>
 
-### <img src="./assets/arcade/ui/plate-04.webp" width="26" height="16" alt="04"> [CareerPilot](https://github.com/ManpreetS2/CareerPilot)
+### [<img src="./assets/arcade/ui/plate-04.webp" width="26" height="16" alt="04"> CareerPilot](https://github.com/ManpreetS2/CareerPilot)
 A local job-search copilot that ranks roles, drafts materials and never submits for you.
 
 **Core engineering**
@@ -72,7 +72,7 @@ A local job-search copilot that ranks roles, drafts materials and never submits 
 
 [Repository](https://github.com/ManpreetS2/CareerPilot) · [Demo video](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/video/careerpilot-demo.mp4) · [Architecture](https://github.com/ManpreetS2/CareerPilot/blob/main/docs/showcase/architecture.md) · [Hackathon prototype (Devpost)](https://devpost.com/software/careerpilot-vco4nf)
 
-### <img src="./assets/arcade/ui/plate-05.webp" width="26" height="16" alt="05"> [PagePulse](https://github.com/ManpreetS2/PagePulse)
+### [<img src="./assets/arcade/ui/plate-05.webp" width="26" height="16" alt="05"> PagePulse](https://github.com/ManpreetS2/PagePulse)
 Watches public pages and alerts only when a fact you care about changes.
 
 **Core engineering**
@@ -91,7 +91,7 @@ Watches public pages and alerts only when a fact you care about changes.
 <p align="center"><a href="https://github.com/ManpreetS2/StrikeCaller"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/strikecaller-static.webp"><img src="./assets/arcade/strikecaller.webp" width="404" alt="StrikeCaller: a fighter steps in as the coach calls jab, cross and kick; each strike lands on a heavy bag that swings and settles while the round clock runs. The rail lights combo, rules, pace and voice."></picture></a>
 <a href="https://github.com/ManpreetS2/System-Down-Simulator"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/arcade/system-down-static.webp"><img src="./assets/arcade/system-down.webp" width="404" alt="System Down: in a navy server room a cooling fan stops, crimson emergency lights come on, the console raises SEV1, the operator checks logs and metrics, fails over and the fan spins back up as the emergency lighting fades. The rail lights event, reducer and state. An illustration of the game, not real telemetry."></picture></a></p>
 
-### <img src="./assets/arcade/ui/plate-06.webp" width="26" height="16" alt="06"> [StrikeCaller](https://github.com/ManpreetS2/StrikeCaller)
+### [<img src="./assets/arcade/ui/plate-06.webp" width="26" height="16" alt="06"> StrikeCaller](https://github.com/ManpreetS2/StrikeCaller)
 A spoken combo coach for Boxing, Muay Thai and MMA striking that runs in the browser.
 
 **Core engineering**
@@ -105,7 +105,7 @@ A spoken combo coach for Boxing, Muay Thai and MMA striking that runs in the bro
 
 [Repository](https://github.com/ManpreetS2/StrikeCaller) · [Live demo](https://manpreets2.github.io/StrikeCaller/) · [Architecture](https://github.com/ManpreetS2/StrikeCaller#architecture)
 
-### <img src="./assets/arcade/ui/plate-07.webp" width="26" height="16" alt="07"> [System Down](https://github.com/ManpreetS2/System-Down-Simulator)
+### [<img src="./assets/arcade/ui/plate-07.webp" width="26" height="16" alt="07"> System Down](https://github.com/ManpreetS2/System-Down-Simulator)
 An on-call incident strategy game: triage under a countdown, then read the postmortem.
 
 **Core engineering**

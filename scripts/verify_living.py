@@ -70,8 +70,8 @@ for pattern in (r'<script\b', r'\sstyle\s*=', r'data:image', r'<details'):
 for phrase in ('available_at <= as_of', 'never submits', 'not investment advice', 'no model results published'):
     assert phrase in readme, phrase
 BLOCK = re.compile(
-    r'^### <img src="\./assets/arcade/ui/plate-0([1-7])\.webp" width="26" height="16" alt="0\1"> '
-    r'\[[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\n'
+    r'^### \[<img src="\./assets/arcade/ui/plate-0([1-7])\.webp" width="26" height="16" alt="0\1"> '
+    r'[^\]]+\]\((https://github\.com/ManpreetS2/[^)]+)\)\n'
     r'([^\n#*-][^\n]+)\n\n'
     r'\*\*Core engineering\*\*\n((?:- [^\n]+\n)+)\n'
     r'\*\*Stack:\*\* [^\n]+<br>\n\*\*Status:\*\* [^\n]+\n\n'
