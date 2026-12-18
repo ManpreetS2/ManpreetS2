@@ -1,6 +1,6 @@
 # Living Engineering Archive assets
 
-Run `python3 scripts/generate_living.py` from the repository root with Pillow and ImageMagick (`magick`) installed to render the project cards and the technology panel. The default fonts are macOS Arial; set `ARCHIVE_FONT` and `ARCHIVE_FONT_BOLD` to paths for equivalent TrueType fonts on other systems. The sources are the preserved `assets/illustrations` images. Technology marks are from `assets/tech/icons` (see its license note); the SQL symbol is drawn by the generator. Animated GIFs use 24 frames at 140 ms, and static WebP fallbacks are supplied for reduced motion. Project animation is illustrative.
+This folder now holds only the Midnight Burnout hero. The project cards, equipment inventory, divider and closing scene live in `assets/arcade/` (see its README). The closing scene reads `burnout/car.webp` and `burnout/garage.webp` from here so the profile ends on the same car and garage it opens with; those sources are never modified.
 
 ## Hero: Midnight Burnout
 
