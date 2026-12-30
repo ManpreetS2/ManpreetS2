@@ -1,0 +1,17 @@
+Midnight Arcade (final): preserved edition of the GitHub profile
+
+Commit: 4176ae3ffee72a198e84ff4fc88c98156bd73b5b
+Tree:   22ea542034b39b976b1c0fe941696d36e2236557
+Also kept on branch: archive/midnight-arcade
+
+Do not move this tag. To put this edition back on main without
+rewriting history, from a clone with no uncommitted changes:
+
+  git fetch origin main tag midnight-arcade-final
+  git switch -c restore/midnight-arcade origin/main
+  git restore --source=midnight-arcade-final --staged --worktree :/
+  git commit -m "Restore the Midnight Arcade profile"
+  git diff --exit-code midnight-arcade-final HEAD
+  git push -u origin restore/midnight-arcade
+
+The diff must print nothing. Then open a pull request into main.
